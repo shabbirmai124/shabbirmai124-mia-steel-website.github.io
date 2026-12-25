@@ -9,3 +9,7 @@ export default defineConfig({
     host: '0.0.0.0',
   },
 });
+export default defineConfig({
+  base: '/mia-steel-website.github.io/',
+ে
+})

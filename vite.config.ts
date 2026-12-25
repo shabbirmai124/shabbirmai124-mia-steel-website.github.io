@@ -7,9 +7,10 @@ export default defineConfig({
   server: {
     port: 3000,
     host: '0.0.0.0',
+    allowedHosts: true,
+  },
+  build: {
+    outDir: 'dist',
+    emptyOutDir: true,
   },
 });
-export default defineConfig({
-  base: '/mia-steel-website.github.io/',
-ে
-})

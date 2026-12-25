@@ -4,8 +4,8 @@
 
 An interactive product landing page for the **MIA STEEL** insulated stainless steel flask. Built with **React 19, TypeScript, WebGL2, GSAP, Lenis, and Vite**, designed as a fast, zero-backend static site ready for free hosting on **GitHub Pages**.
 
-**Live Site:** [https://shabbirmai124.github.io/mia-steel-website.github.io/](https://shabbirmai124.github.io/mia-steel-website.github.io/)  
-**Repository:** [https://github.com/shabbirmai124/mia-steel-website.github.io](https://github.com/shabbirmai124/mia-steel-website.github.io)
+**Live Site:** [https://shabbirmai124.github.io/shabbirmai124-mia-steel-website.github.io/](https://shabbirmai124.github.io/shabbirmai124-mia-steel-website.github.io/)  
+**Repository:** [https://github.com/shabbirmai124/shabbirmai124-mia-steel-website.github.io](https://github.com/shabbirmai124/shabbirmai124-mia-steel-website.github.io)
 
 ---
 
@@ -41,7 +41,7 @@ An interactive product landing page for the **MIA STEEL** insulated stainless st
 | Layer | Technology |
 | :--- | :--- |
 | **UI Framework** | React 19 + TypeScript |
-| **Build Tool** | Vite 8 (`base: './'` for portable static hosting) |
+| **Build Tool** | Vite 8 (`base: '/shabbirmai124-mia-steel-website.github.io/'`) |
 | **Graphics** | Native WebGL2 (`heroCanvas.ts`, `specsCanvas.ts`) |
 | **Animation & Scroll** | GSAP 3 (`ScrollTrigger`) + Lenis |
 | **Typography** | Self-hosted `DM Sans` & `DM Mono` (`.ttf`) |
@@ -52,7 +52,7 @@ An interactive product landing page for the **MIA STEEL** insulated stainless st
 ## Project Structure
 
 ```text
-mia-steel-website.github.io/
+shabbirmai124-mia-steel-website.github.io/
 ├── .github/workflows/deploy.yml   # Automated GitHub Pages build & deploy workflow
 ├── public/
 │   ├── .nojekyll                  # Disables Jekyll processing on GitHub Pages
@@ -82,8 +82,8 @@ mia-steel-website.github.io/
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/shabbirmai124/mia-steel-website.github.io.git
-cd mia-steel-website.github.io
+git clone https://github.com/shabbirmai124/shabbirmai124-mia-steel-website.github.io.git
+cd shabbirmai124-mia-steel-website.github.io
 
 # 2. Install dependencies
 npm install
@@ -105,22 +105,22 @@ npm run dev
 
 ## Hosting on GitHub Pages
 
-This repository is pre-configured to build and publish automatically with **GitHub Actions** using relative asset paths (`base: './'` in `vite.config.ts`) and a `.nojekyll` marker so all styles, scripts, fonts, and icons load correctly under both project URLs and custom domains.
+This repository is pre-configured to build and publish automatically with **GitHub Actions** using `base: '/shabbirmai124-mia-steel-website.github.io/'` in `vite.config.ts`, a SHA-256-compatible `git clone` checkout step in `.github/workflows/deploy.yml`, and a `.nojekyll` marker so all styles, scripts, fonts, and icons load correctly on GitHub Pages.
 
 ### First-Time Setup
 
 1. Push your latest changes to the `main` branch on GitHub.
 2. Go to your repository on GitHub and open **Settings → Pages**.
 3. Under **Build and deployment → Source**, select **GitHub Actions**.
-4. Open the **Actions** tab to watch the **Deploy Vite site to Pages** workflow run (it checks out the repo, sets up Node.js 22, installs dependencies, runs `npm run lint`, builds `dist/`, and deploys to GitHub Pages).
+4. Open the **Actions** tab to watch the **Deploy Vite site to Pages** workflow run (it clones the repo, sets up Node.js 22, installs dependencies, runs `npm run lint`, builds `dist/`, and deploys to GitHub Pages).
 5. Once complete, your site is live at:  
-   **`https://shabbirmai124.github.io/mia-steel-website.github.io/`**
+   **`https://shabbirmai124.github.io/shabbirmai124-mia-steel-website.github.io/`**
 
 You can also trigger a deployment manually anytime from **Actions → Deploy Vite site to Pages → Run workflow**.
 
 ### Troubleshooting
 
-- **Blank page or missing assets on GitHub Pages:** Ensure `vite.config.ts` keeps `base: './'` and has only one `export default defineConfig(...)` block, and that **Settings → Pages → Source** is set to **GitHub Actions** (not "Deploy from a branch").
+- **Blank page or missing assets on GitHub Pages:** Ensure `vite.config.ts` keeps `base: '/shabbirmai124-mia-steel-website.github.io/'` (matching the repository name) and has only one `export default defineConfig(...)` block, and that **Settings → Pages → Source** is set to **GitHub Actions** (not "Deploy from a branch").
 - **Workflow fails during deployment:** Confirm **Settings → Actions → General → Workflow permissions** allows read/write or Pages token permissions, and that `main` matches your default branch name in `.github/workflows/deploy.yml`.
 
 ---

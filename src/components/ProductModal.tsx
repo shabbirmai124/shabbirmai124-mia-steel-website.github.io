@@ -153,6 +153,7 @@ export function ProductModal({
           <div className="pdp-gallery-col">
             <div
               className={`pdp-media-frame${zoomed ? ' is-zoomed' : ''}`}
+              data-finish={!product.isFlaskCutout ? finish : undefined}
               onClick={() => setZoomed((z) => !z)}
               onPointerMove={handleZoomMove}
               onPointerLeave={() => setZoomed(false)}

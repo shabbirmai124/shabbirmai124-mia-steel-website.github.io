@@ -5977,8 +5977,72 @@ main {
   }
 }
 
+/* Live finish swatch visual preview across catalog cards & product detail modal */
+.product-media-btn::after,
+.pdp-media-frame[data-finish]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity 260ms var(--ease-out), background-color 260ms var(--ease-out);
+}
 
+.product-media-btn[data-finish='sage']::after,
+.pdp-media-frame[data-finish='sage']::after {
+  background-color: #48634b;
+  opacity: 0.22;
+}
 
+.product-media-btn[data-finish='basalt']::after,
+.pdp-media-frame[data-finish='basalt']::after {
+  background-color: #161a18;
+  opacity: 0.26;
+}
 
+.product-media-btn[data-finish='glacier']::after,
+.pdp-media-frame[data-finish='glacier']::after {
+  background-color: #cbd5d0;
+  opacity: 0.22;
+}
 
+.product-media-btn[data-finish='sand']::after,
+.pdp-media-frame[data-finish='sand']::after {
+  background-color: #c9bea9;
+  opacity: 0.26;
+}
 
+.product-media-btn[data-finish='slate']::after,
+.pdp-media-frame[data-finish='slate']::after {
+  background-color: #455966;
+  opacity: 0.24;
+}
+
+.product-media-btn[data-finish='ember']::after,
+.pdp-media-frame[data-finish='ember']::after {
+  background-color: #8d5b4c;
+  opacity: 0.26;
+}
+
+.pdp-media-frame[data-finish] {
+  transition: border-color 240ms var(--ease-out);
+}
+.pdp-media-frame[data-finish='sage'] {
+  border-color: rgba(72, 99, 75, 0.55);
+}
+.pdp-media-frame[data-finish='basalt'] {
+  border-color: rgba(34, 38, 36, 0.55);
+}
+.pdp-media-frame[data-finish='glacier'] {
+  border-color: rgba(154, 165, 159, 0.7);
+}
+.pdp-media-frame[data-finish='sand'] {
+  border-color: rgba(185, 171, 145, 0.7);
+}
+.pdp-media-frame[data-finish='slate'] {
+  border-color: rgba(78, 93, 102, 0.6);
+}
+.pdp-media-frame[data-finish='ember'] {
+  border-color: rgba(141, 91, 76, 0.6);
+}

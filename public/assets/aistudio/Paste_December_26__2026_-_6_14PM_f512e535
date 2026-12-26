@@ -1,0 +1,843 @@
+Skip to main content
+shabbirmai124-mia-steel-website.github.io
+Gemini
+This app was imported from GitHub repository shabbirmai124/shabbirmai124-mia-steel-website.github.io.
+This app was imported from GitHub repository shabbirmai124/shabbirmai124-mia-steel-website.github.io.
+Gemini Helium
+Ran for 49s
+
+Worked for 49s
+✅ Migration complete! Here's what I changed:
+Runtime: Web (Node.js)
+Framework: React SPA (Vite + TypeScript)
+Package Manager: Removed bun.lock to standardize on npm
+Dependencies:
+No dependencies needed to be stripped, mocked, or swapped (static frontend using react, react-dom, gsap, and lenis)
+Config: Updated vite.config.ts base from '/shabbirmai124-mia-steel-website.github.io/' to './' so assets resolve cleanly both at root in AI Studio and on GitHub Pages subpaths
+Port: Dev server running on port 3000 (0.0.0.0) with build and TypeScript checks passing
+make it more smae desgin but increase the product adn ameka it fully profesisoanl like steel other producs and steel other utensil and electirc product and add them and amkeka fully professioanl ecommerse websiets epalse
+Gemini Helium
+Canceled
+
+Worked for 28s
+
+Thought for 19s
+
+Read 4 files
+all the steel product and steel desig door and and amke ir professiona wiht images form web and add thm acorerctlya nd amke itnpeorply eapsle
+
+Canceled · 4 of 6 done
+Fix import setup and build
+Done
+Generate studio product and door images
+Done
+Build expanded catalog and product data
+Done
+Add product details, cart, and checkout
+Done
+Integrate storefront sections and styling
+Canceled
+Verify build, lint, and live preview
+Canceled
+Failed to restore from
+Snapshot from This app was imported from GitHub repository shabbirmai124/shabbirmai124-mia-steel-website.github.io.
+Fix the errors in the app
+Gemini Helium
+Ran for 16s
+
+Worked for 15s
+That error is coming from a Chrome browser extension (chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/libs/requests.js) trying to overwrite the read-only window.fetch property, not from your app's code. Your app itself does not modify window.fetch, and the TypeScript check, build, and dev server are all healthy with no errors. To clear it, disable that extension for the preview URL (or open the app in an incognito window).
+make it fuly porfesisoanl 20000dillars e commerce website as well as add blacket that australin bilinare david use add hsoe rpoduct in this website to epasl and competea dn rpofsioanlly epals
+make ful expand website professuional and ad eveyrhtin deatielas eplase
+Gemini Helium
+Ran for 2m 58s
+
+Worked for 2m 58s
+Generate luxury blanket photography
+Done
+Add blankets to product catalog
+Done
+Build editorial comfort showcase
+Done
+Wire full e-commerce storefront
+Done
+Polish styling and responsiveness
+Done
+Verify build and live app
+Done
+I upgraded MIA STEEL into a complete, 19-product luxury e-commerce storefront and added a new Luxury Blankets collection inspired by Australia's famous oversized wearable-blanket category pioneered by Davie Fogarty (The Oodie), alongside Australian merino and cashmere throws, cooling weighted recovery blankets, and all-weather sherpa camp blankets—each with custom studio photography.
+The full storefront is now wired end-to-end: a dismissible promo banner (MIA10, WARM15, STEEL15), searchable and sortable 5-category catalog, dedicated Luxury Blankets and Architectural Steel Doors spotlights, product detail modals with finish and size selectors, a multi-item shopping bag with promo codes and order history, a 2-step checkout (Card, Bank Transfer, or Cash on Delivery), verified customer reviews, an interactive FAQ accordion, and a full newsletter footer. Everything compiles cleanly with zero TypeScript or build errors and supports both light and dark themes.
+gym shark product too all the product make people billinare and millinare now eveyrhtign and clear authenticatuonadn wiht higeher cybersecurity sisuue everythgin fix itneplae everythgin and comeplete it pelase
+all the product that make thje bilinare david fogerty blanket hoddie pridiuct gym shark product everuthign perolelry epasle
+Gemini Helium
+Ran for 2m 3s
+
+Worked for 2m 3s
+Generate activewear and icon imagery
+Done
+Expand catalog with 6 new icons
+Done
+Build performance activewear showcase
+Done
+Harden checkout and data validation
+Done
+Set up Firebase authentication
+Not started
+Verify build and security checks
+Done
+I expanded MIA STEEL to 25 products with a new Performance Wear activewear line inspired by top DTC athletic apparel (seamless compression tee, high-waist sculpt leggings, 500 GSM oversized pump hoodie, and 5" training shorts) plus two global bestseller icons (Brushed Aluminum Carry-On and Steel Percussion Massager Pro), alongside your Australian-inspired Luxury Blankets collection (including the wearable hooded blanket).
+I also applied key storefront safeguards—every cart price and order total is re-verified against the product catalog (preventing browser-storage tampering), raw payment card inputs were removed in favor of an invoice-link / bank transfer / cash-on-delivery checkout, promo lookups and form inputs are strictly validated, order IDs use cryptographic randomness, and a document no-referrer policy is enabled.
+To finish adding verified Google Sign-In authentication and protected cloud order history, please approve the Firebase setup prompt shown on screen and I will complete the login and security rules setup right away.
+us e update sha mechnaism now and all the cybersecuiryt pobelem and everythgin liek all the cybersecuirtyand everyhtign emdhcnai and all the busg in this website and all the like transaction mechnaim everyhtign shoudl workd perefct so that hacker cannot hack thi epalse veryhtign detasiel aspelase
+Gemini Helium
+Ran for 7m 3s
+
+Worked for 55s
+Create SHA-256 security module
+Done
+Harden cart and checkout transactions
+Done
+Add receipt hash verifier UI
+Not started
+Fix subtle UI and image edge cases
+Not started
+Update security walkthrough report
+Not started
+Verify build and type checks
+Not started
+Here is a complete copy-paste prompt for Gemini that adds the billionaire-maker product lines (Gymshark-style apparel, blanket hoodies, Stanley-style water bottles), authenticity verification, and cybersecurity/trust features — and asks it to fix and finish everything:
+Copy-Paste Prompt:
+Complete and upgrade this MIA STEEL e-commerce website into a full, polished, ultra-professional store. Do not leave any section unfinished — fix all bugs, placeholders, and broken interactions.
+1. EXPAND THE PRODUCT CATALOG WITH "BILLIONAIRE-MAKER" PRODUCT LINES (add 30+ products):
+Viral Insulated Water Bottles & Tumblers (Stanley-style): 40oz Quencher Tumbler, 30oz Travel Tumbler, 64oz Adventure Flask, 20oz Coffee Tumbler, Straw Lid Bottle, Wide-Mouth Sports Bottle — in multiple colors.
+Premium Blanket Hoodies (Oodie / Comfy-style): Oversized Sherpa Blanket Hoodie, Reversible Fleece Hoodie, Kids Blanket Hoodie, Luxury Wearable Blanket, Hoodie Blanket Gift Set — in 6+ colors.
+Gymshark-Style Athletic Apparel: Seamless Leggings, Training Hoodie, Muscle Fit T-Shirt, Performance Joggers, Sports Bra, Gym Duffle Bag, Lifting Belt, Water Bottle.
+Luxury Steel & Lifestyle: Steel Watches, Steel Sunglasses, Steel Jewelry, Premium Steel Kitchen Utensils, Steel Electric Kettles/Toasters/Blenders, Modern Steel Design Doors (Pivot, Sliding, Glass-Slat, Security Entry).
+Accessories: Silicone Boots, Carry Sleeves, Spare Lids, Cleaning Brushes, Gift Cards.
+2. AUTHENTICITY & VERIFICATION SYSTEM (clear and visible):
+Add a "Certified Authentic" badge on every product card.
+Add a serial number + QR code authenticity checker page where users enter a code to verify a product.
+Add an "Authenticity Guarantee" section explaining 18/8 steel certification, material sourcing, and anti-counterfeit protection.
+Add verified review badges and "Official MIA STEEL Store" trust seal.
+3. HIGHER CYBERSECURITY & TRUST FEATURES:
+Add secure checkout indicators: SSL 256-bit encryption badge, "Secure Payment" icons (Visa, Mastercard, PayPal, Apple Pay, Stripe).
+Add a Trust Center page: Privacy Policy, Terms of Service, Refund Policy, Shipping Policy, Data Protection statement.
+Add fraud protection notice, secure login/signup modal, and "Your data is encrypted" messaging at checkout.
+Add a "Verified Seller" badge in the navbar/footer.
+4. VISUAL EFFECTS & POLISH:
+3D tilt + metallic shine hover on product cards.
+Parallax scroll, staggered fade-up reveals, glassmorphism sticky navbar.
+Working slide-out cart drawer with quantity controls, subtotal, and secure checkout button.
+Category filter tabs (All, Bottles, Hoodies, Apparel, Kitchen, Appliances, Doors, Accessories).
+Quick-view product modal with image zoom, color swatches, specs, and Add to Cart.
+Scrolling trust marquee, animated counters, floating spec callouts on hero.
+5. FIX & COMPLETE EVERYTHING:
+Make every button, link, filter, cart action, and modal fully functional.
+Add a complete professional footer with newsletter signup, category links, support links, security badges, and payment icons.
+Ensure the whole site is responsive, cohesive, and feels like a premium global brand.
+Shorter follow-up (if Gemini cuts off):
+Add 20+ new products: Stanley-style insulated tumblers, Oodie-style blanket hoodies, Gymshark-style athletic apparel, plus luxury steel watches, sunglasses, kitchen utensils, electric appliances, and modern steel design doors. Add "Certified Authentic" badges, a serial/QR authenticity checker, SSL/secure payment trust badges, Trust Center pages (privacy, terms, refund, shipping), and secure checkout indicators. Fix all broken buttons, filters, cart, and complete the footer. Add 3D hover effects, glassmorphism, parallax scroll, and quick-view modals. add al, the winning rpodecut and wl the thinsg cna cnage peopel linfe and have mroe and mroe demand everythgin and ameka complete pelase cmplete website fuly and profesioanlye apsle
+
+Worked for 8s
+and fix al the bugs everyhtign shoudl bw work flaowessy all the bugse everyhtign epasle
+
+Worked for 2m 16s
+Generate new studio product photography
+Done
+Expand catalog to 41 certified products
+Not started
+Build authenticity checker and trust center
+Not started
+Add account modal and checkout trust indicators
+Not started
+Add 3D tilt hover, marquee, and hero counters
+Not started
+Fix cart, SHA-256 sealing, and UI edge cases
+Not started
+Update security report and verify build
+Not started
+as well as more product that cna make me bilnaethats kinds of priducts too epasle
+
+Worked for 3m 19s
+Generate new studio product photography
+Done
+Expand catalog to 45 certified products
+Done
+Build authenticity checker and trust center
+Done
+Add account modal and checkout trust indicators
+Done
+Add 3D tilt hover, marquee, and hero counters
+Done
+Fix cart, SHA-256 sealing, and UI edge cases
+Done
+Update security report and verify build
+Done
+Your MIA STEEL storefront has been upgraded to 45 certified products across Bottles, Hoodies, Apparel, Kitchen, Appliances, Doors, and Accessories—including 40oz quencher tumblers, reversible and kids blanket hoodies, seamless athletic wear, a steel espresso machine, a titanium smart sleep ring, an architectural cold plunge, steel watches, sunglasses, jewelry, and gift cards—all with fresh studio photography, 3D tilt hover effects, a scrolling trust marquee, animated hero counters, floating spec callouts, and click-to-zoom quick views.
+Every product card now carries a Certified Authentic badge backed by a live Serial & QR Authenticity Checker using real SHA-256 verification, alongside a Trust Center (Data Protection, Privacy, Terms, Refund, and Shipping policies), encrypted checkout indicators with payment logos, a Verified Seller mark, and a salted SHA-256 Sign-In / Create Account modal.
+Shopping bag totals and order receipts are sealed with Web Crypto SHA-256 digests, re-priced strictly from the official catalog, and protected with double-submit locks, idempotency keys, empty-bag checkout guards, and clean Escape-key overlay handling—all compiling and type-checking cleanly. Note that browser-side SHA-256 provides tamper-evident protection for local sessions; live payment processing and multi-device cloud accounts require approving the Firebase setup or connecting a hosted payment gateway.
+Fix the errors in the app
+Gemini Helium
+Ran for 13s
+
+Worked for 13s
+That error comes from one of your installed Chrome extensions (chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/libs/requests.js), not from the MIA STEEL app—nothing in the codebase modifies window.fetch. To clear it, open the preview in an Incognito window or disable that extension for this site in chrome://extensions.
+Copy and paste this complete prompt into your Gemini chat box. It tells the AI to expand MIA STEEL into a billionaire-level global brand with viral high-margin products, luxury high-ticket products, B2B/business expansion, and every professional feature working properly.
+Copy-Paste Master Prompt:
+Complete and expand this MIA STEEL website into an ultra-professional, billion-dollar global e-commerce brand with massive product depth, luxury high-ticket items, viral high-margin products, and full business features. Keep the clean MIA STEEL alpine-sage aesthetic, and make every button, filter, cart, modal, and page fully functional — no placeholders, no unfinished sections.
+1. EXPAND INTO ALL "BILLIONAIRE-MAKER" PRODUCT CATEGORIES (Add 50+ products across 10 categories):
+Viral DTC Best-Sellers (High Volume): Stanley-style 40oz Quencher Tumblers, 30oz/64oz Insulated Bottles, Oodie-style Oversized Sherpa Blanket Hoodies, Gymshark-style Seamless Leggings, Training Hoodies, Joggers, Sports Bras, Gym Duffle Bags.
+Luxury Steel Accessories & Wearables: Automatic Steel Watches, Titanium/Steel Sunglasses, Steel Chains & Jewelry, Luxury Steel Pens, EDC Multi-Tools, Damascus Steel Knives.
+Premium Kitchen & Appliances: Chef Knife Sets, Cookware Sets, Gooseneck Kettles, Espresso Machines, 4-Slice Toasters, High-Speed Blenders, Air Fryers (Steel Finish).
+Architectural Steel Design Doors (High-Ticket $2,000–$50,000): Modern Pivot Doors, Black-Frame Glass-Slat Doors, Sliding Steel Barn Doors, Double Security Entry Doors, Smart Steel Security Gates, Bulletproof/Vault Doors, Luxury Steel Staircases & Facades.
+Bespoke Luxury & Investment Products: 24K Gold-Plated Steel Barware, Collectible Steel Sculptures, Custom Steel Furniture (Tables, Shelving), Modular Steel Tiny-Home Pods / Prefab Studios, Smart Steel Safes.
+B2B & Wholesale Lines: Bulk Corporate Gifting, White-Label Steel Manufacturing, Restaurant/Hotel Steel Supplies, Custom Branded Drinkware.
+Digital & Scalable Products: Steel Door CAD Blueprints, Architectural Consultation Bookings, VIP Membership Club ("MIA STEEL Billionaire Club"), Gift Cards, Extended Warranty Plans.
+Bundles & Upsells: Gym + Bottle + Hoodie Kits, Kitchen Steel Sets, Door + Smart Lock Bundles, Subscription Boxes (Coffee/Tea + Steel Mug, Apparel Drops).
+2. FULL E-COMMERCE FEATURES (All Working):
+Sticky glassmorphism navbar with Mega Menu, live search bar, wishlist, and working slide-out cart drawer (quantity controls, subtotal, bundle upsells, secure checkout button).
+Category filter tabs + sort by price/rating/newest, price range slider, color/finish swatches, and pagination/load-more.
+Quick-view product modal with image gallery zoom, specs, authenticity badge, reviews, and Add to Cart.
+Full checkout flow UI with SSL 256-bit badge, payment icons (Visa, Mastercard, PayPal, Apple Pay, Stripe, Crypto), and order summary.
+B2B / Wholesale inquiry form + "Book Consultation" form for luxury steel doors and custom builds.
+VIP Membership signup section (tiers, perks, early drops) and newsletter capture.
+3. AUTHENTICITY & HIGHER CYBERSECURITY:
+"Certified 100% Authentic" badge on every product + serial/QR authenticity verification tool.
+Trust Center: Privacy Policy, Terms, Refund/Shipping Policy, Data Encryption notice, Fraud Protection, Verified Seller badge.
+Secure login/signup modal and encrypted checkout messaging.
+4. UNREAL-LEVEL VISUAL EFFECTS & PROFESSIONAL POLISH:
+3D tilt + metallic shine hover on all product cards, soft studio lighting and realistic shadows.
+Parallax scroll, staggered fade-up reveals, animated counters, scrolling trust marquee, floating hero spec callouts.
+Interactive hero flask color/configurator with dynamic lighting.
+High-resolution realistic product imagery for every category, responsive on all screens.
+5. COMPLETE PROFESSIONAL FOOTER:
+Mega columns (Shop, Luxury Doors, B2B/Wholesale, VIP Club, Support, Trust Center), payment/security badges, social links, newsletter, copyright.
+If Gemini starts cutting off or gets slow, send this short follow-up:
+Continue and finish the remaining sections. Make sure all 50+ products have realistic images, prices, ratings, color swatches, and Add to Cart buttons. Fix filters, search, wishlist, quick-view modal, cart drawer, and checkout. Complete the B2B/wholesale and luxury steel door consultation forms, VIP membership section, authenticity QR checker, Trust Center pages, and full footer. Add 3D hover effects, parallax, glassmorphism, and ensure nothing is a placeholder.SHA-256
+Sealed receipts donwot write taht SHA-256
+Sealed receiptsa and amke this pelaseGot it — text only. Here is the complete, professional master prompt. Copy everything below the line and paste it into Gemini (or your AI builder). It covers the millionaire-maker product lines (including Davie Fogarty's Oodie — that's the "David Fogerty blanket hoodie" you meant), business expansion, authenticity, cybersecurity, and full completion.
+MASTER PROMPT — MIA STEEL EMPIRE EXPANSION
+Transform this MIA STEEL website into a complete, enterprise-grade premium e-commerce empire. Leave nothing unfinished. Fix every bug, placeholder, dead button, and broken interaction. Everything below must be fully functional, not decorative.
+1. Expand the catalog to 60+ products — the product lines that made their founders millionaires and billionaires:
+Viral drinkware (the Stanley craze): 40oz Quencher-style tumbler with handle + straw, 30oz flip-straw travel tumbler, 64oz adventure flask, 20oz coffee tumbler, kids' bottle, plus a UV self-purifying smart bottle (LARQ-style) and a hydration-tracking smart bottle — each in 5+ colors.
+Blanket hoodies (The Oodie by Davie Fogarty): oversized sherpa hoodie blanket, reversible fleece, kids' version, pet version, luxury cashmere-touch edition, gift set, plus a weighted blanket (Gravity-style).
+Athletic apparel (Gymshark / Ben Francis model): seamless leggings, sports bras, muscle-fit tees, oversized pump-cover hoodies, joggers, shorts, lifting belt, straps, gym duffle, shaker bottle, resistance bands.
+Shapewear & lounge (SKIMS / Spanx — Sara Blakely model): sculpt bodysuit, seamless bra, lounge set.
+Recovery & fitness tech (Theragun-style high margin): massage gun, ice bath / cold plunge pod, adjustable dumbbells, smart steel gym rack.
+Beauty tech (viral high margin): LED therapy mask, air-styler wand, facial steamer.
+Luxury steel: chronograph watch, aviator sunglasses, cuff bracelet, signet ring.
+Kitchen: Damascus chef knife, tri-ply cookware, utensil set, nesting bowls.
+Appliances (Ninja/Dyson tier): air fryer, kettle, toaster, blender, espresso machine.
+Architectural steel doors (high-ticket B2B): pivot, sliding glass-slat, security entry, French — priced "from $X" with a Request Quote flow instead of Add to Cart.
+Smart & security: smart vault safe, smart lock, modular steel shelving.
+Accessories: silicone boots, carry sleeves, spare lids, cleaning kit, gift cards, curated bundles.
+2. Every product must be complete: image/art, color swatches that visibly change the product, sizes where relevant, price + compare-at price, star rating + review count, 2–3 verified-purchase reviews, full spec table, stock status (low-stock warning, out-of-stock with working "Notify me"), badges (Bestseller / New / Limited / Pro), Certified Authentic seal, Add to Cart, Quick View, and Wishlist.
+3. Expand the business — multiple revenue streams:
+Limited "Vault Drops" section with a live countdown and depleting stock bars.
+Bundles and gift sets to raise average order value.
+B2B Wholesale Desk: three tiers (Stockist / Studio / Empire) with MOQ, lead times, Net-30 terms, and a validated quote-request form with success confirmation.
+Architectural Contracts division for the door line.
+Creator/Affiliate program page with commission rate and a working join flow.
+Newsletter signup with validation and a 10%-off first-order incentive.
+Working promo codes (FORGE10, STEEL15) and a free-shipping progress bar.
+4. Full shopping functionality — all real, all working: live search, category filter tabs, sorting (price, rating, newest), in-stock toggle, load-more pagination, quick-view modal with image zoom, slide-out cart drawer (quantity steppers, remove with undo, promo field, subtotal/shipping/total), multi-step secure checkout with field validation and card-number formatting, order confirmation with order number and delivery estimate, sign up / sign in, wishlist, order history, and state that persists after refresh.
+5. Authenticity system: "Certified Authentic" badge on every card; a serial-number + QR verification page with sample codes to try; scan results showing authentic (with product match, batch, material certificate, scan count) or not-found; an Authenticity Guarantee section covering 18/8 and 316L steel certification, laser-etched serials, and tamper-evident records; verified-purchase badges on reviews.
+6. Cybersecurity & trust: SSL 256-bit encryption badges, secure-checkout indicators, payment marks (Visa, Mastercard, Amex, PayPal, Apple Pay, Stripe), a Trust Center with real Privacy Policy, Terms, Refund Policy, and Shipping Policy content, fraud-protection notice, password strength meter on signup, encrypted-data messaging at checkout, a report-a-counterfeit form, and a Verified Seller seal in the navbar and footer.
+7. Professional design & motion: dark forged-steel identity with molten-amber and quenched-cyan accents; distinctive display typography; glassmorphism fixed navbar with active-section highlighting; layered ambient background (grain, glow, drifting ember particles); staged hero entrance with floating spec callouts; 3D tilt + metallic shine sweep on product cards; scroll reveals and parallax; scrolling trust marquee; animated stat counters; custom scrollbars; fully responsive with a mobile menu; reduced-motion and keyboard accessibility support.
+8. Completion checklist before you finish: every button, link, filter, modal, and form works; complete professional footer (shop categories, support, legal, newsletter, security badges, payment icons, socials); empty states, toast notifications, and Esc-to-close everywhere; zero lorem ipsum, zero placeholders, zero dead ends.
+If the AI cuts off mid-build, send this follow-up:
+"Continue exactly where you stopped. Finish the remaining products, the cart/checkout flow, the verification page, the wholesale form, the Trust Center policies, and the footer. Then re-check every interactive element and fix anything incomplete."
+Pro tip: if the builder struggles with one giant prompt, send it in three waves — Section 1–2 first (catalog), then 3–6 (business + features), then 7–8 (polish + completion). You'll get a more complete result than one overloaded request.
+Gemini Helium
+Ran for 6m 51s
+
+Worked for 14s
+Generate new studio photos for luxury lines
+Not started
+Expand catalog to 62 certified products
+Not started
+Add Vault Drops, B2B Desk, VIP, and Affiliate
+Not started
+Add Wishlist, Door Quote, and Counterfeit modals
+Not started
+Upgrade catalog filters, cart upsells, and signup
+Not started
+Polish hero copy, footer, and dual-theme styles
+Not started
+Verify clean build and type checks
+Not started
+Here is your complete, ultra-professional text guide and upgraded Copy-Paste Master Prompt—no code, just clean strategic guidance and the exact prompt to paste into Gemini so it builds MIA STEEL into a full, billionaire-level global e-commerce brand with zero placeholders.
+How to Use This Guide (3 Simple Steps)
+Copy the Master Prompt below and paste it into Gemini.
+If Gemini pauses or stops early because of length, send Follow-Up Prompt #1 to force it to finish every remaining product and section.
+Once the core store is built, send Follow-Up Prompt #2 if you want to push the B2B, Luxury Door Configurator, and Affiliate revenue engines even further.
+Copy-Paste Master Prompt (Paste This Into Gemini)
+Transform and expand this MIA STEEL website into an ultra-professional, billion-dollar global e-commerce flagship brand designed for massive scale, viral high-margin consumer demand, luxury high-ticket architectural sales, and recurring B2B/subscription revenue.
+Keep the signature clean MIA STEEL alpine-sage, brushed stainless steel, and obsidian luxury aesthetic, and ensure every single button, filter, swatch, modal, form, search bar, cart action, checkout step, and page works smoothly—no placeholders, no broken links, no unfinished sections.
+1. EXPAND INTO ALL 10 "BILLIONAIRE-MAKER" PRODUCT DIVISIONS (60+ Complete Products)
+Every product must include: realistic high-resolution imagery, product title, category tag, price (with original/compare-at price where relevant), star rating, verified review count, 4–6 interactive color/finish swatches, metallurgy/material specs, stock/shipping status, a "Certified 100% Authentic" badge, Quick-View button, Wishlist toggle, and working Add to Cart button.
+Viral Hydration & Drinkware (Stanley-Style High-Volume DTC):
+40oz Quencher Vacuum Tumbler with ergonomic handle & straw
+30oz Commuter Travel Tumbler & 64oz Expedition Adventure Flask
+20oz Leakproof Barista Coffee Tumbler & 32oz Wide-Mouth Sport Bottle
+Executive Smart Temperature OLED UV-C Self-Cleaning Flask
+Hydration Accessories (Silicone Protective Boots, Spare Straw Lids, Carry Sleeves, Steel Cleaning Brush Kits)
+Cozy Luxe Blanket Hoodies (Oodie / Comfy-Style High-Margin Viral):
+Oversized Dual-Layer Arctic Sherpa Blanket Hoodie (6+ alpine/luxury colors)
+Weighted Calming Fleece Lounge Hoodie with brushed steel zipper accents
+Reversible Cashmere-Touch Wearable Blanket & Fireside Velvet Lounge Cape
+Kids Explorer Sherpa Blanket Hoodie & Couples Blanket Hoodie + Steel Mug Gift Set
+Performance Activewear (Gymshark-Style High-Margin Apparel):
+Seamless High-Waist Sculpt Compression Leggings & Seamless Support Sports Bras
+Heavyweight 420GSM Tapered Training Hoodies & Kinetic Muscle-Fit Performance Tees
+Slim Tapered Performance Joggers & Compression Base Layers
+Tactical 45L Gym Duffle Bag with ventilated shoe tunnel & steel hardware
+Competition 10mm Leather & Brushed Steel Lever Lifting Belt
+Luxury Steel Accessories & Status Wearables:
+Automatic 316L Surgical Steel Chronograph Watch (Sapphire Crystal)
+Grade-5 Titanium Polarized Aviator Sunglasses
+Heavy Brushed 316L Cuban Link Chains, Signet Rings & Minimalist Steel Bracelets
+CNC Machined Solid Steel Bolt-Action Luxury Pen
+Grade-5 Titanium EDC 14-in-1 Multi-Tool & Forged 67-Layer Damascus Folding Knife
+Premium Kitchen & Steel Appliances:
+8-Piece German High-Carbon Steel Chef Knife Set with magnetic block
+10-Piece 5-Ply Clad Stainless Steel Induction Cookware Set
+PID Variable-Temperature Gooseneck Pour-Over Kettle
+Dual-Boiler Brushed Steel Espresso Machine with pressure gauge
+4-Slice Smart Brushed Steel Toaster, High-Speed Vacuum Blender & Dual-Zone Steel Air Fryer
+High-Ticket Architectural Steel Design Doors ($2,000–$50,000):
+Monumental Modern Oversized Pivot Steel Entry Doors
+Black-Frame Ultra-Slim Glass-Slat French Doors & Sliding Steel Barn Doors
+Sovereign Double Security Steel Entry Doors (12-gauge reinforced frame)
+Biometric Smart Steel Security Gates (Face ID / Fingerprint / App Control)
+UL-Rated Bulletproof & Ballistic Residential Vault Doors
+Custom Floating Mono-Stringer Steel Staircases & Structural Glass-Steel Facades
+Bespoke Luxury & Investment Assets:
+24K Gold-Plated Steel 9-Piece Barware Mixology Trunk
+Numbered Limited-Edition Brushed Steel Sculptures (Gallery Collectibles)
+Cantilever Laser-Cut Steel & Carrara Marble Dining Tables + Modular Steel Shelving
+Prefab Modular Structural Steel Tiny-Home Pods / Luxury Backyard Studio Offices ($35,000–$55,000)
+TL-30 Fireproof Smart Biometric Luxury Watch-Winder Safes
+B2B, Commercial & Wholesale Empire (High-Volume Contracts):
+Bulk Executive Corporate Gifting Boxes (25+ MOQ: engraved tumblers, pens, packaging)
+White-Label / OEM Custom Steel Manufacturing Program (custom logo & tooling)
+5-Star Hotel & Michelin Restaurant Commercial Steel Supply Packs
+Custom Branded Event & Gym Drinkware (100+ unit tier with instant bulk quote calculator)
+Digital, Recurring & High-Margin Scalable Products:
+Architectural Steel Door CAD & BIM Blueprint Libraries (DWG/Revit/STEP downloads for architects)
+1-on-1 Principal Architectural & Engineering Consultation Booking ($450/session)
+"MIA STEEL Billionaire Club" Annual VIP Membership (early drops, 20% off, concierge)
+Instant Encrypted Digital Gift Cards & Lifetime Metallurgy Extended Warranty Plans
+High-AOV Bundles, Kits & Subscription Boxes:
+The Founder's Everyday Kit (40oz Quencher + Training Hoodie + Gym Duffle — bundled savings)
+Complete Alpine Chef Kitchen Bundle (Knife Set + 5-Ply Cookware + Gooseneck Kettle)
+Architectural Pivot Door + Smart Biometric Lock + CAD Blueprint Turnkey Package
+Monthly Specialty Coffee/Tea + Quarterly Limited-Edition Steel Mug Subscription
+Quarterly Seasonal Activewear & Hydration VIP Drop Box
+2. FULL BILLION-DOLLAR BUSINESS & CONVERSION ENGINE (All Working)
+Sticky Glassmorphism Navbar: Brand identity, Mega Menu across all 10 divisions, instant live search bar with real-time product results, currency selector (USD/EUR/GBP/CHF/AED), VIP Club link, Authenticity Checker link, Account Login trigger, Wishlist drawer with badge count, and Cart trigger with live count.
+Slide-Out Cart Drawer: Live item list, color/finish selected, quantity +/- controls, remove item, free-shipping progress bar, smart bundle upsell recommendations inside the cart, promo code input (e.g., MIAVIP20), calculated subtotal/tax, and encrypted Checkout button.
+Advanced Store Filtering & Sorting: Category tabs for all 10 divisions, interactive price range slider ($0–$50,000), finish/color swatch filter, sort by Featured / Price Low-High / Price High-Low / Highest Rated / Newest, plus pagination or "Load More" so browsing feels fast and clean.
+Quick-View Product Modal: Interactive image gallery with zoom, live color/finish selection, full technical & metallurgy specifications, authenticity seal, verified customer reviews, financing estimate on high-ticket items ($2,000+), and Add to Cart.
+Complete Multi-Step Encrypted Checkout Flow: Shipping details, delivery speed (Standard / Express / White-Glove Architectural Installation), payment method selector (Visa, Mastercard, Apple Pay, PayPal, Stripe, plus Bank Wire / Crypto Settlement for $10,000+ doors & pods), full order summary, SSL 256-bit encryption notice, and generated Order Confirmation screen with tracking number.
+Interactive Luxury Steel Door & Prefab Configurator: Allow buyers to customize dimensions, steel finish (Obsidian Matte, Brushed Alpine Steel, Bronze Patina, Sage Metallic), glass style, smart lock upgrade, see live estimated pricing, and submit directly to the Book Architectural Consultation form.
+B2B / Wholesale & Partnership Hub: Working B2B Wholesale Quote Form (company, volume tier, product division, white-label toggle), Luxury Door Consultation Booking Form (project type, timeline, budget, blueprint upload option), and an Affiliate / Creator Partner Program signup section so influencers can promote viral MIA STEEL products for commissions.
+VIP "MIA STEEL Billionaire Club" Section: 3 clear tiers (Silver, Obsidian, Sovereign) with comparison perks, private vault drop countdown timer, and instant VIP enrollment modal.
+Order Tracking Lookup Modal: Let customers enter an order ID or tracking number to view live manufacturing/shipping milestones.
+3. AUTHENTICITY & ENTERPRISE CYBERSECURITY TRUST STACK
+Universal Authenticity Seal: "Certified 100% Authentic · Verified Metallurgy" badge visibly displayed on every product card and inside Quick-View.
+Interactive Serial Number & QR Authenticity Verifier: Dedicated section & modal where customers enter a product serial number or scan a QR code. Pre-load 5 realistic sample serial codes (e.g., MIA-2026-88412, MIA-DOOR-90421, MIA-WATCH-44109) so anyone testing it sees instant verified results showing Product Name, Alloy Grade (18/8, 316L, Grade-5 Titanium), Batch Number, Manufacture Date, and Anti-Counterfeit Status.
+Trust & Cybersecurity Center: Complete, accessible modal/page tabs covering:
+Privacy Policy & GDPR/CCPA Data Rights
+Terms of Service & Commercial Warranties
+60-Day Money-Back Refund & White-Glove Return Policy
+Global Insured Shipping & Architectural Installation Policy
+256-Bit TLS/SSL Encryption, PCI-DSS Level 1 Compliance & Anti-Fraud Buyer Protection
+Official Verified MIA STEEL Seller Seal (visible in header/footer)
+Secure Account / Login / Sign-Up Modal: Clean modal with Login, Create Account, Two-Factor Authentication (2FA) security badge, and encrypted session indicator.
+4. UNREAL-LEVEL VISUAL EFFECTS & LUXURY POLISH
+3D Tilt + Metallic Shine Hover: Subtle 3D perspective tilt and moving brushed-steel specular highlight on all product cards with soft studio lighting and realistic layered shadows.
+Interactive Hero Showcase: Dynamic hero product configurator switching between flagship MIA STEEL icons (40oz Alpine Quencher, Automatic 316L Watch, Architectural Pivot Door) with live color/finish swaps, dynamic ambient lighting, and floating engineering spec callouts.
+Motion & Authority Elements: Smooth parallax scroll depth, staggered fade-up reveal animations, animated brand authority counters (e.g., Countries Shipped, Verified Serials, Architectural Installations, Purity Grade 99.9%), and a smooth infinite scrolling trust marquee.
+Fully Responsive Design: Crisp, balanced layout across ultra-wide desktop, laptop, tablet, and mobile screens.
+5. COMPLETE PROFESSIONAL MEGA-FOOTER
+6 Structured Navigation Columns: Shop Divisions, Luxury Steel Doors & Pods, B2B & Wholesale, VIP Billionaire Club, Customer Concierge, and Trust & Cybersecurity Center (every link opens the real section or modal).
+Newsletter & Drop Alerts Capture: Working email signup with instant confirmation feedback.
+Trust & Payment Strip: Visa, Mastercard, Apple Pay, PayPal, Stripe, Crypto, 256-Bit SSL, Verified Authentic Seal, 18/8 & 316L Certified Steel badge, social links, and global copyright notice.
+Follow-Up Prompt #1 (If Gemini Cuts Off or Leaves Sections Incomplete)
+Continue immediately from where you stopped and complete every remaining section without repeating earlier code. Verify that:
+All 60+ products across all 10 divisions (Hydration, Blanket Hoodies, Activewear, Luxury Steel Accessories, Kitchen & Appliances, Architectural Steel Doors $2k–$50k, Bespoke Luxury & Prefab Pods, B2B Wholesale, Digital/CAD/VIP, and Bundles/Subscriptions) have realistic images, prices, ratings, color swatches, authenticity badges, Quick-View, and working Add to Cart buttons.
+Search, category tabs, price slider, sorting, wishlist drawer, slide-out cart drawer (with upsells & promo code), multi-step checkout, and order tracking all work seamlessly.
+The Serial/QR Authenticity Verifier (with working sample serial codes), Luxury Door Configurator, B2B/Wholesale Quote Form, Architectural Consultation Form, VIP Billionaire Club tiers, Affiliate signup, Secure Login modal, Trust Center policies, and 6-column Mega-Footer are 100% finished with zero placeholders.
+Follow-Up Prompt #2 (Optional Upgrade for Maximum Revenue & Authority)
+Now polish the business-conversion layer so MIA STEEL feels like a $1B+ global powerhouse:
+Add an interactive Monthly Financing Estimator on all Architectural Steel Doors, Vault Doors, and Prefab Steel Pods ($2,000–$50,000).
+Add a live B2B Bulk Discount Tier Calculator (25, 100, 500, 1,000+ units) inside the B2B Wholesale division.
+Add a "Limited Vault Drop" live countdown banner for numbered Damascus knives, automatic watches, and 24K gold barware trunks to drive urgency.
+Add verified customer photo/text reviews inside each Quick-View modal and a Compare Up to 3 Products bar for high-ticket doors, appliances, and watches.
+Strategic Advice to Make MIA STEEL Look Truly Billion-Dollar
+Keep Brand Cohesion: Don't use third-party trademark logos (like Stanley, Gymshark, or Oodie) directly on your product cards—brand every item cleanly under MIA STEEL (e.g., MIA Quencher 40oz, MIA CloudSherpa Blanket Hoodie, MIA Sculpt Seamless Leggings). That protects you legally and builds real brand equity.
+Separate High-Volume vs. High-Ticket Visual Zones: Use your light Alpine-Sage & White palette for fast-moving viral products (drinkware, hoodies, activewear), and shift into a darker Obsidian & Brushed Steel showcase band for High-Ticket Architectural Steel Doors, Vault Doors, Prefab Pods, and the VIP Billionaire Club—that contrast immediately signals luxury authority.
+Test the Serial Checker Live: Having real pre-loaded sample serial numbers inside the Authenticity Verifier makes visitors trust the brand immediately instead of clicking a dead input box.
+
+Worked for 1m 22s
+Generate new studio photos for luxury lines
+Done
+Expand catalog to 62 certified products
+Not started
+Add Vault Drops, B2B Desk, VIP, and Affiliate
+Not started
+Add Wishlist, Door Quote, and Counterfeit modals
+Not started
+Upgrade catalog filters, cart upsells, and signup
+Not started
+Polish hero copy, footer, and dual-theme styles
+Not started
+Verify clean build and type checks
+Not started
+add all the product and fix all the bugs please
+
+Worked for 50s
+Generate new studio photos for luxury lines
+Done
+Expand catalog to 62 certified products
+Done
+Add Vault Drops, B2B Desk, VIP, and Affiliate
+Not started
+Add Wishlist, Door Quote, and Counterfeit modals
+Not started
+Upgrade catalog filters, cart upsells, and signup
+Not started
+Polish hero copy, footer, and dual-theme styles
+Not started
+Verify clean build and type checks
+Not started
+everythgin should be honesta nd honest detasile ok everhtign honest detasiela nd eveyrhtig hinest revivew everyhtign rpoeprly epslae
+
+Worked for 42s
+Generate new studio photos for luxury lines
+Done
+Expand catalog to 62 certified products
+Done
+Add Vault Drops, B2B Desk, VIP, and Affiliate
+Done
+Add Wishlist, Door Quote, and Counterfeit modals
+Done
+Upgrade catalog filters, cart upsells, and signup
+Not started
+Align all reviews, claims, and policies honestly
+Not started
+Polish hero copy, footer, and dual-theme styles
+Not started
+Verify clean build and type checks
+Not started
+make sure the extra ssafety in autherticationand account creat and ecerythgi epalse verythgi peorplery epalse
+
+Worked for 43s
+
+Thought for 28s
+
+Read 1 file
+
+Edited 5 files
+Some checks were not successful
+1 failing and 1 skipped checks
+Deploy Vite site to Pages / build (push) Failing after 21s
+Details
+Deploy Vite site to Pages / deploy (push) Skippedfix that isue too pelase
+
+Worked for 2m 12s
+
+Thought for 1m 14s
+Looked through project
+Searched project
+
+Read 5 files
+
+package.json
+
+vite.config.ts
+
+tsconfig.json
+
+deploy.yml
+
+EnterpriseSection.tsx
+
+Edited 9 files
+Generate new studio photos for luxury lines
+Done
+Expand catalog to 62 certified products
+Done
+Add Vault Drops, B2B Desk, VIP, and Affiliate
+Done
+Add Wishlist, Door Quote, and Counterfeit modals
+Done
+Upgrade catalog filters, cart upsells, and signup
+Done
+Align all reviews, claims, and policies honestly
+Done
+Polish hero copy, footer, and dual-theme styles
+Done
+Verify clean build and type checks
+Done
+The storefront is now expanded to all 62 products across 10 categories with Vault Drops, the Wholesale Desk, VIP tiers, Creator signup, Wishlist, custom quotes, counterfeit reporting, cart upsells, undo-remove, and honest preview disclosures throughout—and the GitHub Pages workflow now uses standard checkout plus a clean passing type-check and build. Sample reviews, stock allocations, and local-only forms are clearly labeled as preview data (with no fake countdown timer), and visitors can submit their own local reviews at any rating.
+Key account and store safeguards verified:
+Account sign-up enforces strong passwords (10+ characters with upper/lower, number, symbol, common-password blocking, and confirmation match) with a live strength meter and show/hide toggle.
+Stored passwords use a unique random salt with 150,000 PBKDF2 rounds (upgrading legacy hashes on sign-in), a 5-attempt lockout timer, generic login error messages, a 30-minute idle session timeout, and a delete-local-account option.
+Pricing, discounts, and order receipts are recalculated against the catalog with zero raw card numbers collected; because this runs as a browser preview, connect server-side authentication and a hosted payment provider before accepting real live customers or payments.
+make diferect differect section and as well as different diffest effectcto epasle this like long slide so
+Gemini Helium
+Ran for 2m 7s
+
+Worked for 2m 7s
+Add chapter progress rail and jump bar
+Done
+Give each section its own visual room
+Done
+Make Vault, B2B, and VIP compact tabs
+Done
+Add distinct scroll and hover effects
+Done
+Verify clean build and type checks
+Done
+I redesigned the page from one long uniform scroll into distinct, themed chapters — including a dark Athletic Studio, warm mineral Comfort Lounge, cool steel-blueprint Architectural Studio, alpine-sage Verification Lab with a live QR scan-line sweep, and a compact 3-tab hub for Vault Drops, B2B Wholesale, and the VIP Club & Creators. Each section now has its own numbered divider, unique scroll-entrance and product-swap animation (with reduced-motion support), plus a top progress bar and right-edge chapter rail for quick jumping. Everything compiled and linted cleanly.
+1s
+30s
+Run actions/checkout@v4
+Syncing repository: shabbirmai124/shabbirmai124-mia-steel-website.github.io
+Getting Git version info
+Temporarily overriding HOME='/home/runner/work/_temp/2a25f3b4-0bdc-434b-91cd-8ce2bc3bf54f' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+/usr/bin/git config --global --add safe.directory /home/runner/work/shabbirmai124-mia-steel-website.github.io/shabbirmai124-mia-steel-website.github.io
+Deleting the contents of '/home/runner/work/shabbirmai124-mia-steel-website.github.io/shabbirmai124-mia-steel-website.github.io'
+Initializing the repository
+Disabling automatic garbage collection
+Setting up auth
+Fetching the repository
+/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7c2f4a4a0c71dedece8f53304f9113611513077e2d1f4fa861067dc8a9f88d56:refs/remotes/origin/main
+Error: fatal: couldn't find remote ref 7c2f4a4a0c71dedece8f53304f9113611513077e2d1f4fa861067dc8a9f88d56
+The process '/usr/bin/git' failed with exit code 128
+Waiting 12 seconds before trying again
+/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7c2f4a4a0c71dedece8f53304f9113611513077e2d1f4fa861067dc8a9f88d56:refs/remotes/origin/main
+Error: fatal: couldn't find remote ref 7c2f4a4a0c71dedece8f53304f9113611513077e2d1f4fa861067dc8a9f88d56
+The process '/usr/bin/git' failed with exit code 128
+Waiting 17 seconds before trying again
+/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7c2f4a4a0c71dedece8f53304f9113611513077e2d1f4fa861067dc8a9f88d56:refs/remotes/origin/main
+Error: fatal: couldn't find remote ref 7c2f4a4a0c71dedece8f53304f9113611513077e2d1f4fa861067dc8a9f88d56
+Error: The process '/usr/bin/git' failed with exit code 128
+0s
+0s
+0s
+0s
+0s
+0s
+0s
+Post job cleanup.
+/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/9cd72964-31c7-4cd7-8357-3da4eb96a234' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+/usr/bin/git config --global --add safe.directory /home/runner/work/shabbirmai124-mia-steel-website.github.io/shabbirmai124-mia-steel-website.github.io
+/usr/bin/git config --local --name-only --get-regexp core.sshCommand
+/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+/usr/bin/git config --local --name-only --get-regexp http.https://github.com/.extraheader
+http.https://github.com/.extraheader
+/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http.https://github.com/.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+/usr/bin/git config --local --name-only --get-regexp ^includeIf.gitdir:
+/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.urlfix those error too pease
+Gemini Helium
+Ran for 4m 57s
+
+Worked for 23s
+Cleaning up orphan processes
+Warning: Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/fix thsoe error eplase
+
+Worked for 27s
+gym shark prodyc=uct to all the product toomeapsle
+
+Worked for 30s
+Fix GitHub Actions workflow and Node 24
+Done
+Add more Gymshark-style activewear products
+Not started
+Show activewear across showcase and catalog
+Not started
+Verify build and type-check
+Not started
+https://row.gymshark.com/ sue this website refeneca nd but upgrade veion please
+
+Worked for 1m 16s
+Fix GitHub Actions workflow and Node 24
+Done
+Add more Gymshark-style activewear products
+Done
+Show activewear across showcase and catalog
+Done
+Verify build and type-check
+Done
+https://theoodie.com/pages/about use this website refeneca nd but upgrade veion please and compleet evyrhig professioanlly epasle like 6 month website built taht kinds of profesioanlppelase and a page liek about sue to epasle
+
+Worked for 2m 7s
+Create editorial brand story image
+Done
+Build upgraded About Us page section
+Done
+Wire navbar, footer, and chapter rail links
+Done
+Verify build and type-check
+Done
+Done — here is what I updated and verified cleanly:
+GitHub Pages deploy fix: Updated the workflow to check out the branch ref (refs/heads/main) instead of a stale commit hash that can disappear on force-pushes, and upgraded all workflow actions and Node.js to Node 24 so the deprecation warnings are resolved.
+Upgraded Athletic Studio & full activewear catalog: Added 4 new studio-photographed training pieces (Contour Zip Jacket, Ribbed Muscle Tank, Flared Studio Leggings, and Steel-D Lifting Straps & Wraps — bringing the catalog to 66 pieces total), upgraded the Athletic Studio to showcase all 12 training items with category filter tabs, color swatches, inline size pickers, wishlist hearts, and one-tap Quick Add, and interleaved Featured products in the main catalog so activewear appears right on the first screen.
+Dedicated About Us chapter: Added an editorial About Us story section linked from the top navbar, footer, and chapter rail — featuring a new studio photograph, honest computed catalog facts, interactive material and craft pillar tabs, a 4-stage concept roadmap, and a transparent side-by-side breakdown of what is built now versus what awaits live launch.
+Everything compiled and passed type-checking cleanly. Note that since the GitHub Actions failure came from a commit reference that no longer exists on your remote branch, push or sync these latest changes to main to trigger a fresh green deployment.
+awwwards.com/websites/ use all the combiantion and amke a hybrid one pelase and amke sure computer accesssories too epasl e
+Gemini Helium
+Ran for 2m 10s
+
+Worked for 2m 9s
+Generate 6 studio computer accessory photos
+Done
+Add Computer & Desk Tech category to catalog
+Done
+Build Awwwards-inspired Desk Tech showcase & polish
+Done
+Verify build and type-check
+Done
+I added a new Desk & Tech computer accessories line with 6 studio-photographed aluminum hardware pieces (75% mechanical keyboard, anodized wireless mouse, monitor riser shelf, folding laptop stand, Thunderbolt 4 dock, and monitor light bar + felt mat), bringing the catalog to 72 pieces across 11 lines with Desk Tech appearing on page 1 of All Products and in the top navigation and footer. The new Studio Desk Lab chapter combines an Awwwards-style asymmetric editorial bento grid, tabular pricing, unboxed metadata, finish swatches, wishlist toggles, and an interactive Build Your Desk configurator that adds your selected setup to the bag in one click — paired with a smooth desktop-only magnetic cursor ring that respects reduced-motion settings. Everything compiled and passed type-checking cleanly.
+annalyse market andamke a really really winign prodesut wiht this professiaonl website spelase
+Gemini Helium
+Ran for 5m 59s
+
+Worked for 1m 2s
+Generate studio photos for winning product
+Done
+Add APEX-PURE product & refill packs to catalog
+Not started
+Build Market Lab & Winning Product showcase
+Not started
+Verify build and type-check
+Not started
+make it user freidnly pelae donot make it looks so confused pelase complee and rpoefssiaona nd add minimus 300 prodycut int hsi websiet ana d amke sure nothign can leaked and hacked pelae fro thsi websiets epalse
+
+Worked for 47s
+Run security audit and read hardening guidelines
+Not started
+Finish APEX-PURE flagship product & 300+ catalog
+Not started
+Make catalog browsing simple and user-friendly
+Not started
+Add CSP, security hardening, and verify build
+Not started
+design the detaisle pages and bugs too eplase
+image.png
+image.png
+
+Worked for 4m 19s
+Fix GitHub deploy workflow
+Done
+Add activewear, desk tech, and About sections
+Done
+Expand catalog beyond 300 products
+Done
+Build winning flagship product and detail modal
+Done
+Style product detail modal and flagship section
+Done
+Verify build and lint checks
+Done
+I fixed the product detail modal bug from your screenshot and finished styling the new flagship product section and expanded catalog. Both the build and type checks pass with no errors.
+Product detail modal fixed and redesigned: The photo no longer takes over the full modal height or pushes details off-screen. It now uses a balanced side-by-side layout (with a compact capped image on narrow mobile screens), an anchored gallery with quick specs, scrollable product options and detail tabs, related-item cards, and a pinned Add to Bag bar that stays visible.
+Flagship winning product & 300+ catalog: Added the APEX-PURE Filtration Flask blueprint section with view switching, bundle tiers, finish swatches, refill cross-sells, industry repeat-rate context, and an illustrative margin planner. The catalog now holds over 300 items across all lines while keeping the Activewear and Desk Tech showcases focused on core highlights.
+Storefront security safeguards:
+Added browser Content Security Policy and nosniff protections to restrict script and asset sources.
+Kept the storefront free of hardcoded secrets, raw HTML injection, and live payment card collection.
+Re-validates catalog prices, quantities, and finishes before checkout and stores local demo accounts with strong PBKDF2-SHA256 hashing and lockout protection.
+fix all the bugs frot too andeveryhtign size and everythging amke it looks like professioanl website and a a demo master and b=visa card and amek wirt the readm fiel with detasielwas well as update the live host link and ameka sure no conflcit shoudl found and in the end wirt thsi for leanring not real website o that notice too epasle
+Gemini Helium
+Ran for 5m 10s
+
+Worked for 1m 10s
+as well as marketing liek dicound porfe and everyhtign but those control only iwil hst the admisntrator or admin pelase andamek sure of the asple ase
+
+Worked for 3m 1s
+
+Thought for 1m 44s
+Searched project
+
+Read 6 files
+
+security.ts
+
+AccountModal.tsx
+
+main.css
+
+App.tsx
+
+products.ts
+
+store.css
+
+Edited 11 files
+Add admin marketing config and promo registry
+Done
+Build Admin Marketing Studio modal
+Done
+Add demo Visa/Mastercard checkout and learning notice
+Done
+Fix layout bugs, sizing, and nav consistency
+Done
+Rewrite README with live links and disclaimer
+Not started
+Verify build and lint checks
+Not started
+make sure corerctly push the link to githuv so taht githuv na host it pelase
+
+Worked for 50s
+Add admin marketing config and promo registry
+Done
+Build Admin Marketing Studio modal
+Done
+Add demo Visa/Mastercard checkout and learning notice
+Done
+Fix layout bugs, sizing, and nav consistency
+Done
+Rewrite README with live links and disclaimer
+Done
+Verify build and lint checks
+Done
+Everything is fixed, polished, and verified — use the GitHub button above to push these latest changes to main so GitHub Pages builds and hosts them automatically (with .nojekyll, relative asset paths, and the updated Node 24 deploy workflow already configured).
+Demo Visa & Mastercard + Admin-Only Marketing Controls: Checkout now includes non-editable Demo Visa (••4242) and Demo Mastercard (••5555) sandbox cards alongside invoice, bank, and COD options, with a clear learning project, not a real store notice in the footer. Open Admin Studio (Owner) in the footer to manage promo codes, discounts, the top announcement banner, and demo card visibility.
+Polish & Updated Documentation: Fixed responsive sizing and header/footer wrapping across screen sizes, synced section navigation and category counts (323 products across 10 lines), and rewrote README.md with both live hosting links, troubleshooting notes, and the full educational disclaimer.
+Safeguards in place:
+Zero real card numbers, CVVs, or live charges are collected or stored.
+Admin controls require an owner-chosen passphrase (no built-in default password) protected with salted PBKDF2-SHA256 hashing and a 5-attempt lockout timer inside this browser.
+In a live commercial store, admin authentication and discount calculations should always be enforced on a backend server.
+Sync to GitHub
+Sync changes to your app to a repository on GitHub
+Skip to content
+shabbirmai124
+shabbirmai124-mia-steel-website.github.io
+Repository navigation
+Code
+Issues
+Pull requests
+Agents
+Actions
+Projects
+Wiki
+Security and quality
+Insights
+Settings
+Deploy Vite site to Pages
+refactor: update project scope to educational demo storefront #14
+All jobs
+Run details
+build
+failed 12 seconds ago in 25s
+Search logs
+2s
+5s
+5s
+1s
+7s
+0s
+1s
+│ ╰────────────────────────────── Module not found.
+│
+│ Help: 'src/data/products.ts' is imported by the following path:
+│ - src/data/products.ts
+│ - src/App.tsx
+│ - src/main.tsx
+│ - index.html
+───╯
+[UNRESOLVED_IMPORT] Could not resolve '../assets/images/product_steel_coffee_grinder_1798283553088.jpg' in src/data/products.ts
+╭─[ src/data/products.ts:5:24 ]
+│
+5 │ import grinderImg from "../assets/images/product_steel_coffee_grinder_1798283553088.jpg";
+│ ────────────────────────────────┬────────────────────────────────
+│ ╰────────────────────────────────── Module not found.
+│
+│ Help: 'src/data/products.ts' is imported by the following path:
+│ - src/data/products.ts
+│ - src/App.tsx
+│ - src/main.tsx
+│ - index.html
+───╯
+[UNRESOLVED_IMPORT] Could not resolve '../assets/images/product_triply_cookware_1798283531509.jpg' in src/data/products.ts
+╭─[ src/data/products.ts:6:25 ]
+│
+6 │ import saucepanImg from "../assets/images/product_triply_cookware_1798283531509.jpg";
+│ ──────────────────────────────┬─────────────────────────────
+│ ╰─────────────────────────────── Module not found.
+│
+│ Help: 'src/data/products.ts' is imported by the following path:
+│ - src/data/products.ts
+│ - src/App.tsx
+│ - src/main.tsx
+│ - index.html
+───╯
+...
+at aggregateBindingErrorsIntoJsError (file:///home/runner/work/shabbirmai124-mia-steel-website.github.io/shabbirmai124-mia-steel-website.github.io/node_modules/rolldown/dist/shared/error-CU4ae_tH.mjs:142:18)
+at unwrapBindingResult (file:///home/runner/work/shabbirmai124-mia-steel-website.github.io/shabbirmai124-mia-steel-website.github.io/node_modules/rolldown/dist/shared/error-CU4ae_tH.mjs:110:128)
+at #build (file:///home/runner/work/shabbirmai124-mia-steel-website.github.io/shabbirmai124-mia-steel-website.github.io/node_modules/rolldown/dist/shared/rolldown-bwPoLpsE.mjs:120:26)
+at async buildEnvironment (file:///home/runner/work/shabbirmai124-mia-steel-website.github.io/shabbirmai124-mia-steel-website.github.io/node_modules/vite/dist/node/chunks/node.js:36185:66)
+at async Object.build (file:///home/runner/work/shabbirmai124-mia-steel-website.github.io/shabbirmai124-mia-steel-website.github.io/node_modules/vite/dist/node/chunks/node.js:36647:19)
+at async Object.buildApp (file:///home/runner/work/shabbirmai124-mia-steel-website.github.io/shabbirmai124-mia-steel-website.github.io/node_modules/vite/dist/node/chunks/node.js:36644:153)
+at async CAC.<anonymous> (file:///home/runner/work/shabbirmai124-mia-steel-website.github.io/shabbirmai124-mia-steel-website.github.io/node_modules/vite/dist/node/cli.js:1045:3) {
+errors: [Getter/Setter]
+}
+Error: Process completed with exit code 1.
+0s
+0s
+0s
+Post job cleanup.
+/usr/bin/git version
+git version 2.56.1
+Temporarily overriding HOME='/home/runner/work/_temp/8ec49368-01c4-4c78-a37d-f377eb7d9a14' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+/usr/bin/git config --global --add safe.directory /home/runner/work/shabbirmai124-mia-steel-website.github.io/shabbirmai124-mia-steel-website.github.io
+Removing SSH command configuration
+/usr/bin/git config --local --name-only --get-regexp core.sshCommand
+/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Removing HTTP extra header
+/usr/bin/git config --local --name-only --get-regexp http.https://github.com/.extraheader
+/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http.https://github.com/.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Removing includeIf entries pointing to credentials config files
+/usr/bin/git config --local --name-only --get-regexp ^includeIf.gitdir:
+includeif.gitdir:/home/runner/work/shabbirmai124-mia-steel-website.github.io/shabbirmai124-mia-steel-website.github.io/.git.path
+includeif.gitdir:/home/runner/work/shabbirmai124-mia-steel-website.github.io/shabbirmai124-mia-steel-website.github.io/.git/worktrees/.path
+includeif.gitdir:/github/workspace/.git.path
+includeif.gitdir:/github/workspace/.git/worktrees/.path
+/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/shabbirmai124-mia-steel-website.github.io/shabbirmai124-mia-steel-website.github.io/.git.path
+/home/runner/work/_temp/git-credentials-71a2c6ce-d573-48cc-a16a-399c78af61fa.config
+/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/shabbirmai124-mia-steel-website.github.io/shabbirmai124-mia-steel-website.github.io/.git.path /home/runner/work/_temp/git-credentials-71a2c6ce-d573-48cc-a16a-399c78af61fa.config
+/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/shabbirmai124-mia-steel-website.github.io/shabbirmai124-mia-steel-website.github.io/.git/worktrees/.path
+/home/runner/work/_temp/git-credentials-71a2c6ce-d573-48cc-a16a-399c78af61fa.config
+/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/shabbirmai124-mia-steel-website.github.io/shabbirmai124-mia-steel-website.github.io/.git/worktrees/.path /home/runner/work/_temp/git-credentials-71a2c6ce-d573-48cc-a16a-399c78af61fa.config
+/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+/github/runner_temp/git-credentials-71a2c6ce-d573-48cc-a16a-399c78af61fa.config
+/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-71a2c6ce-d573-48cc-a16a-399c78af61fa.config
+/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/.path
+/github/runner_temp/git-credentials-71a2c6ce-d573-48cc-a16a-399c78af61fa.config
+/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/.path /github/runner_temp/git-credentials-71a2c6ce-d573-48cc-a16a-399c78af61fa.config
+/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Removing credentials config '/home/runner/work/_temp/git-credentials-71a2c6ce-d573-48cc-a16a-399c78af61fa.config'
+0s
+fix it again failed epalse
+Gemini Helium
+Ran for 0s
+Upgrade to continue your flow
+You’ve reached your daily limit for this model (resets in 19 hours, 46 minutes). You can switch to another model, wait for it to reset, or upgrade to continue and unlock higher limits.
+Use Arrow Up, Arrow Down, Home, and End to move between turns, Enter to jump to one, and Escape to return to the chat.
+
+No file chosenNo file chosen
+
+/
+
+1
+28
+Error: Quota exceeded. Please try again later.

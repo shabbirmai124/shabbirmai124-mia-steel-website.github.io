@@ -388,6 +388,7 @@ export function CatalogSection({
                     <button
                       type="button"
                       className="product-media-btn"
+                      data-finish={activeFinish}
                       onClick={() => onQuickView(product, activeFinish)}
                       aria-label={`View details for ${product.name}`}
                     >
@@ -508,7 +509,7 @@ export function CatalogSection({
                             </button>
                           ))}
                           <span className="product-variant-hint">
-                            {defaultVariant.label}
+                            {FINISH_META[activeFinish].name} · {defaultVariant.label}
                           </span>
                         </div>
                         <span

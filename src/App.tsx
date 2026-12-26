@@ -1460,7 +1460,7 @@ export default function App() {
           onSelectItem={handleOpenQuickView}
         />
 
-        {/* SECTION 2: Full E-Commerce Storefront Catalog (300+ Products) */}
+        {/* SECTION 2: Full E-Commerce Storefront Catalog (Unique Winning Products) */}
         <CatalogSection
           activeCategory={activeCategory}
           wishlistIds={wishlistIds}

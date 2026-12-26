@@ -2,7 +2,7 @@
 
 > Built for altitude. Crafted for everyday utility. *(Educational Learning Storefront)*
 
-An interactive multi-category e-commerce storefront demo featuring **323 products across 10 divisions**, editorial showcase chapters, a redesigned side-by-side product detail modal, an **owner-only Admin Marketing Studio**, and a **sandbox Demo Visa & Mastercard checkout** — built with **React 19, TypeScript, WebGL2, GSAP, Lenis, and Vite** with zero backend required.
+An interactive multi-category e-commerce storefront demo featuring **74 unique winning products across 10 divisions** (zero duplicates, each with 4–6 color options), editorial showcase chapters, a redesigned side-by-side product detail modal, an **owner-only Admin Marketing Studio**, and a **sandbox Demo Visa & Mastercard checkout** — built with **React 19, TypeScript, WebGL2, GSAP, Lenis, and Vite** with zero backend required.
 
 ## Live Hosting Links
 
@@ -18,7 +18,7 @@ An interactive multi-category e-commerce storefront demo featuring **323 product
 
 ### Storefront & Product Experience
 - **WebGL2 Alpine Hero & CAD Cutaway** — Shaded procedural contour terrain, pointer-tilt hero flask, thermal split-comparison slider (`4°C` cold / `85°C` hot), and live WebGL2 cutaway schematic canvas.
-- **323-Product Master Catalog (10 Lines)** — Search, sort, category filter tabs, max-price slider, in-stock toggle, paginated Load More (`12` per page), finish swatches, wishlist saves, and Quick Add.
+- **74-Product Unique Master Catalog (10 Lines)** — Zero duplicate products; every item offers **4–6 distinct color options** with live visual finish feedback, search, sort, category filter tabs, max-price slider, in-stock toggle, paginated Load More (`12` per page), wishlist saves, and Quick Add.
   - Bottles & Hydration (`APEX-PURE Filtration Flask`, tumblers, jugs, UV bottles)
   - Wearable Blanket Hoodies & Comfort Throws
   - Performance Activewear Studio (seamless tops, leggings, shorts, outerwear, lifting gear)
@@ -72,8 +72,7 @@ shabbirmai124-mia-steel-website.github.io/
 │   │   └── images/                # Bundled local product & editorial photography
 │   ├── components/                # Catalog, modals, Admin Studio, Demo Checkout, Footer, About, etc.
 │   ├── data/
-│   │   ├── products.ts            # Core 75 products, finishes, promo registry & shipping constants
-│   │   ├── expandedCatalog.ts     # 248 additional SKUs across 10 categories (323 total)
+│   │   ├── products.ts            # 74 unique products, 4–6 color options, promo registry & shipping rules
 │   │   └── marketing.ts           # Admin-managed banner, promo rules & demo card toggles
 │   ├── styles/
 │   │   ├── main.css               # Design tokens, dual themes, base typography & header
@@ -145,6 +144,6 @@ This project is licensed under the **Apache License 2.0**. See the [LICENSE](./L
 
 **Important:** This website is built strictly for **educational, portfolio, and learning purposes**. It is **not a real commercial e-commerce business**.
 
-- All **323 products, prices, stock badges, reviews, ratings, serial codes, and unit-economics figures** are illustrative demo data.
+- All **74 unique products, prices, stock badges, reviews, ratings, serial codes, and unit-economics figures** are illustrative demo data.
 - The **Demo Visa (`•••• 4242`)** and **Demo Mastercard (`•••• 5555`)** checkout cards are **non-real sandbox displays** — no real card numbers, CVVs, or live charges are collected or processed.
 - User accounts, order receipts, promo codes, and the **Admin Marketing Studio** are stored locally inside your browser (`localStorage` / `sessionStorage`) to demonstrate frontend architecture and security patterns. Before launching a real online store, real authentication, admin authorization, payment processing, inventory, and discount validation must run on a secure backend server.

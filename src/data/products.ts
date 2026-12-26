@@ -1,4 +1,3 @@
-import { EXPANDED_CATALOG_PRODUCTS } from './expandedCatalog';
 import kettleImg from '../assets/images/product_espresso_machine_1798284372294.jpg';
 import toasterImg from '../assets/images/product_air_fryer_1798285070342.jpg';
 import blenderImg from '../assets/images/product_air_fryer_1798285070342.jpg';
@@ -286,7 +285,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Preview concept spec',
     warranty: 'Sealed freshness guarantee target',
-    finishes: ['basalt', 'sage', 'glacier'],
+    finishes: ['basalt', 'sage', 'glacier', 'sand'],
     defaultVariantIndex: 0,
     variants: [
       { label: '3-Pack (6 Mo Target)', price: 24, weight: '145 g', dimensions: 'Fits all APEX-PURE cages' },
@@ -878,7 +877,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 24 hrs',
     warranty: '1-year stitch guarantee',
-    finishes: ['sage', 'basalt', 'slate'],
+    finishes: ['sage', 'basalt', 'slate', 'glacier'],
     defaultVariantIndex: 1,
     variants: [
       { label: 'Small · 5"', price: 54, weight: '148 g', dimensions: 'Waist 74–78 cm' },
@@ -911,7 +910,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 24 hrs',
     warranty: '1-year stitch guarantee',
-    finishes: ['basalt', 'sage', 'slate'],
+    finishes: ['basalt', 'sage', 'slate', 'glacier'],
     defaultVariantIndex: 1,
     variants: [
       { label: 'Small', price: 78, weight: '410 g', dimensions: 'Inseam 73 cm' },
@@ -978,7 +977,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 24 hrs',
     warranty: '5-year bag warranty',
-    finishes: ['basalt', 'sage', 'slate'],
+    finishes: ['basalt', 'sage', 'slate', 'glacier'],
     defaultVariantIndex: 0,
     variants: [
       { label: '35 L · Daily Gym', price: 118, weight: '1.15 kg', dimensions: '50 × 26 × 26 cm' },
@@ -1009,7 +1008,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 1–2 days',
     warranty: 'Lifetime steel buckle warranty',
-    finishes: ['basalt', 'sage'],
+    finishes: ['basalt', 'sage', 'glacier', 'sand'],
     defaultVariantIndex: 1,
     variants: [
       { label: 'Small · 65–80 cm', price: 128, weight: '1.12 kg', dimensions: '10 mm × 10 cm width' },
@@ -1154,7 +1153,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 24 hrs',
     warranty: 'Lifetime steel D-ring warranty',
-    finishes: ['basalt', 'sage'],
+    finishes: ['basalt', 'sage', 'glacier', 'sand'],
     defaultVariantIndex: 0,
     variants: [
       { label: 'Standard Pair', price: 38, weight: '215 g', dimensions: '58 cm strap · 45 cm wrap' },
@@ -1188,7 +1187,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 1–2 days',
     warranty: '10-year cookware warranty',
-    finishes: ['glacier', 'basalt'],
+    finishes: ['glacier', 'basalt', 'sage', 'sand'],
     defaultVariantIndex: 1,
     variants: [
       { label: '1.8 L · 16 cm', price: 98, weight: '1.1 kg', dimensions: '160 × 95 mm' },
@@ -1221,7 +1220,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 2–3 days',
     warranty: '10-year cookware warranty',
-    finishes: ['glacier'],
+    finishes: ['glacier', 'sage', 'basalt', 'sand'],
     defaultVariantIndex: 0,
     variants: [
       { label: '3-Piece Core', price: 248, weight: '4.6 kg', dimensions: '24 cm Pan · 5.5 L Pot · 3 L Bowl' },
@@ -1252,7 +1251,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 24 hrs',
     warranty: '10-year steel warranty',
-    finishes: ['sage', 'glacier', 'basalt'],
+    finishes: ['sage', 'glacier', 'basalt', 'sand'],
     defaultVariantIndex: 0,
     variants: [
       { label: '2-Tier · 1.2 L', price: 64, weight: '720 g', dimensions: '165 × Ø132 mm' },
@@ -1283,7 +1282,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 24 hrs',
     warranty: '10-year steel warranty',
-    finishes: ['glacier', 'basalt'],
+    finishes: ['glacier', 'basalt', 'sage', 'sand'],
     defaultVariantIndex: 0,
     variants: [
       { label: '7-Piece Kitchen', price: 82, weight: '890 g', dimensions: '26–33 cm lengths' },
@@ -1317,7 +1316,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 1–2 days',
     warranty: '2-year electric warranty',
-    finishes: ['glacier', 'basalt', 'sage'],
+    finishes: ['glacier', 'basalt', 'sage', 'sand'],
     defaultVariantIndex: 0,
     variants: [
       { label: '0.9 L · 1200W', price: 129, power: '1200 W · 110–240 V', dimensions: '240 × 175 × 205 mm' },
@@ -1348,7 +1347,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 1–2 days',
     warranty: '2-year electric warranty',
-    finishes: ['sage', 'glacier', 'basalt'],
+    finishes: ['sage', 'glacier', 'basalt', 'sand'],
     defaultVariantIndex: 0,
     variants: [
       { label: '2-Slice · 950W', price: 114, power: '950 W · 110–240 V', dimensions: '278 × 182 × 198 mm' },
@@ -1379,7 +1378,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 2–3 days',
     warranty: '2-year electric warranty',
-    finishes: ['basalt', 'glacier'],
+    finishes: ['basalt', 'glacier', 'sage', 'sand'],
     defaultVariantIndex: 0,
     variants: [
       { label: '1.5 L · 1200W', price: 168, power: '1200 W · 22,000 RPM', dimensions: '175 × 175 × 410 mm' },
@@ -1410,7 +1409,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 1–2 days',
     warranty: '2-year electric warranty',
-    finishes: ['basalt', 'glacier'],
+    finishes: ['basalt', 'glacier', 'sage', 'sand'],
     defaultVariantIndex: 0,
     variants: [
       { label: '40 mm Conical', price: 148, power: '180 W · Low RPM', dimensions: '128 × 178 × 292 mm' },
@@ -1442,7 +1441,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 24 hrs',
     warranty: '2-year electric warranty',
-    finishes: ['glacier', 'basalt'],
+    finishes: ['glacier', 'basalt', 'sage', 'sand'],
     defaultVariantIndex: 0,
     variants: [
       { label: 'Pro · 14 mm', price: 249, power: '65 W · 4h USB-C battery', dimensions: '245 × 178 × 68 mm' },
@@ -1509,7 +1508,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 7–10 days',
     warranty: '10-year frame warranty',
-    finishes: ['glacier', 'basalt', 'slate'],
+    finishes: ['glacier', 'basalt', 'slate', 'sage'],
     defaultVariantIndex: 0,
     isFreight: true,
     variants: [
@@ -1543,7 +1542,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Made to order · 14–18 days',
     warranty: '15-year structural warranty',
-    finishes: ['sage', 'glacier', 'basalt'],
+    finishes: ['sage', 'glacier', 'basalt', 'sand'],
     defaultVariantIndex: 0,
     isFreight: true,
     variants: [
@@ -1643,7 +1642,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 24 hrs',
     warranty: '2-year frame warranty',
-    finishes: ['glacier', 'basalt', 'slate'],
+    finishes: ['glacier', 'basalt', 'slate', 'sage'],
     defaultVariantIndex: 0,
     variants: [
       { label: 'Standard · 54 mm', price: 148, weight: '19 g', dimensions: '54–18–145 mm' },
@@ -1674,7 +1673,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 24 hrs',
     warranty: 'Lifetime finish warranty',
-    finishes: ['glacier', 'basalt', 'sand'],
+    finishes: ['glacier', 'basalt', 'sand', 'sage'],
     defaultVariantIndex: 0,
     variants: [
       { label: 'Cuff + Signet Set', price: 94, weight: '42 g', dimensions: 'Ring US 9 · Adjustable cuff' },
@@ -1707,7 +1706,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 1–2 days',
     warranty: 'Lifetime shell warranty',
-    finishes: ['glacier', 'basalt', 'slate'],
+    finishes: ['glacier', 'basalt', 'slate', 'sage'],
     defaultVariantIndex: 0,
     variants: [
       { label: 'Carry-On · 36 L', price: 690, weight: '4.1 kg', dimensions: '55 × 40 × 23 cm' },
@@ -1772,7 +1771,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Delivered in seconds',
     warranty: 'Never expires',
-    finishes: ['sage', 'basalt'],
+    finishes: ['sage', 'basalt', 'glacier', 'sand'],
     defaultVariantIndex: 1,
     variants: [
       { label: '$50 Value', price: 50 },
@@ -1840,7 +1839,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 24 hrs',
     warranty: 'Lifetime structural warranty',
-    finishes: ['glacier', 'basalt', 'sage'],
+    finishes: ['glacier', 'basalt', 'sage', 'sand'],
     defaultVariantIndex: 0,
     variants: [
       { label: 'Full 4-Piece Desk Kit', price: 198, weight: '1.42 kg', dimensions: '310 × 210 × 22 mm' },
@@ -1872,7 +1871,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 2–3 days',
     warranty: '3-year machine warranty',
-    finishes: ['glacier', 'sage', 'basalt'],
+    finishes: ['glacier', 'sage', 'basalt', 'sand'],
     defaultVariantIndex: 0,
     variants: [
       { label: 'Single Boiler · PID', price: 790, power: '1450 W · 15 Bar Pump', dimensions: '280 × 245 × 340 mm' },
@@ -1904,7 +1903,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Freight · 5–8 days',
     warranty: '10-year tub shell warranty',
-    finishes: ['basalt', 'glacier', 'sage'],
+    finishes: ['basalt', 'glacier', 'sage', 'sand'],
     defaultVariantIndex: 0,
     isFreight: true,
     variants: [
@@ -2142,7 +2141,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 24 hrs',
     warranty: '2-year device warranty',
-    finishes: ['glacier', 'sage', 'sand'],
+    finishes: ['glacier', 'sage', 'sand', 'basalt'],
     defaultVariantIndex: 0,
     variants: [
       { label: 'Pro Face Mask', price: 298, power: 'USB-C · 120 LEDs', dimensions: 'Includes travel case' },
@@ -2208,7 +2207,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 2–4 days',
     warranty: 'Lifetime steel warranty',
-    finishes: ['glacier', 'basalt'],
+    finishes: ['glacier', 'basalt', 'sage', 'sand'],
     defaultVariantIndex: 0,
     variants: [
       { label: 'Pair · 4–24 kg each', price: 590, weight: '48 kg total', dimensions: 'Compact home rack' },
@@ -2243,7 +2242,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Built to order · 8–12 weeks',
     warranty: '25-year structural warranty',
-    finishes: ['basalt', 'sage', 'glacier'],
+    finishes: ['basalt', 'sage', 'glacier', 'sand'],
     defaultVariantIndex: 0,
     variants: [
       { label: 'Solo Office · 12 m²', price: 38500, weight: '3,200 kg', dimensions: '4.0 × 3.0 × 2.8 m' },
@@ -2278,7 +2277,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 24 hrs',
     warranty: 'Lifetime sharpening & blade',
-    finishes: ['basalt', 'glacier'],
+    finishes: ['basalt', 'glacier', 'sage', 'sand'],
     defaultVariantIndex: 0,
     variants: [
       { label: '8" Chef Blade', price: 184, weight: '218 g', dimensions: '205 mm edge · 61 HRC' },
@@ -2309,7 +2308,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 24 hrs',
     warranty: '10-year cookware warranty',
-    finishes: ['glacier', 'sage'],
+    finishes: ['glacier', 'sage', 'basalt', 'sand'],
     defaultVariantIndex: 0,
     variants: [
       { label: '4-Bowl Set + Lids', price: 78, weight: '1.6 kg', dimensions: '1.2 L to 5.0 L nested' },
@@ -2343,7 +2342,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 1–2 days',
     warranty: '2-year electric warranty',
-    finishes: ['glacier', 'sage', 'basalt'],
+    finishes: ['glacier', 'sage', 'basalt', 'sand'],
     defaultVariantIndex: 0,
     variants: [
       { label: '14 L · Compact', price: 248, power: '1650 W · 110–240 V', dimensions: '340 × 320 × 275 mm' },
@@ -2378,7 +2377,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Freight · 5–10 days',
     warranty: 'Lifetime anti-pry warranty',
-    finishes: ['basalt', 'glacier', 'slate'],
+    finishes: ['basalt', 'glacier', 'slate', 'sage'],
     defaultVariantIndex: 0,
     variants: [
       { label: 'Compact · 42 L', price: 1890, weight: '86 kg', dimensions: '480 × 380 × 360 mm' },
@@ -2412,7 +2411,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Made to order · 6–8 weeks',
     warranty: '20-year structural warranty',
-    finishes: ['basalt', 'sage', 'glacier'],
+    finishes: ['basalt', 'sage', 'glacier', 'sand'],
     defaultVariantIndex: 0,
     variants: [
       { label: '1200 × 2400 mm', price: 8900, weight: '380 kg', dimensions: 'Custom rough opening' },
@@ -2445,7 +2444,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 24 hrs',
     warranty: 'Multi-product warranty',
-    finishes: ['basalt', 'sage', 'slate'],
+    finishes: ['basalt', 'sage', 'slate', 'glacier'],
     defaultVariantIndex: 0,
     variants: [
       { label: 'Complete 3-Piece Kit', price: 210, weight: '2.65 kg', dimensions: 'Free express shipping' },
@@ -2476,7 +2475,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Instant download link',
     warranty: 'Free lifetime updates',
-    finishes: ['glacier'],
+    finishes: ['glacier', 'sage', 'basalt', 'sand'],
     defaultVariantIndex: 0,
     variants: [
       { label: 'Studio License', price: 149, dimensions: 'Up to 5 seats' },
@@ -2545,7 +2544,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 24 hrs',
     warranty: '2-year hardware warranty',
-    finishes: ['basalt', 'glacier', 'slate'],
+    finishes: ['basalt', 'glacier', 'slate', 'sage'],
     defaultVariantIndex: 0,
     variants: [
       { label: 'Standard Wireless', price: 118, weight: '96 g', dimensions: '121 × 65 × 38 mm' },
@@ -2579,7 +2578,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 1–2 days',
     warranty: '5-year structural warranty',
-    finishes: ['basalt', 'glacier', 'sage'],
+    finishes: ['basalt', 'glacier', 'sage', 'sand'],
     defaultVariantIndex: 0,
     variants: [
       { label: '90 cm · Single', price: 189, weight: '3.9 kg', dimensions: '90 × 23 × 12 cm' },
@@ -2612,7 +2611,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 24 hrs',
     warranty: '5-year hinge warranty',
-    finishes: ['glacier', 'basalt', 'slate'],
+    finishes: ['glacier', 'basalt', 'slate', 'sage'],
     defaultVariantIndex: 0,
     variants: [
       { label: '13–16" Studio', price: 88, weight: '640 g', dimensions: '240 × 210 × 26 mm folded' },
@@ -2645,7 +2644,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 24 hrs',
     warranty: '2-year electronics warranty',
-    finishes: ['slate', 'basalt', 'glacier'],
+    finishes: ['slate', 'basalt', 'glacier', 'sage'],
     defaultVariantIndex: 0,
     variants: [
       { label: '6-Port Travel', price: 149, weight: '195 g', dimensions: '108 × 56 × 16 mm' },
@@ -2678,7 +2677,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
     leadTime: 'Ships in 24 hrs',
     warranty: '2-year LED warranty',
-    finishes: ['basalt', 'sage', 'sand'],
+    finishes: ['basalt', 'sage', 'sand', 'glacier'],
     defaultVariantIndex: 0,
     variants: [
       { label: 'Light + 80×35 cm Mat', price: 134, weight: '890 g', dimensions: '45 cm light bar' },
@@ -2691,7 +2690,6 @@ export const PRODUCTS: Product[] = [
       { label: 'Desk Mat', value: '4 mm dense merino-wool felt blend' },
     ],
   },
-  ...EXPANDED_CATALOG_PRODUCTS,
 ];
 
 export const VAULT_DROPS = [

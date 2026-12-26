@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-  base: '/shabbirmai124-mia-steel-website.github.io/',
+  base: './',
   plugins: [react()],
   server: {
     port: 3000,

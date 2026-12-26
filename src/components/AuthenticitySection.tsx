@@ -124,8 +124,16 @@ export function AuthenticitySection({
   const currentScans = result ? scanCounts[result.normalizedCode] ?? 1 : 0;
 
   return (
-    <section id="authenticity" className="auth-section">
+    <section
+      id="authenticity"
+      className="auth-section auth-lab-room fx-section fx-verify"
+    >
       <div className="container">
+        <div className="chapter-divider">
+          <span className="chapter-num">08</span>
+          <span className="chapter-rule" aria-hidden="true" />
+          <span className="chapter-tag">Verification Lab</span>
+        </div>
         <div className="auth-grid">
           <div className="auth-copy">
             <p className="section-kicker">Official Storefront · Serial Registry</p>
@@ -279,7 +287,12 @@ export function AuthenticitySection({
                         : 'No matching record in this catalog preview.'}
                     </span>
                   </div>
-                  {result.digest ? <HashQrMatrix digest={result.digest} /> : null}
+                  {result.digest ? (
+                    <div className="auth-qr-scanner">
+                      <HashQrMatrix digest={result.digest} />
+                      <span className="auth-scan-line" aria-hidden="true" />
+                    </div>
+                  ) : null}
                 </div>
 
                 <div className="spec-list auth-spec-list">

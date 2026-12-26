@@ -25,11 +25,17 @@ import type {
   SavedOrder,
 } from './data/products';
 import { CatalogSection } from './components/CatalogSection';
+import { WinningProductSection } from './components/WinningProductSection';
 import { ActivewearShowcase } from './components/ActivewearShowcase';
 import { BlanketsShowcase } from './components/BlanketsShowcase';
 import { DoorsShowcase } from './components/DoorsShowcase';
+import { DeskTechShowcase } from './components/DeskTechShowcase';
 import { EnterpriseSection } from './components/EnterpriseSection';
+import type { EnterpriseTab } from './components/EnterpriseSection';
+import { SectionNavigator } from './components/SectionNavigator';
+import { EditorialCursor } from './components/EditorialCursor';
 import { SocialProofSection } from './components/SocialProofSection';
+import { AboutSection } from './components/AboutSection';
 import { AuthenticitySection } from './components/AuthenticitySection';
 import { ProductModal } from './components/ProductModal';
 import { CartDrawer } from './components/CartDrawer';
@@ -60,7 +66,7 @@ const SESSION_IDLE_TIMEOUT_MS = 30 * 60 * 1000;
 
 const MARQUEE_ITEMS = [
   'MIA STEEL Preview Storefront',
-  '62 Catalog Pieces Across 10 Lines',
+  `${PRODUCTS.length} Catalog Pieces Across 11 Lines`,
   '18/8 & 316L Target Material Specs',
   '30-Night Blanket Trial Policy',
   '100% Honest Preview Disclosures',
@@ -274,6 +280,7 @@ export default function App() {
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [quickViewFinish, setQuickViewFinish] = useState<FinishId>('sage');
   const [quoteProduct, setQuoteProduct] = useState<Product | null>(null);
+  const [enterpriseTab, setEnterpriseTab] = useState<EnterpriseTab>('vault');
   const [counterfeitOpen, setCounterfeitOpen] = useState<boolean>(false);
   const [counterfeitSerial, setCounterfeitSerial] = useState<string>('');
   const [undoRemovedItem, setUndoRemovedItem] = useState<BagItem | null>(null);
@@ -593,7 +600,27 @@ export default function App() {
     };
     window.addEventListener('load', handleLoad);
 
+    const fxObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in-view');
+            fxObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -60px 0px' }
+    );
+    document.querySelectorAll('.fx-section').forEach((el) => {
+      if (prefersReduced) {
+        el.classList.add('is-in-view');
+      } else {
+        fxObserver.observe(el);
+      }
+    });
+
     return () => {
+      fxObserver.disconnect();
       window.removeEventListener('load', handleLoad);
       if (stageTimerRef.current !== null) {
         window.clearTimeout(stageTimerRef.current);
@@ -690,7 +717,17 @@ export default function App() {
   ]);
 
   const scrollToId = (sectionId: string) => {
-    const target = document.getElementById(sectionId);
+    let resolvedId = sectionId;
+    if (sectionId === 'wholesale') {
+      setEnterpriseTab('b2b');
+      resolvedId = 'vault';
+    } else if (sectionId === 'vip') {
+      setEnterpriseTab('vip');
+      resolvedId = 'vault';
+    } else if (sectionId === 'vault') {
+      setEnterpriseTab('vault');
+    }
+    const target = document.getElementById(resolvedId);
     if (!target) return;
     if (lenisRef.current) {
       lenisRef.current.scrollTo(target, { offset: 0 });
@@ -705,7 +742,9 @@ export default function App() {
     e: ReactMouseEvent<HTMLAnchorElement>,
     sectionId: string
   ) => {
-    const target = document.getElementById(sectionId);
+    const resolvedId =
+      sectionId === 'wholesale' || sectionId === 'vip' ? 'vault' : sectionId;
+    const target = document.getElementById(resolvedId);
     if (!target) return;
     e.preventDefault();
     scrollToId(sectionId);
@@ -968,6 +1007,7 @@ export default function App() {
   return (
     <>
       <div className="grain-overlay" aria-hidden="true" />
+      <SectionNavigator onJump={scrollToId} />
 
       <header
         className={`site-header${headerScrolled ? ' is-scrolled' : ''}`}
@@ -1016,11 +1056,11 @@ export default function App() {
               Apparel
             </a>
             <a
-              href="#blankets"
+              href="#desktech"
               className="nav-link"
-              onClick={(e) => scrollToSection(e, 'blankets')}
+              onClick={(e) => scrollToSection(e, 'desktech')}
             >
-              Hoodies
+              Desk Tech
             </a>
             <a
               href="#authenticity"
@@ -1028,6 +1068,13 @@ export default function App() {
               onClick={(e) => scrollToSection(e, 'authenticity')}
             >
               Verify
+            </a>
+            <a
+              href="#about"
+              className="nav-link"
+              onClick={(e) => scrollToSection(e, 'about')}
+            >
+              About
             </a>
             <button
               type="button"
@@ -1356,7 +1403,15 @@ export default function App() {
           </div>
         </div>
 
-        {/* SECTION 2: Full E-Commerce Storefront Catalog (62 Products) */}
+        {/* FLAGSHIP MARKET-LED PRODUCT: APEX-PURE Filtration Flask */}
+        <WinningProductSection
+          onQuickAdd={(product, fid, varIdx) =>
+            addProductToBag(product, fid, varIdx, 1, true)
+          }
+          onSelectItem={handleOpenQuickView}
+        />
+
+        {/* SECTION 2: Full E-Commerce Storefront Catalog (300+ Products) */}
         <CatalogSection
           activeCategory={activeCategory}
           wishlistIds={wishlistIds}
@@ -1369,9 +1424,14 @@ export default function App() {
           onToggleWishlist={handleToggleWishlist}
         />
 
-        {/* SECTION 3: Performance Activewear Spotlight */}
+        {/* SECTION 3: Performance Activewear Studio (Full 12-Piece Training Line) */}
         <ActivewearShowcase
+          wishlistIds={wishlistIds}
           onSelectItem={handleOpenQuickView}
+          onQuickAdd={(product, fid, varIdx) =>
+            addProductToBag(product, fid, varIdx, 1, true)
+          }
+          onToggleWishlist={handleToggleWishlist}
           onViewAllActivewear={() => handleViewCategory('apparel')}
         />
 
@@ -1385,6 +1445,29 @@ export default function App() {
         <DoorsShowcase
           onSelectDoor={handleOpenQuickView}
           onViewAllDoors={() => handleViewCategory('doors')}
+        />
+
+        {/* SECTION 4B: Studio Desk Lab (Computer & Desk Accessories) */}
+        <DeskTechShowcase
+          wishlistIds={wishlistIds}
+          onSelectItem={handleOpenQuickView}
+          onQuickAdd={(product, fid, varIdx) =>
+            addProductToBag(product, fid, varIdx, 1, true)
+          }
+          onAddBundle={(items) => {
+            items.forEach(({ product, finish, variantIndex }, idx) => {
+              addProductToBag(
+                product,
+                finish,
+                variantIndex,
+                1,
+                idx === items.length - 1
+              );
+            });
+            notify(`Added ${items.length} desk hardware items to your bag.`);
+          }}
+          onToggleWishlist={handleToggleWishlist}
+          onViewAllTech={() => handleViewCategory('tech')}
         />
 
         {/* SECTION 5: Pinned 4-Angle Flagship Flask Showcase */}
@@ -1786,6 +1869,8 @@ export default function App() {
 
         {/* SECTION 9: Vault Drops, B2B Wholesale, VIP Club & Creator Program */}
         <EnterpriseSection
+          activeTab={enterpriseTab}
+          onTabChange={setEnterpriseTab}
           onQuickView={handleOpenQuickView}
           onQuickAdd={(product, fid, varIdx) =>
             addProductToBag(product, fid, varIdx, 1, true)
@@ -1803,8 +1888,16 @@ export default function App() {
 
         {/* SECTION 11: Honest Reviews & FAQ Accordion */}
         <SocialProofSection />
+
+        {/* SECTION 12: Brand Story & About Us */}
+        <AboutSection
+          onViewCategory={handleViewCategory}
+          onOpenTrust={() => handleOpenTrustCenter('privacy')}
+          onJumpToSection={scrollToId}
+        />
       </main>
 
+      <EditorialCursor />
       <SiteFooter
         onSelectCategory={setActiveCategory}
         onScrollTo={scrollToSection}
@@ -1861,6 +1954,7 @@ export default function App() {
           quickViewProduct ? wishlistIds.includes(quickViewProduct.id) : false
         }
         onClose={() => setQuickViewProduct(null)}
+        onSelectRelated={handleOpenQuickView}
         onToggleWishlist={handleToggleWishlist}
         onRequestQuote={(product) => setQuoteProduct(product)}
         onAddToBag={(product, fid, varIdx, qty) =>

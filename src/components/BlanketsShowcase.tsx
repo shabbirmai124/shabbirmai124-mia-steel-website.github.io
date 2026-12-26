@@ -17,11 +17,19 @@ export function BlanketsShowcase({
   const baseVariant = activeBlanket.variants[activeBlanket.defaultVariantIndex];
 
   return (
-    <section id="blankets" className="doors-section blankets-section">
+    <section
+      id="blankets"
+      className="doors-section blankets-room fx-section fx-blankets"
+    >
       <div className="container">
+        <div className="chapter-divider">
+          <span className="chapter-num">03</span>
+          <span className="chapter-rule" aria-hidden="true" />
+          <span className="chapter-tag">Comfort Lounge</span>
+        </div>
         <div className="doors-split blankets-split">
           <div className="doors-copy">
-            <p className="section-kicker">Australian Comfort Line · New Collection</p>
+            <p className="section-kicker">Australian Comfort Line · Lounge</p>
             <h2 className="section-title">Luxury wearable &amp; wool blankets.</h2>
             <p className="section-sub">
               Engineered for unmatched softness and year-round warmth—pairing
@@ -83,11 +91,12 @@ export function BlanketsShowcase({
             </div>
           </div>
 
-          <div className="doors-visual-card">
+          <div className="doors-visual-card room-media-blankets">
             <img
+              key={activeBlanket.id}
               src={activeBlanket.image}
               alt={activeBlanket.imageAlt}
-              className="doors-hero-img"
+              className="doors-hero-img fx-swap-soft"
               loading="lazy"
               decoding="async"
               referrerPolicy="no-referrer"

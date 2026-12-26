@@ -16,14 +16,23 @@ export function DoorsShowcase({
   const baseVariant = activeDoor.variants[0];
 
   return (
-    <section id="doors" className="doors-section">
+    <section
+      id="doors"
+      className="doors-section doors-room fx-section fx-doors"
+    >
       <div className="container">
+        <div className="chapter-divider">
+          <span className="chapter-num">04</span>
+          <span className="chapter-rule" aria-hidden="true" />
+          <span className="chapter-tag">Architectural Studio</span>
+        </div>
         <div className="doors-split">
-          <div className="doors-visual-card">
+          <div className="doors-visual-card room-media-doors">
             <img
+              key={activeDoor.id}
               src={activeDoor.image}
               alt={activeDoor.imageAlt}
-              className="doors-hero-img"
+              className="doors-hero-img fx-swap-curtain"
               loading="lazy"
               decoding="async"
               referrerPolicy="no-referrer"

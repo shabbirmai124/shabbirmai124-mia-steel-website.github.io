@@ -94,8 +94,16 @@ export function SocialProofSection() {
   };
 
   return (
-    <section id="reviews" className="proof-section">
+    <section
+      id="reviews"
+      className="proof-section proof-paper-room fx-section fx-reviews"
+    >
       <div className="container">
+        <div className="chapter-divider">
+          <span className="chapter-num">09</span>
+          <span className="chapter-rule" aria-hidden="true" />
+          <span className="chapter-tag">Reviews &amp; Answers</span>
+        </div>
         <div className="proof-header">
           <div>
             <p className="section-kicker">Honest Reviews · Preview Data</p>

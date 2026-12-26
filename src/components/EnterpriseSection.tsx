@@ -14,7 +14,11 @@ import {
   sanitizeText,
 } from '../utils/security';
 
+export type EnterpriseTab = 'vault' | 'b2b' | 'vip';
+
 interface EnterpriseSectionProps {
+  activeTab: EnterpriseTab;
+  onTabChange: (tab: EnterpriseTab) => void;
   onQuickView: (product: Product, finish: FinishId) => void;
   onQuickAdd: (product: Product, finish: FinishId, variantIndex: number) => void;
   onRequestQuote: (product: Product) => void;
@@ -24,6 +28,8 @@ interface EnterpriseSectionProps {
 const VIP_MEMBERSHIP_KEY = 'mia_steel_vip_tier_v1';
 
 export function EnterpriseSection({
+  activeTab,
+  onTabChange,
   onQuickView,
   onQuickAdd,
   onRequestQuote,
@@ -151,9 +157,47 @@ export function EnterpriseSection({
   };
 
   return (
-    <div className="enterprise-band">
+    <div id="vault" className="enterprise-band fx-section fx-foundry">
+      <div className="container enterprise-hub-top">
+        <div className="chapter-divider is-dark">
+          <span className="chapter-num">07</span>
+          <span className="chapter-rule" aria-hidden="true" />
+          <span className="chapter-tag">Foundry Hub · Business &amp; Drops</span>
+        </div>
+
+        <div className="enterprise-tab-bar" role="tablist" aria-label="Business divisions">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'vault'}
+            className={`enterprise-tab-btn${activeTab === 'vault' ? ' is-active' : ''}`}
+            onClick={() => onTabChange('vault')}
+          >
+            <span>01</span> Vault Drops
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'b2b'}
+            className={`enterprise-tab-btn${activeTab === 'b2b' ? ' is-active' : ''}`}
+            onClick={() => onTabChange('b2b')}
+          >
+            <span>02</span> Wholesale &amp; B2B
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'vip'}
+            className={`enterprise-tab-btn${activeTab === 'vip' ? ' is-active' : ''}`}
+            onClick={() => onTabChange('vip')}
+          >
+            <span>03</span> VIP Club &amp; Creators
+          </button>
+        </div>
+      </div>
+
       {/* VAULT DROPS */}
-      <section id="vault" className="vault-section">
+      <section className={`vault-section fx-panel${activeTab === 'vault' ? ' is-active' : ''}`} hidden={activeTab !== 'vault'}>
         <div className="container">
           <div className="vault-header">
             <div>
@@ -254,7 +298,11 @@ export function EnterpriseSection({
       </section>
 
       {/* B2B WHOLESALE & ARCHITECTURAL DESK */}
-      <section id="wholesale" className="wholesale-section">
+      <section
+        id="wholesale"
+        className={`wholesale-section fx-panel${activeTab === 'b2b' ? ' is-active' : ''}`}
+        hidden={activeTab !== 'b2b'}
+      >
         <div className="container">
           <div className="wholesale-grid">
             <div className="wholesale-info">
@@ -390,7 +438,11 @@ export function EnterpriseSection({
       </section>
 
       {/* VIP MEMBERSHIP CLUB + CREATOR / AFFILIATE PROGRAM */}
-      <section id="vip" className="vip-section">
+      <section
+        id="vip"
+        className={`vip-section fx-panel${activeTab === 'vip' ? ' is-active' : ''}`}
+        hidden={activeTab !== 'vip'}
+      >
         <div className="container">
           <div className="vip-header">
             <p className="enterprise-kicker">Membership &amp; Partnerships</p>

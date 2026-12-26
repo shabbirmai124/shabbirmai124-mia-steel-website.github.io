@@ -1,3 +1,4 @@
+import { EXPANDED_CATALOG_PRODUCTS } from './expandedCatalog';
 import kettleImg from '../assets/images/product_electric_kettle_1798283530495.jpg';
 import toasterImg from '../assets/images/product_steel_toaster_1798283530799.jpg';
 import blenderImg from '../assets/images/product_steel_blender_1798283531442.jpg';
@@ -44,6 +45,18 @@ import ledMaskImg from '../assets/images/product_led_mask_1798285091064.jpg';
 import dumbbellsImg from '../assets/images/product_adjustable_dumbbells_1798285092027.jpg';
 import uvSmartBottleImg from '../assets/images/product_uv_smart_bottle_1798285092015.jpg';
 import tinyPodImg from '../assets/images/product_tiny_pod_1798285092674.jpg';
+import zipJacketImg from '../assets/images/product_zip_jacket_1798285738996.jpg';
+import muscleTankImg from '../assets/images/product_stringer_tank_1798285743797.jpg';
+import flaredLeggingsImg from '../assets/images/product_flared_leggings_1798285741846.jpg';
+import liftingStrapsImg from '../assets/images/product_lifting_straps_1798285743116.jpg';
+import techKeyboardImg from '../assets/images/tech_mech_keyboard_1798285984778.jpg';
+import techMouseImg from '../assets/images/tech_ergo_mouse_1798285983415.jpg';
+import techMonitorRiserImg from '../assets/images/tech_monitor_riser_1798285984084.jpg';
+import techLaptopStandImg from '../assets/images/tech_laptop_stand_1798285986456.jpg';
+import techUsbcHubImg from '../assets/images/tech_usbc_hub_1798285985163.jpg';
+import techLightbarImg from '../assets/images/tech_desk_lightbar_1798285981960.jpg';
+import apexPureHeroImg from '../assets/images/apex_pure_flask_hero_1798286152450.jpg';
+import apexPureBundleImg from '../assets/images/apex_pure_refill_bundle_1798286149801.jpg';
 
 export type FinishId =
   | 'sage'
@@ -63,6 +76,7 @@ export type CategoryId =
   | 'kitchen'
   | 'appliances'
   | 'doors'
+  | 'tech'
   | 'accessories';
 
 export interface ProductVariant {
@@ -168,6 +182,7 @@ export const CATEGORY_TABS: { id: CategoryId; label: string }[] = [
   { id: 'kitchen', label: 'Kitchen' },
   { id: 'appliances', label: 'Appliances' },
   { id: 'doors', label: 'Doors & Security' },
+  { id: 'tech', label: 'Desk & Tech' },
   { id: 'accessories', label: 'Luxury & Bundles' },
 ];
 
@@ -202,6 +217,77 @@ export const FLASK_CUTOUT_IMG =
   'https://www.gstatic.com/aistudio/starter-apps/flask-applet/flask-order-cutout.webp';
 
 export const PRODUCTS: Product[] = [
+  // ── FLAGSHIP WINNING SYSTEM (MODULAR FILTRATION) (2) ──────
+  {
+    id: 'apex-pure-filtration-flask',
+    sku: 'MS-WIN-001',
+    serialCode: 'MIA-2026-WIN001-P1',
+    name: 'APEX-PURE Filtration Flask System',
+    category: 'bottles',
+    categoryLabel: 'Flagship Bottles',
+    shortDesc: '18/8 vacuum steel bottle with drop-in replaceable carbon & mineral filter core.',
+    description:
+      'Engineered to solve the single biggest gap in reusable drinkware: replacing disposable plastic bottles and bulky plastic pitcher filters with one architectural stainless vessel and a replaceable quarter-turn filtration core.',
+    material: '18/8 Steel · Replaceable Filter Core',
+    image: apexPureHeroImg,
+    imageAlt: 'Matte alpine sage double-wall stainless steel bottle beside its machined steel cylindrical filter cartridge and brushed cap on travertine',
+    rating: 4.9,
+    reviewCount: 128,
+    compareAtPrice: 112,
+    badge: 'Flagship Concept',
+    isNew: true,
+    inStock: true,
+    leadTime: 'Preview concept spec',
+    warranty: 'Lifetime vessel warranty target',
+    finishes: ['sage', 'basalt', 'glacier', 'slate'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: 'Core Vessel (1 Filter)', price: 89, weight: '440 g', dimensions: '32 oz · Ø 8.6 × 26 cm' },
+      { label: 'Founder 6-Mo Bundle', price: 119, weight: '610 g', dimensions: 'Vessel + 3 filters + boot' },
+      { label: 'Dual Desk + Gym Kit', price: 179, weight: '1.15 kg', dimensions: '2 vessels + 6 filters + lid' },
+    ],
+    specs: [
+      { label: 'Vessel Spec', value: '18/8 double-wall vacuum steel' },
+      { label: 'Filter Core', value: 'Drop-in stainless cage + carbon block' },
+      { label: 'Target Rating', value: '24h cold / 12h hot insulated' },
+      { label: 'Refill Cycle', value: 'Target every 60–90 days' },
+    ],
+  },
+  {
+    id: 'apex-pure-filter-refills',
+    sku: 'MS-WIN-002',
+    serialCode: 'MIA-2026-WIN002-R2',
+    name: 'APEX-PURE Carbon Filter Refill Pack',
+    category: 'bottles',
+    categoryLabel: 'Flagship Bottles',
+    shortDesc: 'Activated carbon replacement cartridges in a reusable brushed steel travel tube.',
+    description:
+      'Designed as a low-waste consumable replenishment line for APEX-PURE vessels. Compact stainless storage keeps spare cores dry in gym bags or carry-on luggage.',
+    material: 'Activated Carbon · Steel Case',
+    image: apexPureBundleImg,
+    imageAlt: 'Flat-lay of basalt steel bottle, brushed stainless refill tube, three activated carbon filter cartridges, sage silicone boot, and spare lid',
+    rating: 4.9,
+    reviewCount: 94,
+    compareAtPrice: 32,
+    badge: 'Refill System',
+    isNew: true,
+    inStock: true,
+    leadTime: 'Preview concept spec',
+    warranty: 'Sealed freshness guarantee target',
+    finishes: ['basalt', 'sage', 'glacier'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: '3-Pack (6 Mo Target)', price: 24, weight: '145 g', dimensions: 'Fits all APEX-PURE cages' },
+      { label: '6-Pack (1 Yr Target)', price: 42, weight: '260 g', dimensions: 'Includes travel steel tube' },
+      { label: '12-Pack (Office / Gym)', price: 76, weight: '490 g', dimensions: 'Bulk studio refill carton' },
+    ],
+    specs: [
+      { label: 'Filtration Media', value: 'Coconut-shell activated carbon block' },
+      { label: 'Storage', value: 'Reusable brushed steel travel tube' },
+      { label: 'Compatibility', value: 'Universal APEX-PURE core fit' },
+      { label: 'Packaging Target', value: 'Plastic-free recycled carton' },
+    ],
+  },
   // ── BOTTLES & TUMBLERS (7) ─────────────────────────────────
   {
     id: 'alpine-vacuum-flask',
@@ -924,6 +1010,149 @@ export const PRODUCTS: Product[] = [
       { label: 'Thickness', value: '10 mm IPF-spec full-grain leather' },
       { label: 'Stitching', value: 'Quad-row bonded nylon lockstitch' },
       { label: 'Finish', value: 'Matte charcoal suede interior grip' },
+    ],
+  },
+  {
+    id: 'seamless-zip-jacket',
+    sku: 'MS-FIT-609',
+    serialCode: 'MIA-2026-FIT609-Z9',
+    name: 'Seamless Contour Zip Jacket',
+    category: 'apparel',
+    categoryLabel: 'Apparel',
+    shortDesc: 'Sculpted cropped full-zip training jacket with thumbholes and brushed steel pull.',
+    description:
+      'Engineered as a sleek studio-to-street warmup layer. High-density ribbed compression panels frame the waist and shoulders while a two-way matte stainless zipper locks cleanly during sprints or stretching.',
+    material: 'Ribbed Contour Knit',
+    image: zipJacketImg,
+    imageAlt: 'Matte basalt charcoal cropped full-zip seamless athletic training jacket on warm limestone',
+    rating: 4.9,
+    reviewCount: 628,
+    compareAtPrice: 98,
+    badge: 'New Drop',
+    isNew: true,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '1-year stitch guarantee',
+    finishes: ['basalt', 'sage', 'slate', 'sand'],
+    defaultVariantIndex: 1,
+    variants: [
+      { label: 'XS', price: 82, weight: '260 g', dimensions: 'Slim cropped fit' },
+      { label: 'S', price: 82, weight: '280 g', dimensions: 'Slim cropped fit' },
+      { label: 'M', price: 82, weight: '300 g', dimensions: 'Slim cropped fit' },
+      { label: 'L', price: 82, weight: '320 g', dimensions: 'Slim cropped fit' },
+      { label: 'XL', price: 82, weight: '340 g', dimensions: 'Slim cropped fit' },
+    ],
+    specs: [
+      { label: 'Fabric Blend', value: '78% Polyamide · 22% Elastane' },
+      { label: 'Hardware', value: 'Brushed matte steel zip pull' },
+      { label: 'Details', value: 'Integrated cuff thumbholes + high collar' },
+      { label: 'Fit', value: 'Sculpted second-skin cropped cut' },
+    ],
+  },
+  {
+    id: 'ribbed-muscle-tank',
+    sku: 'MS-FIT-610',
+    serialCode: 'MIA-2026-FIT610-T0',
+    name: 'Ribbed Performance Muscle Tank',
+    category: 'apparel',
+    categoryLabel: 'Apparel',
+    shortDesc: 'Drop-armhole breathable ribbed lifting tank built for full shoulder mobility.',
+    description:
+      'A classic lifting-floor silhouette refined with heavy-gauge 220 GSM alpine ribbed cotton-elastane knit. Deep contoured armholes keep movement unrestricted through overhead presses and pull days.',
+    material: '220 GSM Ribbed Knit',
+    image: muscleTankImg,
+    imageAlt: 'Alpine sage green ribbed athletic muscle tank top folded on a pale travertine plinth',
+    rating: 4.8,
+    reviewCount: 492,
+    compareAtPrice: 44,
+    isNew: true,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '1-year stitch guarantee',
+    finishes: ['sage', 'basalt', 'glacier', 'slate', 'ember'],
+    defaultVariantIndex: 2,
+    variants: [
+      { label: 'XS', price: 36, weight: '132 g', dimensions: 'Athletic taper' },
+      { label: 'S', price: 36, weight: '142 g', dimensions: 'Athletic taper' },
+      { label: 'M', price: 36, weight: '154 g', dimensions: 'Athletic taper' },
+      { label: 'L', price: 36, weight: '166 g', dimensions: 'Athletic taper' },
+      { label: 'XL', price: 36, weight: '178 g', dimensions: 'Athletic taper' },
+    ],
+    specs: [
+      { label: 'Fabric', value: '95% Combed Cotton · 5% Elastane' },
+      { label: 'Structure', value: 'Vertical 1x1 stretch rib weave' },
+      { label: 'Breathability', value: 'Low-cut sweat-dispersing armholes' },
+      { label: 'Care', value: 'Cold machine wash, holds shape' },
+    ],
+  },
+  {
+    id: 'flared-studio-leggings',
+    sku: 'MS-FIT-611',
+    serialCode: 'MIA-2026-FIT611-F1',
+    name: 'Sculpt Flared Studio Leggings',
+    category: 'apparel',
+    categoryLabel: 'Apparel',
+    shortDesc: 'Squat-proof high-waist flared leggings with smoothing cross-free waistband.',
+    description:
+      'Designed to pair with our Seamless Sculpt Sports Bra and Contour Zip Jacket. Soft brushed interior stretches freely across Pilates, strength sessions, and long-haul flights with zero front-seam digging.',
+    material: 'Brushed Seamless Matte',
+    image: flaredLeggingsImg,
+    imageAlt: 'Storm slate grey high-waisted flared seamless studio leggings folded on limestone',
+    rating: 4.9,
+    reviewCount: 704,
+    compareAtPrice: 82,
+    badge: 'Trending',
+    isNew: true,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '1-year stitch guarantee',
+    finishes: ['slate', 'basalt', 'sage', 'sand'],
+    defaultVariantIndex: 1,
+    variants: [
+      { label: 'XS / Regular', price: 68, weight: '255 g', dimensions: 'Inseam 78 cm' },
+      { label: 'S / Regular', price: 68, weight: '270 g', dimensions: 'Inseam 80 cm' },
+      { label: 'M / Regular', price: 68, weight: '286 g', dimensions: 'Inseam 82 cm' },
+      { label: 'L / Regular', price: 68, weight: '302 g', dimensions: 'Inseam 84 cm' },
+      { label: 'XL / Tall', price: 68, weight: '320 g', dimensions: 'Inseam 87 cm' },
+    ],
+    specs: [
+      { label: 'Opacity', value: 'Zero-sheer matte brushed finish' },
+      { label: 'Front Seam', value: 'Smooth flat-knit no-front-seam rise' },
+      { label: 'Silhouette', value: 'Fitted thigh to balanced boot flare' },
+      { label: 'Stretch', value: 'High-recovery 4-way knit' },
+    ],
+  },
+  {
+    id: 'steel-lifting-straps-kit',
+    sku: 'MS-FIT-612',
+    serialCode: 'MIA-2026-FIT612-G2',
+    name: 'Steel-D Lifting Straps & Wraps',
+    category: 'apparel',
+    categoryLabel: 'Apparel & Gear',
+    shortDesc: 'Matched heavy-duty woven wrist wraps and cotton straps with 304 steel D-rings.',
+    description:
+      'Built to pair directly with the CNC Steel Lever Lifting Belt. Dense herringbone cotton webbing relieves grip fatigue on heavy pulls while solid brushed stainless D-rings resist bending under load.',
+    material: 'Cotton Webbing · 304 Steel',
+    image: liftingStrapsImg,
+    imageAlt: 'Matte black woven gym wrist wraps and lifting straps with brushed stainless steel D-rings on travertine',
+    rating: 4.9,
+    reviewCount: 318,
+    compareAtPrice: 48,
+    isNew: true,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: 'Lifetime steel D-ring warranty',
+    finishes: ['basalt', 'sage'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: 'Standard Pair', price: 38, weight: '215 g', dimensions: '58 cm strap · 45 cm wrap' },
+      { label: 'Pro Long Kit', price: 44, weight: '245 g', dimensions: '64 cm strap · 55 cm wrap' },
+    ],
+    specs: [
+      { label: 'Hardware', value: 'Welded solid 304 stainless D-rings' },
+      { label: 'Webbing', value: 'Heavy-gauge triple-stitched cotton' },
+      { label: 'Grip Aid', value: 'Neoprene cushioned wrist padding' },
+      { label: 'Includes', value: '2× wrist wraps + 2× lifting straps' },
     ],
   },
 
@@ -2248,6 +2477,209 @@ export const PRODUCTS: Product[] = [
       { label: 'Support', value: 'Direct engineering desk email' },
     ],
   },
+
+  // ── COMPUTER & DESK ACCESSORIES (6) ────────────────────────
+  {
+    id: 'cnc-mech-keyboard',
+    sku: 'MS-TECH-901',
+    serialCode: 'MIA-2026-TECH901-K1',
+    name: 'CNC 75% Mechanical Keyboard',
+    category: 'tech',
+    categoryLabel: 'Desk & Tech',
+    shortDesc: 'Gasket-mounted anodized aluminum keyboard with brushed steel rotary dial.',
+    description:
+      'Milled from a single block of bead-blasted 6063 aluminum with a weighted stainless steel base, hot-swap PCB, PBT matte keycaps, and tri-mode wireless/USB-C connectivity built for calm, tactile desk work.',
+    material: '6063 Aluminum · 304 Steel',
+    image: techKeyboardImg,
+    imageAlt: 'Matte basalt charcoal CNC-machined 75 percent mechanical keyboard with alpine sage Escape key and steel rotary knob',
+    rating: 4.9,
+    reviewCount: 412,
+    compareAtPrice: 289,
+    badge: 'Flagship Tech',
+    isNew: true,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '2-year hardware warranty',
+    finishes: ['basalt', 'sage', 'glacier', 'slate'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: 'Linear Tactile', price: 249, weight: '1.68 kg', dimensions: '322 × 138 × 32 mm' },
+      { label: 'Silent Studio', price: 265, weight: '1.70 kg', dimensions: '322 × 138 × 32 mm' },
+    ],
+    specs: [
+      { label: 'Chassis', value: 'CNC 6063 aluminum + steel weight' },
+      { label: 'Connectivity', value: 'USB-C, 2.4 GHz & Bluetooth 5.3' },
+      { label: 'Mount', value: 'Gasket-isolated hot-swap PCB' },
+      { label: 'Dial', value: 'Solid knurled stainless rotary knob' },
+    ],
+  },
+  {
+    id: 'precision-metal-mouse',
+    sku: 'MS-TECH-902',
+    serialCode: 'MIA-2026-TECH902-M2',
+    name: 'Anodized Precision Wireless Mouse',
+    category: 'tech',
+    categoryLabel: 'Desk & Tech',
+    shortDesc: 'Sculpted ergonomic wireless mouse with knurled stainless scroll wheel.',
+    description:
+      'Designed for zero-fatigue 10-hour studio sessions. Cool anodized outer shell pairs with a machined steel ratchet wheel, ultra-low-latency optical sensor, and seamless switching across three computers.',
+    material: 'Anodized Alloy · Steel Wheel',
+    image: techMouseImg,
+    imageAlt: 'Matte obsidian anodized aluminum wireless computer mouse with knurled brushed stainless scroll wheel',
+    rating: 4.9,
+    reviewCount: 329,
+    compareAtPrice: 139,
+    isNew: true,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '2-year hardware warranty',
+    finishes: ['basalt', 'glacier', 'slate'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: 'Standard Wireless', price: 118, weight: '96 g', dimensions: '121 × 65 × 38 mm' },
+      { label: 'USB-C Dock Bundle', price: 148, weight: '142 g', dimensions: 'Mouse + magnetic pad' },
+    ],
+    specs: [
+      { label: 'Sensor', value: 'High-precision 26K DPI optical' },
+      { label: 'Scroll Wheel', value: 'Solid CNC stainless magnetic wheel' },
+      { label: 'Battery Target', value: 'Up to 70 days USB-C recharge' },
+      { label: 'Pairing', value: '3-host instant switch + dongle' },
+    ],
+  },
+  {
+    id: 'anodized-monitor-shelf',
+    sku: 'MS-TECH-903',
+    serialCode: 'MIA-2026-TECH903-R3',
+    name: 'Architectural Monitor Riser Shelf',
+    category: 'tech',
+    categoryLabel: 'Desk & Tech',
+    shortDesc: 'Matte anodized desk shelf on brushed steel legs with under-tray storage.',
+    description:
+      'Elevates displays to ergonomic eye height while freeing clean workspace below for notebooks, SSDs, and keyboards. Rigid powder-coated top supports dual displays or heavy studio monitors effortlessly.',
+    material: 'Anodized Aluminum · Steel Legs',
+    image: techMonitorRiserImg,
+    imageAlt: 'Matte dark anodized aluminum desktop monitor stand shelf with brushed stainless legs and lower storage tray',
+    rating: 5.0,
+    reviewCount: 284,
+    compareAtPrice: 229,
+    badge: 'Studio Pick',
+    isNew: true,
+    inStock: true,
+    leadTime: 'Ships in 1–2 days',
+    warranty: '5-year structural warranty',
+    finishes: ['basalt', 'glacier', 'sage'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: '90 cm · Single', price: 189, weight: '3.9 kg', dimensions: '90 × 23 × 12 cm' },
+      { label: '115 cm · Dual', price: 229, weight: '4.8 kg', dimensions: '115 × 23 × 12 cm' },
+    ],
+    specs: [
+      { label: 'Load Rating', value: 'Up to 25 kg static display load' },
+      { label: 'Legs', value: 'Solid brushed stainless square tube' },
+      { label: 'Tray', value: 'Felt-lined steel organizer shelf' },
+      { label: 'Feet', value: 'Non-slip recessed silicone pads' },
+    ],
+  },
+  {
+    id: 'folding-laptop-stand',
+    sku: 'MS-TECH-904',
+    serialCode: 'MIA-2026-TECH904-L4',
+    name: 'CNC Folding Laptop Stand',
+    category: 'tech',
+    categoryLabel: 'Desk & Tech',
+    shortDesc: 'Precision-milled collapsible aluminum riser with open thermal airflow.',
+    description:
+      'Machined hinge tension holds 13" to 17" workstations steady without wobbling while typing. Folds flat inside a backpack sleeve and leaves the underside open for passive cooling.',
+    material: 'Solid CNC Aluminum',
+    image: techLaptopStandImg,
+    imageAlt: 'Brushed silver CNC-milled ergonomic folding aluminum laptop stand with matte charcoal silicone grips',
+    rating: 4.9,
+    reviewCount: 518,
+    compareAtPrice: 108,
+    isNew: true,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '5-year hinge warranty',
+    finishes: ['glacier', 'basalt', 'slate'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: '13–16" Studio', price: 88, weight: '640 g', dimensions: '240 × 210 × 26 mm folded' },
+      { label: '14–17" Heavy', price: 104, weight: '780 g', dimensions: '265 × 230 × 28 mm folded' },
+    ],
+    specs: [
+      { label: 'Hinges', value: 'Dual stainless torque friction pins' },
+      { label: 'Protection', value: 'Recessed matte silicone grip strips' },
+      { label: 'Angle', value: 'Continuous 12°–38° tilt adjustment' },
+      { label: 'Capacity', value: 'Supports laptops up to 8 kg' },
+    ],
+  },
+  {
+    id: 'thunderbolt-steel-hub',
+    sku: 'MS-TECH-905',
+    serialCode: 'MIA-2026-TECH905-H5',
+    name: 'Thunderbolt 4 Aluminum Dock',
+    category: 'tech',
+    categoryLabel: 'Desk & Tech',
+    shortDesc: 'Compact CNC gunmetal 8-in-1 hub with 40 Gbps lanes and braided lead.',
+    description:
+      'Turns one USB-C cable into a clean dual-4K workstation. Finely chamfered solid aluminum body acts as a silent heatsink during sustained SSD transfers and 96W laptop pass-through charging.',
+    material: 'CNC Gunmetal Aluminum',
+    image: techUsbcHubImg,
+    imageAlt: 'Compact machined gunmetal aluminum Thunderbolt docking hub with precision-milled USB-C ports and braided cable',
+    rating: 4.8,
+    reviewCount: 247,
+    compareAtPrice: 185,
+    isNew: true,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '2-year electronics warranty',
+    finishes: ['slate', 'basalt', 'glacier'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: '6-Port Travel', price: 149, weight: '195 g', dimensions: '108 × 56 × 16 mm' },
+      { label: '10-Port Studio', price: 219, weight: '320 g', dimensions: '142 × 68 × 21 mm' },
+    ],
+    specs: [
+      { label: 'Bandwidth', value: '40 Gbps Thunderbolt 4 / USB4' },
+      { label: 'Power Delivery', value: 'Up to 96W host charging' },
+      { label: 'Display', value: 'Dual 4K 60Hz or single 8K 30Hz' },
+      { label: 'Cable', value: 'Detachable braided matte black lead' },
+    ],
+  },
+  {
+    id: 'monitor-lightbar-mat',
+    sku: 'MS-TECH-906',
+    serialCode: 'MIA-2026-TECH906-D6',
+    name: 'Monitor Light Bar & Felt Desk Mat',
+    category: 'tech',
+    categoryLabel: 'Desk & Tech',
+    shortDesc: 'Glare-free anodized LED monitor lamp paired with a charcoal wool-felt mat.',
+    description:
+      'Asymmetric optics illuminate the desk surface without casting screen reflections. Bundled with a dense acoustic wool-felt mat that warms steel desks and silences keyboard resonance.',
+    material: 'Anodized Alloy · Wool Felt',
+    image: techLightbarImg,
+    imageAlt: 'Slender matte black anodized aluminum monitor light bar with warm illumination and rolled charcoal wool-felt desk mat',
+    rating: 4.9,
+    reviewCount: 391,
+    compareAtPrice: 158,
+    isNew: true,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '2-year LED warranty',
+    finishes: ['basalt', 'sage', 'sand'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: 'Light + 80×35 cm Mat', price: 134, weight: '890 g', dimensions: '45 cm light bar' },
+      { label: 'Light + 100×40 cm XL', price: 154, weight: '1.08 kg', dimensions: '50 cm wide bar' },
+    ],
+    specs: [
+      { label: 'Optics', value: 'Asymmetric zero-screen-glare lens' },
+      { label: 'Color Range', value: '2700K warm to 6500K daylight' },
+      { label: 'CRI Target', value: 'High-fidelity CRI 95+ LEDs' },
+      { label: 'Desk Mat', value: '4 mm dense merino-wool felt blend' },
+    ],
+  },
+  ...EXPANDED_CATALOG_PRODUCTS,
 ];
 
 export const VAULT_DROPS = [
@@ -2317,6 +2749,7 @@ export const VIP_TIERS = [
 export const ACTIVEWEAR_PRODUCTS = PRODUCTS.filter((p) => p.category === 'apparel');
 export const BLANKET_PRODUCTS = PRODUCTS.filter((p) => p.category === 'hoodies');
 export const STEEL_DOOR_PRODUCTS = PRODUCTS.filter((p) => p.category === 'doors');
+export const TECH_PRODUCTS = PRODUCTS.filter((p) => p.category === 'tech');
 
 export interface CustomerReview {
   id: string;

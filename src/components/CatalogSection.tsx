@@ -56,6 +56,7 @@ export function CatalogSection({
       kitchen: 0,
       appliances: 0,
       doors: 0,
+      tech: 0,
       accessories: 0,
     };
     for (const p of PRODUCTS) {
@@ -88,7 +89,40 @@ export function CatalogSection({
       );
     });
 
-    if (sortBy === 'newest') {
+    if (sortBy === 'featured' && activeCategory === 'all' && !q) {
+      // Interleave categories so performance activewear and every division show on page 1
+      const buckets = new Map<string, Product[]>();
+      const order: CategoryId[] = [
+        'apparel',
+        'tech',
+        'bottles',
+        'hoodies',
+        'lounge',
+        'recovery',
+        'kitchen',
+        'appliances',
+        'doors',
+        'accessories',
+      ];
+      for (const cat of order) buckets.set(cat, []);
+      for (const item of list) {
+        const bucket = buckets.get(item.category);
+        if (bucket) bucket.push(item);
+      }
+      const interleaved: Product[] = [];
+      let added = true;
+      while (added) {
+        added = false;
+        for (const cat of order) {
+          const next = buckets.get(cat)?.shift();
+          if (next) {
+            interleaved.push(next);
+            added = true;
+          }
+        }
+      }
+      list = interleaved;
+    } else if (sortBy === 'newest') {
       list = [...list].sort((a, b) => Number(Boolean(b.isNew)) - Number(Boolean(a.isNew)));
     } else if (sortBy === 'price-asc') {
       list = [...list].sort(
@@ -150,8 +184,15 @@ export function CatalogSection({
   };
 
   return (
-    <section id="catalog" className="catalog-section">
+    <section id="catalog" className="catalog-section fx-section fx-catalog">
       <div className="container">
+        <div className="chapter-divider">
+          <span className="chapter-num">01</span>
+          <span className="chapter-rule" aria-hidden="true" />
+          <span className="chapter-tag">
+            Master Catalog · {PRODUCTS.length} Pieces
+          </span>
+        </div>
         <div className="catalog-header">
           <div>
             <p className="section-kicker">
@@ -196,7 +237,7 @@ export function CatalogSection({
                 maxLength={80}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value.slice(0, 80))}
-                placeholder="Search tumbler, hoodie, safe, pod..."
+                placeholder="Search keyboard, tumbler, hoodie, pod..."
                 className="catalog-search-input"
               />
             </label>

@@ -148,6 +148,9 @@ export function SiteFooter({
             <a href="#catalog" onClick={(e) => jumpToCategory(e, 'kitchen')}>
               Kitchen &amp; Knives
             </a>
+            <a href="#catalog" onClick={(e) => jumpToCategory(e, 'tech')}>
+              Desk &amp; Tech
+            </a>
           </div>
 
           <div className="footer-link-col">
@@ -182,6 +185,9 @@ export function SiteFooter({
             </a>
             <a href="#doors" onClick={(e) => onScrollTo(e, 'doors')}>
               Architectural Doors
+            </a>
+            <a href="#about" onClick={(e) => onScrollTo(e, 'about')}>
+              About Us
             </a>
             <a href="#authenticity" onClick={(e) => onScrollTo(e, 'authenticity')}>
               Serial Checker

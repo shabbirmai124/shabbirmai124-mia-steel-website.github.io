@@ -1,0 +1,261 @@
+import { useEffect, useState } from 'react';
+import { FINISH_META, FLASK_CUTOUT_IMG, formatMoney } from '../data/products';
+import type { FinishId, Product } from '../data/products';
+
+interface ProductModalProps {
+  product: Product | null;
+  initialFinish: FinishId;
+  onClose: () => void;
+  onAddToBag: (
+    product: Product,
+    finish: FinishId,
+    variantIndex: number,
+    qty: number
+  ) => void;
+}
+
+export function ProductModal({
+  product,
+  initialFinish,
+  onClose,
+  onAddToBag,
+}: ProductModalProps) {
+  const [finish, setFinish] = useState<FinishId>(initialFinish);
+  const [variantIdx, setVariantIdx] = useState<number>(0);
+  const [qty, setQty] = useState<number>(1);
+
+  useEffect(() => {
+    if (!product) return;
+    setFinish(
+      product.finishes.includes(initialFinish)
+        ? initialFinish
+        : product.finishes[0]
+    );
+    setVariantIdx(product.defaultVariantIndex);
+    setQty(1);
+  }, [product, initialFinish]);
+
+  useEffect(() => {
+    if (!product) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [product, onClose]);
+
+  if (!product) return null;
+
+  const variant = product.variants[variantIdx] ?? product.variants[0];
+  const lineTotal = variant.price * qty;
+
+  return (
+    <div
+      className="modal-backdrop is-open"
+      role="presentation"
+      onClick={onClose}
+    >
+      <div
+        className="product-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="product-modal-title"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          className="icon-btn modal-close-btn"
+          aria-label="Close product details"
+          onClick={onClose}
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 256 256"
+            fill="none"
+            aria-hidden="true"
+          >
+            <line
+              x1="200"
+              y1="56"
+              x2="56"
+              y2="200"
+              stroke="currentColor"
+              strokeWidth="20"
+              strokeLinecap="round"
+            />
+            <line
+              x1="200"
+              y1="200"
+              x2="56"
+              y2="56"
+              stroke="currentColor"
+              strokeWidth="20"
+              strokeLinecap="round"
+            />
+          </svg>
+        </button>
+
+        <div className="product-modal-grid">
+          <div className="product-modal-media">
+            {product.isFlaskCutout ? (
+              <div
+                className="flask-media-frame is-order"
+                data-finish={finish}
+                style={{ maxHeight: '420px' }}
+              >
+                <img
+                  src={FLASK_CUTOUT_IMG}
+                  alt={`${product.name} in ${FINISH_META[finish].name}`}
+                  className="order-flask-img"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                />
+                <div className="flask-sheen" aria-hidden="true" />
+              </div>
+            ) : (
+              <img
+                src={product.image}
+                alt={product.imageAlt}
+                className="product-modal-img"
+                referrerPolicy="no-referrer"
+              />
+            )}
+          </div>
+
+          <div className="product-modal-body">
+            <div className="product-meta-line">
+              <span>{product.categoryLabel}</span>
+              <span aria-hidden="true">·</span>
+              <span>SKU {product.sku}</span>
+              <span aria-hidden="true">·</span>
+              <span>
+                {product.rating.toFixed(1)} ★ ({product.reviewCount})
+              </span>
+            </div>
+
+            <h2 id="product-modal-title" className="product-modal-title">
+              {product.name}
+            </h2>
+            <p className="product-modal-price">{formatMoney(variant.price)}</p>
+            <p className="product-modal-desc">{product.description}</p>
+
+            <p className="product-modal-stock">
+              {product.inStock ? 'In stock' : 'Backorder'} · {product.leadTime}{' '}
+              · {product.warranty}
+            </p>
+
+            <div className="config-group modal-config-tight">
+              <span className="config-label">
+                Finish — {FINISH_META[finish].name}
+              </span>
+              <div className="option-row">
+                {product.finishes.map((fid) => (
+                  <button
+                    key={fid}
+                    type="button"
+                    className={`pill-option pill-option-sm${
+                      finish === fid ? ' is-active' : ''
+                    }`}
+                    aria-pressed={finish === fid}
+                    onClick={() => setFinish(fid)}
+                  >
+                    <span
+                      className="dot"
+                      style={{ background: FINISH_META[fid].dot }}
+                    />
+                    {FINISH_META[fid].name}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="config-group modal-config-tight">
+              <span className="config-label">
+                {product.category === 'doors'
+                  ? 'Door Size'
+                  : product.category === 'electric'
+                  ? 'Capacity & Power'
+                  : 'Size / Configuration'}
+              </span>
+              <div className="option-row">
+                {product.variants.map((v, idx) => (
+                  <button
+                    key={v.label}
+                    type="button"
+                    className={`pill-option pill-option-sm${
+                      variantIdx === idx ? ' is-active' : ''
+                    }`}
+                    aria-pressed={variantIdx === idx}
+                    onClick={() => setVariantIdx(idx)}
+                  >
+                    {v.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="spec-list modal-spec-list">
+              {variant.dimensions ? (
+                <div className="spec-row">
+                  <span className="spec-key">Dimensions</span>
+                  <span className="spec-val">{variant.dimensions}</span>
+                </div>
+              ) : null}
+              {variant.power ? (
+                <div className="spec-row">
+                  <span className="spec-key">Power Rating</span>
+                  <span className="spec-val">{variant.power}</span>
+                </div>
+              ) : null}
+              {variant.weight ? (
+                <div className="spec-row">
+                  <span className="spec-key">Weight</span>
+                  <span className="spec-val">{variant.weight}</span>
+                </div>
+              ) : null}
+              {product.specs.map((spec) => (
+                <div key={spec.label} className="spec-row">
+                  <span className="spec-key">{spec.label}</span>
+                  <span className="spec-val">{spec.value}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="product-modal-actions">
+              <div className="modal-qty-picker" aria-label="Quantity">
+                <button
+                  type="button"
+                  className="qty-btn"
+                  aria-label="Decrease quantity"
+                  onClick={() => setQty((q) => Math.max(1, q - 1))}
+                >
+                  −
+                </button>
+                <span className="bag-qty">{qty}</span>
+                <button
+                  type="button"
+                  className="qty-btn"
+                  aria-label="Increase quantity"
+                  onClick={() => setQty((q) => Math.min(20, q + 1))}
+                >
+                  +
+                </button>
+              </div>
+              <button
+                type="button"
+                className="btn btn-primary modal-add-cta"
+                onClick={() => {
+                  onAddToBag(product, finish, variantIdx, qty);
+                  onClose();
+                }}
+              >
+                Add to Bag — {formatMoney(lineTotal)}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

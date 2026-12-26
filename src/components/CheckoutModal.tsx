@@ -197,7 +197,7 @@ export function CheckoutModal({
           <div>
             <p className="section-kicker">
               {step === 'done'
-                ? 'Transaction Sealed · SHA-256'
+                ? 'Verified Receipt · Preview Order'
                 : step === 'shipping'
                 ? 'Step 1 of 2 · Shipping'
                 : 'Step 2 of 2 · Payment'}
@@ -265,7 +265,7 @@ export function CheckoutModal({
                 {confirmed.receiptHash ? (
                   <div className="receipt-hash-row">
                     <span className="receipt-hash-label">
-                      SHA-256 Receipt Seal
+                      Verification Code
                     </span>
                     <span className="receipt-hash-digest">
                       {confirmed.receiptHash}
@@ -478,22 +478,22 @@ export function CheckoutModal({
 
                 {payment === 'Invoice Link' ? (
                   <p className="checkout-note">
-                    This storefront never collects raw payment card numbers in
-                    the browser. Confirming seals your verified total with a{' '}
-                    <strong>SHA-256 receipt hash</strong> and prepares a hosted
-                    invoice link for <strong>{email}</strong>.
+                    This preview storefront never collects raw payment card
+                    numbers in the browser. Confirming saves a local order
+                    record with a tamper-check verification code for{' '}
+                    <strong>{email}</strong> (no real charge is made).
                   </p>
                 ) : payment === 'Bank Transfer' ? (
                   <p className="checkout-note">
-                    Verified bank transfer instructions and your SHA-256
-                    transaction receipt will be recorded immediately after
-                    submission.
+                    Saves a local preview order with your reference ID and
+                    verification code. Connect a live payment provider before
+                    accepting real transfers.
                   </p>
                 ) : (
                   <p className="checkout-note">
-                    Pay {formatMoney(total)} directly to the courier upon
-                    delivery. Your order receipt is sealed with a SHA-256
-                    integrity hash to prevent price tampering.
+                    Records a local preview order for {formatMoney(total)} with
+                    a tamper-check verification code (no live courier is
+                    dispatched from this preview).
                   </p>
                 )}
 
@@ -566,9 +566,9 @@ export function CheckoutModal({
                     <rect x="44" y="108" width="168" height="112" rx="16" stroke="currentColor" strokeWidth="22" />
                     <path d="M84 108V76a44 44 0 0 1 88 0v32" stroke="currentColor" strokeWidth="22" strokeLinecap="round" />
                   </svg>
-                  Your data is encrypted · SSL 256-bit &amp; SHA-256 receipt
+                  No card numbers collected · Local preview checkout
                 </p>
-                <div className="payment-icon-row" aria-label="Supported payment providers">
+                <div className="payment-icon-row" aria-label="Supported payment methods when live">
                   <span>VISA</span>
                   <span>MC</span>
                   <span>PAYPAL</span>

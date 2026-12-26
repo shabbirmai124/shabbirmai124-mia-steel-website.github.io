@@ -73,6 +73,106 @@ export async function hashPasswordWithSalt(
   return sha256Hex(`MIA_STEEL_PWD_V1::${saltHex}::${password}`);
 }
 
+export const PBKDF2_ITERATIONS = 150000;
+
+export async function derivePasswordHashPBKDF2(
+  password: string,
+  saltHex: string,
+  iterations = PBKDF2_ITERATIONS
+): Promise<string | null> {
+  try {
+    if (typeof window === 'undefined' || !window.crypto?.subtle) {
+      return null;
+    }
+    const encoder = new TextEncoder();
+    const baseKey = await window.crypto.subtle.importKey(
+      'raw',
+      encoder.encode(password),
+      'PBKDF2',
+      false,
+      ['deriveBits']
+    );
+    const derived = await window.crypto.subtle.deriveBits(
+      {
+        name: 'PBKDF2',
+        salt: encoder.encode(`MIA_STEEL_PBKDF2_V2::${saltHex}`),
+        iterations,
+        hash: 'SHA-256',
+      },
+      baseKey,
+      256
+    );
+    return bytesToHex(new Uint8Array(derived));
+  } catch {
+    return null;
+  }
+}
+
+const COMMON_WEAK_PASSWORDS = new Set([
+  'password123',
+  'password123!',
+  'qwerty12345',
+  '1234567890',
+  'admin12345',
+  'welcome123',
+  'letmein123',
+  'miasteel123',
+]);
+
+export interface PasswordStrengthResult {
+  score: 0 | 1 | 2 | 3 | 4;
+  label: 'Too weak' | 'Weak' | 'Fair' | 'Good' | 'Strong';
+  meetsRequirements: boolean;
+  checks: {
+    length: boolean;
+    upper: boolean;
+    lower: boolean;
+    digit: boolean;
+    symbol: boolean;
+    notCommon: boolean;
+  };
+}
+
+export function evaluatePasswordStrength(
+  password: string
+): PasswordStrengthResult {
+  const length = password.length >= 10;
+  const upper = /[A-Z]/.test(password);
+  const lower = /[a-z]/.test(password);
+  const digit = /\d/.test(password);
+  const symbol = /[^A-Za-z0-9]/.test(password);
+  const notCommon = !COMMON_WEAK_PASSWORDS.has(password.toLowerCase().trim());
+
+  const passedCount = [length, upper, lower, digit, symbol].filter(Boolean).length;
+  const meetsRequirements =
+    length && upper && lower && digit && symbol && notCommon;
+
+  let score: 0 | 1 | 2 | 3 | 4 = 0;
+  if (!password) score = 0;
+  else if (!notCommon || passedCount <= 2) score = 1;
+  else if (passedCount === 3) score = 2;
+  else if (passedCount === 4) score = 3;
+  else score = 4;
+
+  const labelMap: Record<
+    0 | 1 | 2 | 3 | 4,
+    'Too weak' | 'Weak' | 'Fair' | 'Good' | 'Strong'
+  > = {
+    0: 'Too weak',
+    1: 'Weak',
+    2: 'Fair',
+    3: 'Good',
+    4: 'Strong',
+  };
+
+  return {
+    score,
+    label: labelMap[score],
+    meetsRequirements,
+    checks: { length, upper, lower, digit, symbol, notCommon },
+  };
+}
+
 export function timingSafeEqual(a: string, b: string): boolean {
   if (a.length !== b.length) return false;
   let mismatch = 0;

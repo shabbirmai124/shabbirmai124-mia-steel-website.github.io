@@ -28,11 +28,15 @@ import { CatalogSection } from './components/CatalogSection';
 import { ActivewearShowcase } from './components/ActivewearShowcase';
 import { BlanketsShowcase } from './components/BlanketsShowcase';
 import { DoorsShowcase } from './components/DoorsShowcase';
+import { EnterpriseSection } from './components/EnterpriseSection';
 import { SocialProofSection } from './components/SocialProofSection';
 import { AuthenticitySection } from './components/AuthenticitySection';
 import { ProductModal } from './components/ProductModal';
 import { CartDrawer } from './components/CartDrawer';
+import { WishlistDrawer } from './components/WishlistDrawer';
 import { CheckoutModal } from './components/CheckoutModal';
+import { QuoteModal } from './components/QuoteModal';
+import { CounterfeitModal } from './components/CounterfeitModal';
 import { TrustCenterModal } from './components/TrustCenterModal';
 import type { TrustTab } from './components/TrustCenterModal';
 import { AccountModal } from './components/AccountModal';
@@ -51,16 +55,18 @@ const BAG_STORAGE_KEY = 'mia_steel_bag_v2';
 const BAG_SEAL_KEY = 'mia_steel_bag_sha256_v2';
 const ORDERS_STORAGE_KEY = 'mia_steel_orders_v1';
 const SESSION_USER_KEY = 'mia_steel_session_v1';
+const WISHLIST_STORAGE_KEY = 'mia_steel_wishlist_v1';
+const SESSION_IDLE_TIMEOUT_MS = 30 * 60 * 1000;
 
 const MARQUEE_ITEMS = [
-  'Official MIA STEEL Store',
-  'Certified 18/8 & 316L Steel',
-  '48h Iced Retention Tumblers',
-  '30-Night Blanket Hoodie Trial',
-  'SHA-256 Receipt Verification',
-  'SSL 256-Bit Encrypted Checkout',
-  '15-Year Steel Door Warranty',
-  'Verified Seller · Global Shipping',
+  'MIA STEEL Preview Storefront',
+  '62 Catalog Pieces Across 10 Lines',
+  '18/8 & 316L Target Material Specs',
+  '30-Night Blanket Trial Policy',
+  '100% Honest Preview Disclosures',
+  'No Raw Payment Cards Collected',
+  'PBKDF2 Local Account Protection',
+  'Sample Reviews Clearly Labeled',
 ];
 
 const FLAGSHIP_FLASK =
@@ -173,7 +179,15 @@ function loadSessionUser(): { name: string; email: string; joinedAt: string } | 
       name: string;
       email: string;
       joinedAt: string;
+      lastActiveAt: number;
     }>;
+    if (
+      typeof parsed?.lastActiveAt === 'number' &&
+      Date.now() - parsed.lastActiveAt > SESSION_IDLE_TIMEOUT_MS
+    ) {
+      window.localStorage.removeItem(SESSION_USER_KEY);
+      return null;
+    }
     if (
       typeof parsed?.name === 'string' &&
       typeof parsed?.email === 'string' &&
@@ -188,6 +202,21 @@ function loadSessionUser(): { name: string; email: string; joinedAt: string } | 
     return null;
   } catch {
     return null;
+  }
+}
+
+function loadSavedWishlist(): string[] {
+  try {
+    const raw = window.localStorage.getItem(WISHLIST_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(
+      (id): id is string =>
+        typeof id === 'string' && PRODUCTS.some((p) => p.id === id)
+    );
+  } catch {
+    return [];
   }
 }
 
@@ -226,6 +255,9 @@ export default function App() {
   const [splitAnimate, setSplitAnimate] = useState<boolean>(false);
 
   const [bag, setBag] = useState<BagItem[]>(() => loadSavedBag());
+  const [wishlistIds, setWishlistIds] = useState<string[]>(() =>
+    loadSavedWishlist()
+  );
   const [orders, setOrders] = useState<SavedOrder[]>(() => loadSavedOrders());
   const [currentUser, setCurrentUser] = useState<{
     name: string;
@@ -234,14 +266,19 @@ export default function App() {
   } | null>(() => loadSessionUser());
   const [appliedPromo, setAppliedPromo] = useState<string | null>(null);
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
+  const [wishlistOpen, setWishlistOpen] = useState<boolean>(false);
   const [checkoutOpen, setCheckoutOpen] = useState<boolean>(false);
   const [trustOpen, setTrustOpen] = useState<boolean>(false);
   const [trustTab, setTrustTab] = useState<TrustTab>('security');
   const [accountOpen, setAccountOpen] = useState<boolean>(false);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [quickViewFinish, setQuickViewFinish] = useState<FinishId>('sage');
+  const [quoteProduct, setQuoteProduct] = useState<Product | null>(null);
+  const [counterfeitOpen, setCounterfeitOpen] = useState<boolean>(false);
+  const [counterfeitSerial, setCounterfeitSerial] = useState<string>('');
+  const [undoRemovedItem, setUndoRemovedItem] = useState<BagItem | null>(null);
   const [heroProductCount, setHeroProductCount] = useState<number>(PRODUCTS.length);
-  const [heroReviewCount, setHeroReviewCount] = useState<number>(3100);
+  const [heroReviewCount, setHeroReviewCount] = useState<number>(10);
   const [toastMsg, setToastMsg] = useState<string>('');
 
   const heroCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -274,15 +311,17 @@ export default function App() {
   const price = activeSizeOption.price;
   const activeScale = activeSizeOption.scale;
 
-  const notify = (msg: string) => {
+  const notify = (msg: string, withUndoItem: BagItem | null = null) => {
     setToastMsg(msg);
+    setUndoRemovedItem(withUndoItem);
     if (toastTimerRef.current !== null) {
       window.clearTimeout(toastTimerRef.current);
     }
     toastTimerRef.current = window.setTimeout(() => {
       toastTimerRef.current = null;
       setToastMsg('');
-    }, 3000);
+      setUndoRemovedItem(null);
+    }, withUndoItem ? 5000 : 3000);
   };
 
   useEffect(() => {
@@ -340,7 +379,10 @@ export default function App() {
   useEffect(() => {
     try {
       if (currentUser) {
-        window.localStorage.setItem(SESSION_USER_KEY, JSON.stringify(currentUser));
+        window.localStorage.setItem(
+          SESSION_USER_KEY,
+          JSON.stringify({ ...currentUser, lastActiveAt: Date.now() })
+        );
       } else {
         window.localStorage.removeItem(SESSION_USER_KEY);
       }
@@ -348,6 +390,17 @@ export default function App() {
       // ignore storage errors
     }
   }, [currentUser]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        WISHLIST_STORAGE_KEY,
+        JSON.stringify(wishlistIds)
+      );
+    } catch {
+      // ignore storage errors
+    }
+  }, [wishlistIds]);
 
   useEffect(() => {
     try {
@@ -363,12 +416,12 @@ export default function App() {
     const start = performance.now();
     const duration = 900;
     const targetProducts = PRODUCTS.length;
-    const targetReviews = 3100;
+    const targetCategories = 10;
     const tick = (now: number) => {
       const progress = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - progress, 3);
       setHeroProductCount(Math.max(1, Math.round(eased * targetProducts)));
-      setHeroReviewCount(Math.round(eased * targetReviews));
+      setHeroReviewCount(Math.max(1, Math.round(eased * targetCategories)));
       if (progress < 1) {
         rafId = window.requestAnimationFrame(tick);
       }
@@ -565,9 +618,12 @@ export default function App() {
 
   const anyOverlayOpen =
     drawerOpen ||
+    wishlistOpen ||
     checkoutOpen ||
     trustOpen ||
     accountOpen ||
+    counterfeitOpen ||
+    quoteProduct !== null ||
     quickViewProduct !== null;
 
   useEffect(() => {
@@ -609,9 +665,12 @@ export default function App() {
       if (
         e.key === 'Escape' &&
         drawerOpen &&
+        !wishlistOpen &&
         !checkoutOpen &&
         !trustOpen &&
         !accountOpen &&
+        !counterfeitOpen &&
+        quoteProduct === null &&
         quickViewProduct === null
       ) {
         setDrawerOpen(false);
@@ -619,7 +678,16 @@ export default function App() {
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [drawerOpen, checkoutOpen, trustOpen, accountOpen, quickViewProduct]);
+  }, [
+    drawerOpen,
+    wishlistOpen,
+    checkoutOpen,
+    trustOpen,
+    accountOpen,
+    counterfeitOpen,
+    quoteProduct,
+    quickViewProduct,
+  ]);
 
   const scrollToId = (sectionId: string) => {
     const target = document.getElementById(sectionId);
@@ -806,7 +874,48 @@ export default function App() {
   };
 
   const removeBagItem = (idx: number) => {
-    setBag((prev) => prev.filter((_, i) => i !== idx));
+    setBag((prev) => {
+      const removed = prev[idx];
+      if (removed) {
+        notify(`Removed ${removed.name} from bag`, removed);
+      }
+      return prev.filter((_, i) => i !== idx);
+    });
+  };
+
+  const handleUndoRemove = () => {
+    if (!undoRemovedItem) return;
+    const itemToRestore = undoRemovedItem;
+    setBag((prev) => {
+      const idx = prev.findIndex(
+        (i) =>
+          i.productId === itemToRestore.productId &&
+          i.finish === itemToRestore.finish &&
+          i.size === itemToRestore.size
+      );
+      if (idx >= 0) {
+        const next = [...prev];
+        next[idx] = {
+          ...next[idx],
+          qty: Math.min(next[idx].qty + itemToRestore.qty, 99),
+        };
+        return next;
+      }
+      return [itemToRestore, ...prev];
+    });
+    setUndoRemovedItem(null);
+    setToastMsg('Item restored to bag.');
+  };
+
+  const handleToggleWishlist = (productId: string) => {
+    setWishlistIds((prev) => {
+      const exists = prev.includes(productId);
+      const next = exists
+        ? prev.filter((id) => id !== productId)
+        : [productId, ...prev];
+      notify(exists ? 'Removed from saved list.' : 'Saved to your shortlist.');
+      return next;
+    });
   };
 
   const handleApplyPromo = (code: string | null) => {
@@ -819,7 +928,7 @@ export default function App() {
     if (!def) {
       return {
         ok: false,
-        message: 'Invalid code. Try MIA10, FIT15, WARM15, or STEEL15.',
+        message: 'Invalid code. Try FORGE10, MIA10, FIT15, or MIAVIP20.',
       };
     }
     setAppliedPromo(cleaned);
@@ -832,11 +941,16 @@ export default function App() {
     setQuickViewFinish(selectedFinish);
   };
 
+  const handleOpenCounterfeit = (serial = '') => {
+    setCounterfeitSerial(serial);
+    setCounterfeitOpen(true);
+  };
+
   const handleCompleteOrder = (order: SavedOrder) => {
     setOrders((prev) => [order, ...prev].slice(0, 25));
     setBag([]);
     setAppliedPromo(null);
-    notify(`Order ${order.orderRef} confirmed`);
+    notify(`Preview order ${order.orderRef} saved locally.`);
   };
 
   const handleViewCategory = (category: CategoryId) => {
@@ -915,6 +1029,31 @@ export default function App() {
             >
               Verify
             </a>
+            <button
+              type="button"
+              className="icon-btn bag-trigger"
+              aria-label="Open saved wishlist"
+              title="Saved wishlist"
+              onClick={() => setWishlistOpen(true)}
+            >
+              <svg
+                width="19"
+                height="19"
+                viewBox="0 0 256 256"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M128 216S28 160 28 92a52 52 0 0 1 100-20 52 52 0 0 1 100 20c0 68-100 124-100 124Z"
+                  stroke="currentColor"
+                  strokeWidth="18"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              {wishlistIds.length > 0 ? (
+                <span className="bag-count">{wishlistIds.length}</span>
+              ) : null}
+            </button>
             <button
               type="button"
               className={`icon-btn${currentUser ? ' is-signed-in' : ''}`}
@@ -1024,11 +1163,12 @@ export default function App() {
 
       <main>
         {showBanner ? (
-          <div className="promo-banner" role="region" aria-label="Store offer">
+          <div className="promo-banner" role="region" aria-label="Store notice">
             <span>
-              Complimentary shipping over $75 · 30-night comfort trial on luxury
-              blankets · Code{' '}
-              <span className="promo-banner-code">MIA10</span> for 10% off
+              Preview storefront · Illustrative pricing &amp; sample reviews ·
+              Try promo code{' '}
+              <span className="promo-banner-code">FORGE10</span> or{' '}
+              <span className="promo-banner-code">MIAVIP20</span>
             </span>
             <button
               type="button"
@@ -1110,21 +1250,19 @@ export default function App() {
               <div className="hero-spec-rail" aria-label="Store highlights">
                 <div className="hero-spec-item">
                   <span className="hero-spec-val">{heroProductCount}</span>
-                  <span className="hero-spec-key">Certified pieces</span>
+                  <span className="hero-spec-key">Catalog pieces</span>
                 </div>
                 <div className="hero-spec-item">
-                  <span className="hero-spec-val">
-                    {heroReviewCount.toLocaleString('en-US')}+
-                  </span>
-                  <span className="hero-spec-key">Verified reviews</span>
+                  <span className="hero-spec-val">{heroReviewCount}</span>
+                  <span className="hero-spec-key">Product divisions</span>
                 </div>
                 <div className="hero-spec-item">
                   <span className="hero-spec-val">30-Night</span>
-                  <span className="hero-spec-key">Hoodie trial</span>
+                  <span className="hero-spec-key">Trial policy</span>
                 </div>
                 <div className="hero-spec-item">
-                  <span className="hero-spec-val">SHA-256</span>
-                  <span className="hero-spec-key">Sealed receipts</span>
+                  <span className="hero-spec-val">100% Honest</span>
+                  <span className="hero-spec-key">Buyer Shield</span>
                 </div>
               </div>
             </div>
@@ -1218,14 +1356,17 @@ export default function App() {
           </div>
         </div>
 
-        {/* SECTION 2: Full E-Commerce Storefront Catalog (45 Products) */}
+        {/* SECTION 2: Full E-Commerce Storefront Catalog (62 Products) */}
         <CatalogSection
           activeCategory={activeCategory}
+          wishlistIds={wishlistIds}
           onCategoryChange={setActiveCategory}
           onQuickView={handleOpenQuickView}
           onQuickAdd={(product, fid, varIdx) =>
             addProductToBag(product, fid, varIdx, 1, true)
           }
+          onRequestQuote={(product) => setQuoteProduct(product)}
+          onToggleWishlist={handleToggleWishlist}
         />
 
         {/* SECTION 3: Performance Activewear Spotlight */}
@@ -1643,13 +1784,24 @@ export default function App() {
           </div>
         </section>
 
-        {/* SECTION 9: Authenticity Checker & Guarantee */}
+        {/* SECTION 9: Vault Drops, B2B Wholesale, VIP Club & Creator Program */}
+        <EnterpriseSection
+          onQuickView={handleOpenQuickView}
+          onQuickAdd={(product, fid, varIdx) =>
+            addProductToBag(product, fid, varIdx, 1, true)
+          }
+          onRequestQuote={(product) => setQuoteProduct(product)}
+          onNotify={notify}
+        />
+
+        {/* SECTION 10: Authenticity Checker & Guarantee */}
         <AuthenticitySection
           onOpenProduct={handleOpenQuickView}
           onOpenTrustCenter={handleOpenTrustCenter}
+          onReportCounterfeit={handleOpenCounterfeit}
         />
 
-        {/* SECTION 10: Verified Reviews & FAQ Accordion */}
+        {/* SECTION 11: Honest Reviews & FAQ Accordion */}
         <SocialProofSection />
       </main>
 
@@ -1657,6 +1809,7 @@ export default function App() {
         onSelectCategory={setActiveCategory}
         onScrollTo={scrollToSection}
         onOpenTrustCenter={handleOpenTrustCenter}
+        onReportCounterfeit={() => handleOpenCounterfeit('')}
         onNotify={notify}
       />
 
@@ -1671,6 +1824,9 @@ export default function App() {
         onClose={() => setDrawerOpen(false)}
         onUpdateQty={updateBagQty}
         onRemoveItem={removeBagItem}
+        onQuickAdd={(product, fid, varIdx) =>
+          addProductToBag(product, fid, varIdx, 1, false)
+        }
         onApplyPromo={handleApplyPromo}
         onProceedCheckout={() => {
           if (bag.length === 0) {
@@ -1683,14 +1839,48 @@ export default function App() {
         onBrowseCatalog={() => scrollToId('catalog')}
       />
 
+      {/* Saved Wishlist Slide-Out Drawer */}
+      <WishlistDrawer
+        open={wishlistOpen}
+        wishlistIds={wishlistIds}
+        onClose={() => setWishlistOpen(false)}
+        onRemove={handleToggleWishlist}
+        onMoveToBag={(product, fid, varIdx) =>
+          addProductToBag(product, fid, varIdx, 1, true)
+        }
+        onRequestQuote={(product) => setQuoteProduct(product)}
+        onInspect={handleOpenQuickView}
+        onBrowseCatalog={() => scrollToId('catalog')}
+      />
+
       {/* Product Detail Quick-View Modal */}
       <ProductModal
         product={quickViewProduct}
         initialFinish={quickViewFinish}
+        isWishlisted={
+          quickViewProduct ? wishlistIds.includes(quickViewProduct.id) : false
+        }
         onClose={() => setQuickViewProduct(null)}
+        onToggleWishlist={handleToggleWishlist}
+        onRequestQuote={(product) => setQuoteProduct(product)}
         onAddToBag={(product, fid, varIdx, qty) =>
           addProductToBag(product, fid, varIdx, qty, true)
         }
+      />
+
+      {/* High-Ticket Architectural Quote Modal */}
+      <QuoteModal
+        product={quoteProduct}
+        onClose={() => setQuoteProduct(null)}
+        onNotify={notify}
+      />
+
+      {/* Report a Counterfeit Modal */}
+      <CounterfeitModal
+        open={counterfeitOpen}
+        initialSerial={counterfeitSerial}
+        onClose={() => setCounterfeitOpen(false)}
+        onNotify={notify}
       />
 
       {/* 2-Step Secure Checkout Modal */}
@@ -1710,7 +1900,7 @@ export default function App() {
         onClose={() => setTrustOpen(false)}
       />
 
-      {/* Salted SHA-256 Member Account Modal */}
+      {/* Hardened Local Member Account Modal */}
       <AccountModal
         open={accountOpen}
         currentUser={currentUser}
@@ -1727,7 +1917,16 @@ export default function App() {
 
       {toastMsg ? (
         <div className="store-toast" role="status" aria-live="polite">
-          {toastMsg}
+          <span>{toastMsg}</span>
+          {undoRemovedItem ? (
+            <button
+              type="button"
+              className="toast-undo-btn"
+              onClick={handleUndoRemove}
+            >
+              Undo
+            </button>
+          ) : null}
         </div>
       ) : null}
     </>

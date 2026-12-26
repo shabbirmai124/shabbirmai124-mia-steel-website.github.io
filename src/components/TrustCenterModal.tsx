@@ -88,35 +88,38 @@ export function TrustCenterModal({
           {activeTab === 'security' ? (
             <>
               <p>
-                MIA STEEL uses defense-in-depth protections designed for modern
-                direct-to-consumer e-commerce:
+                Here is an honest summary of what protects this browser preview
+                today and what requires a live server before taking real orders:
               </p>
               <ul className="trust-list">
                 <li>
-                  <strong>Web Crypto SHA-256 Sealing:</strong> Your saved cart and
-                  every completed order receipt are hashed using native browser
-                  SHA-256 digests to detect unauthorized local edits.
+                  <strong>Salted PBKDF2 Account Protection:</strong> Local
+                  member accounts use a random salt with 150,000 PBKDF2 rounds,
+                  strict password requirements, and a 5-attempt cooldown timer.
+                  For live multi-device logins, connect a server-side auth
+                  provider.
                 </li>
                 <li>
                   <strong>Catalog-Verified Pricing:</strong> Totals, promo
                   discounts, and shipping tiers are recalculated against the
-                  official product registry before every checkout step.
+                  product registry before checkout.
                 </li>
                 <li>
-                  <strong>Zero Raw Card Collection:</strong> This browser
-                  storefront never asks for or stores raw card numbers, CVVs, or
-                  banking credentials. Live card payments are processed via
-                  hosted PCI-DSS payment links when connected.
+                  <strong>Zero Raw Card Collection:</strong> This storefront
+                  never asks for or stores card numbers, CVVs, or bank logins.
+                  Real payments require a hosted payment gateway (such as
+                  Stripe).
                 </li>
                 <li>
-                  <strong>Fraud Prevention &amp; Idempotency:</strong> Cryptographic
-                  random order references, unique transaction IDs, and
-                  double-submit locks prevent duplicate charges or replays.
+                  <strong>Tamper-Evident Local Receipts:</strong> Saved bags and
+                  receipts carry a local verification code to detect unintended
+                  edits, plus unique references and double-submit locks.
                 </li>
                 <li>
-                  <strong>Salted Account Hashing:</strong> Local member sign-in
-                  hashes passphrases with unique random salts via SHA-256 rather
-                  than storing plaintext passwords.
+                  <strong>Preview Scope Disclaimer:</strong> Orders, reviews,
+                  quotes, and accounts currently stay in your own browser
+                  storage — no live database or third-party server receives them
+                  yet.
                 </li>
               </ul>
             </>

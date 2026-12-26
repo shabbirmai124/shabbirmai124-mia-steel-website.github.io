@@ -36,6 +36,14 @@ import titaniumRingImg from '../assets/images/product_titanium_ring_179828437208
 import coldPlungeImg from '../assets/images/product_cold_plunge_1798284371700.jpg';
 import espressoMachineImg from '../assets/images/product_espresso_machine_1798284372294.jpg';
 import deskOrganizerImg from '../assets/images/product_desk_organizer_1798284372401.jpg';
+import damascusKnifeImg from '../assets/images/product_damascus_knife_1798285068707.jpg';
+import airFryerImg from '../assets/images/product_air_fryer_1798285070342.jpg';
+import smartSafeImg from '../assets/images/product_smart_safe_1798285069903.jpg';
+import sculptBodysuitImg from '../assets/images/product_sculpt_bodysuit_1798285071041.jpg';
+import ledMaskImg from '../assets/images/product_led_mask_1798285091064.jpg';
+import dumbbellsImg from '../assets/images/product_adjustable_dumbbells_1798285092027.jpg';
+import uvSmartBottleImg from '../assets/images/product_uv_smart_bottle_1798285092015.jpg';
+import tinyPodImg from '../assets/images/product_tiny_pod_1798285092674.jpg';
 
 export type FinishId =
   | 'sage'
@@ -50,6 +58,8 @@ export type CategoryId =
   | 'bottles'
   | 'hoodies'
   | 'apparel'
+  | 'lounge'
+  | 'recovery'
   | 'kitchen'
   | 'appliances'
   | 'doors'
@@ -92,6 +102,10 @@ export interface Product {
   variants: ProductVariant[];
   specs: ProductSpec[];
   isFreight?: boolean;
+  compareAtPrice?: number;
+  lowStockCount?: number;
+  isQuoteOnly?: boolean;
+  isNew?: boolean;
 }
 
 export interface BagItem {
@@ -149,20 +163,24 @@ export const CATEGORY_TABS: { id: CategoryId; label: string }[] = [
   { id: 'bottles', label: 'Bottles' },
   { id: 'hoodies', label: 'Hoodies' },
   { id: 'apparel', label: 'Apparel' },
+  { id: 'lounge', label: 'Lounge & Beauty' },
+  { id: 'recovery', label: 'Recovery & Pods' },
   { id: 'kitchen', label: 'Kitchen' },
   { id: 'appliances', label: 'Appliances' },
-  { id: 'doors', label: 'Doors' },
-  { id: 'accessories', label: 'Accessories' },
+  { id: 'doors', label: 'Doors & Security' },
+  { id: 'accessories', label: 'Luxury & Bundles' },
 ];
 
 export const PROMO_CODES: Record<
   string,
   { pct: number; minSubtotal: number; label: string }
 > = {
+  FORGE10: { pct: 10, minSubtotal: 0, label: '10% off your order' },
   MIA10: { pct: 10, minSubtotal: 0, label: '10% off your order' },
   FIT15: { pct: 15, minSubtotal: 120, label: '15% off orders over $120' },
   WARM15: { pct: 15, minSubtotal: 150, label: '15% off orders over $150' },
   STEEL15: { pct: 15, minSubtotal: 200, label: '15% off orders over $200' },
+  MIAVIP20: { pct: 20, minSubtotal: 250, label: '20% VIP discount over $250' },
 };
 
 export function getSafePromo(
@@ -1659,6 +1677,641 @@ export const PRODUCTS: Product[] = [
       { label: 'Climate', value: 'Rated −15°C to +45°C outdoors' },
     ],
   },
+  // ── 17 NEW EMPIRE PRODUCTS (TOTAL = 62) ─────────────────────
+  {
+    id: 'uv-self-cleaning-bottle',
+    sku: 'MS-DRK-108',
+    serialCode: 'MIA-2026-88412',
+    name: 'UV-C Self-Cleaning Smart Bottle',
+    category: 'bottles',
+    categoryLabel: 'Bottles',
+    shortDesc: 'Titanium-cap insulated bottle with auto UV-C self-purifying cycle.',
+    description:
+      'Neutralizes up to 99.9% of bio-contaminants every 2 hours using recessed medical-grade UV-C LEDs built straight into the brushed steel cap. Zero filters to replace, USB-C rechargeable for 30 days.',
+    material: '18/8 Steel · UV-C Quartz Cap',
+    image: uvSmartBottleImg,
+    imageAlt: 'Matte basalt black and brushed steel smart UV self-cleaning water bottle with glowing cap ring',
+    rating: 5.0,
+    reviewCount: 842,
+    badge: 'Smart Tech',
+    compareAtPrice: 129,
+    lowStockCount: 4,
+    isNew: true,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '2-year cap warranty',
+    finishes: ['basalt', 'glacier', 'sage', 'slate', 'sand'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: '500 ml · UV Pro', price: 98, weight: '380 g', dimensions: '245 × Ø74 mm' },
+      { label: '740 ml · Expedition', price: 118, weight: '465 g', dimensions: '272 × Ø82 mm' },
+    ],
+    specs: [
+      { label: 'Purification', value: '60-second UV-C LED auto-cycle' },
+      { label: 'Battery', value: '30 days per USB-C charge' },
+      { label: 'Waterproofing', value: 'IPX7 fully sealed cap' },
+      { label: 'Thermal Hold', value: '24h cold · 12h hot' },
+    ],
+  },
+  {
+    id: 'kids-insulated-bottle',
+    sku: 'MS-DRK-109',
+    serialCode: 'MIA-2026-DRK109-K9',
+    name: 'Kids Insulated Flip-Straw Bottle',
+    category: 'bottles',
+    categoryLabel: 'Bottles',
+    shortDesc: 'Dent-resistant 14oz stainless steel bottle with soft bite straw.',
+    description:
+      'Sized for school bags and weekend sports with a drop-resistant powder coat, leak-locked flip straw, and built-in silicone base guard.',
+    material: '18/8 Food-Grade Steel',
+    image: quencher40Img,
+    imageAlt: 'Alpine sage insulated stainless steel bottle for kids with straw',
+    rating: 4.9,
+    reviewCount: 421,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: 'Lifetime steel warranty',
+    finishes: ['sage', 'sand', 'ember', 'slate', 'basalt', 'glacier'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: '14 oz · 415 ml', price: 28, weight: '260 g', dimensions: '188 × Ø72 mm' },
+      { label: 'Duo Pack (2×)', price: 50, weight: '520 g', dimensions: 'School + Sports pair' },
+    ],
+    specs: [
+      { label: 'Safety', value: '100% BPA/Lead-free stainless' },
+      { label: 'Cold Hold', value: '18h chilled' },
+      { label: 'Lid', value: 'Spill-proof flip bite straw' },
+      { label: 'Base', value: 'Protective silicone bumper' },
+    ],
+  },
+  {
+    id: 'pet-sherpa-hoodie',
+    sku: 'MS-BLK-508',
+    serialCode: 'MIA-2026-BLK508-P8',
+    name: 'Pet Sherpa Cloud Blanket Hoodie',
+    category: 'hoodies',
+    categoryLabel: 'Hoodies',
+    shortDesc: 'Matching ultra-plush fleece & ivory sherpa pullover for dogs.',
+    description:
+      'Let your companion match your oversized blanket hoodie with soft stretch ribbing, harness leash opening, and machine-washable warmth.',
+    material: 'Anti-Pill Fleece · Sherpa',
+    image: reversibleHoodieImg,
+    imageAlt: 'Plush charcoal and ivory sherpa pet blanket hoodie folded on oak bench',
+    rating: 4.9,
+    reviewCount: 318,
+    badge: 'Fan Favorite',
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '30-day exchange guarantee',
+    finishes: ['sage', 'basalt', 'sand', 'ember', 'slate'],
+    defaultVariantIndex: 1,
+    variants: [
+      { label: 'Small · 3–7 kg', price: 36, weight: '190 g', dimensions: 'Back 30 cm' },
+      { label: 'Medium · 8–16 kg', price: 42, weight: '240 g', dimensions: 'Back 42 cm' },
+      { label: 'Large · 17–32 kg', price: 48, weight: '310 g', dimensions: 'Back 56 cm' },
+    ],
+    specs: [
+      { label: 'Lining', value: 'Soft sherpa thermal fleece' },
+      { label: 'Harness Port', value: 'Reinforced leash pass-through' },
+      { label: 'Safety', value: 'Zero loose buttons or zippers' },
+      { label: 'Care', value: 'Cold gentle machine wash' },
+    ],
+  },
+  {
+    id: 'cashmere-touch-wearable-blanket',
+    sku: 'MS-BLK-509',
+    serialCode: 'MIA-2026-BLK509-L9',
+    name: 'Cashmere-Touch Weighted Hoodie',
+    category: 'hoodies',
+    categoryLabel: 'Hoodies',
+    shortDesc: 'Refined weighted loungewear hoodie with brushed steel zip accents.',
+    description:
+      'Combines calming gentle shoulder weight with an ultra-smooth cashmere-feel knit exterior and thick brushed sherpa interior.',
+    material: 'Cashmere-Touch Knit · Steel Zip',
+    image: hoodieBlanketImg,
+    imageAlt: 'Luxury oversized cashmere-touch hooded loungewear blanket',
+    rating: 5.0,
+    reviewCount: 390,
+    badge: 'Limited',
+    compareAtPrice: 179,
+    isNew: true,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '30-night comfort trial',
+    finishes: ['sage', 'sand', 'basalt', 'glacier', 'slate'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: 'Standard · 2.2 kg', price: 148, weight: '2.2 kg', dimensions: 'Oversized XS–4XL' },
+      { label: 'Gift Duo Set', price: 272, weight: '4.4 kg', dimensions: 'Includes velvet tote' },
+    ],
+    specs: [
+      { label: 'Trim', value: 'Brushed 304 steel zip pulls' },
+      { label: 'Weight Distribution', value: 'Balanced quilted shoulder panel' },
+      { label: 'Interior', value: 'Hypoallergenic cloud fleece' },
+      { label: 'Trial', value: '30 nights risk-free at home' },
+    ],
+  },
+  {
+    id: 'seamless-sculpt-bodysuit',
+    sku: 'MS-LNG-801',
+    serialCode: 'MIA-2026-LNG801-B1',
+    name: 'Seamless Sculpt Contour Bodysuit',
+    category: 'lounge',
+    categoryLabel: 'Lounge & Beauty',
+    shortDesc: 'Second-skin compressive ribbed unitard crafted for studio & everyday wear.',
+    description:
+      'Precision-knitted targeted compression shapes cleanly through the core and hips with zero dig-in straps, breathable matte stretch fabric, and minimalist alpine sage tone.',
+    material: 'Sculpt Nylon · Lycra',
+    image: sculptBodysuitImg,
+    imageAlt: 'Alpine sage matte seamless sculpted bodysuit flat-laid on travertine stone',
+    rating: 5.0,
+    reviewCount: 1294,
+    badge: 'Viral Hit',
+    compareAtPrice: 98,
+    isNew: true,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '1-year stitch guarantee',
+    finishes: ['sage', 'basalt', 'sand', 'ember', 'slate'],
+    defaultVariantIndex: 1,
+    variants: [
+      { label: 'XS', price: 78, weight: '185 g', dimensions: 'Targeted Level-2 sculpt' },
+      { label: 'S', price: 78, weight: '198 g', dimensions: 'Targeted Level-2 sculpt' },
+      { label: 'M', price: 78, weight: '210 g', dimensions: 'Targeted Level-2 sculpt' },
+      { label: 'L / XL', price: 78, weight: '225 g', dimensions: 'Targeted Level-2 sculpt' },
+    ],
+    specs: [
+      { label: 'Compression', value: 'Core-smoothing matte seamless' },
+      { label: 'Opacity', value: '100% opaque double-knit' },
+      { label: 'Straps', value: 'Flat stay-put wide comfort straps' },
+      { label: 'Finish', value: 'Tag-free soft brushed interior' },
+    ],
+  },
+  {
+    id: 'second-skin-lounge-set',
+    sku: 'MS-LNG-802',
+    serialCode: 'MIA-2026-LNG802-S2',
+    name: 'Modal Second-Skin Lounge Set',
+    category: 'lounge',
+    categoryLabel: 'Lounge & Beauty',
+    shortDesc: 'Feather-soft 2-piece ribbed sleep & travel loungewear ensemble.',
+    description:
+      'Spun from cooling sustainable micro-modal ribbed jersey for effortless drape across flights, remote workdays, and restful nights.',
+    material: '92% Micro-Modal · 8% Spandex',
+    image: sculptLeggingsImg,
+    imageAlt: 'Soft alpine sage ribbed lounge set folded neatly on pale limestone',
+    rating: 4.9,
+    reviewCount: 642,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '30-night comfort trial',
+    finishes: ['sage', 'sand', 'basalt', 'glacier'],
+    defaultVariantIndex: 1,
+    variants: [
+      { label: 'Small · 2-Piece', price: 112, weight: '390 g', dimensions: 'Top + Wide-leg pant' },
+      { label: 'Medium · 2-Piece', price: 112, weight: '420 g', dimensions: 'Top + Wide-leg pant' },
+      { label: 'Large · 2-Piece', price: 112, weight: '450 g', dimensions: 'Top + Wide-leg pant' },
+    ],
+    specs: [
+      { label: 'Handfeel', value: 'Cool buttery micro-modal rib' },
+      { label: 'Breathability', value: 'High airflow all-season knit' },
+      { label: 'Waist', value: 'Wide zero-pinch comfort band' },
+      { label: 'Care', value: 'Cold gentle wash' },
+    ],
+  },
+  {
+    id: 'led-light-therapy-mask',
+    sku: 'MS-BTY-803',
+    serialCode: 'MIA-2026-BTY803-L3',
+    name: 'Steel-Trim LED Therapy Mask',
+    category: 'lounge',
+    categoryLabel: 'Lounge & Beauty',
+    shortDesc: 'Clinical red & near-infrared LED facial recovery mask with brushed steel frame.',
+    description:
+      'Brings dermatologist-grade 633 nm red and 830 nm near-infrared light therapy home in a featherweight medical silicone and stainless rim chassis. Automatic 10-minute sessions.',
+    material: 'Medical Silicone · 304 Steel',
+    image: ledMaskImg,
+    imageAlt: 'Matte pearl white and brushed stainless steel LED facial light therapy mask',
+    rating: 4.9,
+    reviewCount: 785,
+    badge: 'High Demand',
+    compareAtPrice: 390,
+    lowStockCount: 3,
+    isNew: true,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '2-year device warranty',
+    finishes: ['glacier', 'sage', 'sand'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: 'Pro Face Mask', price: 298, power: 'USB-C · 120 LEDs', dimensions: 'Includes travel case' },
+      { label: 'Face + Neck Kit', price: 398, power: 'USB-C · 210 LEDs', dimensions: 'Complete skin studio' },
+    ],
+    specs: [
+      { label: 'Wavelengths', value: '633 nm Red · 830 nm NIR' },
+      { label: 'Session Time', value: '10-minute automated timer' },
+      { label: 'Eye Shields', value: 'Built-in soft contour guards' },
+      { label: 'Runtime', value: '12 sessions per full charge' },
+    ],
+  },
+  {
+    id: 'wireless-sculpt-bra',
+    sku: 'MS-LNG-804',
+    serialCode: 'MIA-2026-LNG804-W4',
+    name: 'AirFit Wireless Everyday Bra',
+    category: 'lounge',
+    categoryLabel: 'Lounge & Beauty',
+    shortDesc: 'Zero-underwire bonded seamless bra engineered for invisible comfort.',
+    description:
+      'Ultrasonic flat-bonded seams disappear beneath fitted tees and knitwear while breathable molded pads deliver smooth everyday lift.',
+    material: 'Bonded Air-Knit Nylon',
+    image: sportsBraImg,
+    imageAlt: 'Alpine sage seamless wireless everyday comfort bra',
+    rating: 4.9,
+    reviewCount: 519,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '1-year seam guarantee',
+    finishes: ['sand', 'sage', 'basalt', 'ember'],
+    defaultVariantIndex: 1,
+    variants: [
+      { label: 'S', price: 46, weight: '72 g', dimensions: 'Wire-free smooth fit' },
+      { label: 'M', price: 46, weight: '78 g', dimensions: 'Wire-free smooth fit' },
+      { label: 'L', price: 46, weight: '84 g', dimensions: 'Wire-free smooth fit' },
+    ],
+    specs: [
+      { label: 'Seams', value: 'Zero-stitch bonded edges' },
+      { label: 'Hardware', value: 'Plastic-free snag-proof clasps' },
+      { label: 'Stretch', value: 'High-recovery second-skin knit' },
+      { label: 'Feel', value: 'Weightless breathable mesh' },
+    ],
+  },
+  {
+    id: 'steel-adjustable-dumbbells',
+    sku: 'MS-REC-901',
+    serialCode: 'MIA-2026-REC901-D1',
+    name: 'Knurled Steel Adjustable Dumbbells',
+    category: 'recovery',
+    categoryLabel: 'Recovery & Pods',
+    shortDesc: 'Solid brushed 304 steel quick-lock dumbbell pair replacing 10 racks.',
+    description:
+      'Precision-milled steel plates with matte basalt dampening rings and diamond-knurled grips adjust rapidly from 4 kg to 32 kg per hand with zero plastic rattle.',
+    material: 'Solid 304 Steel · Basalt Rubber',
+    image: dumbbellsImg,
+    imageAlt: 'Pair of brushed stainless steel and matte basalt knurled adjustable dumbbells',
+    rating: 5.0,
+    reviewCount: 418,
+    badge: 'Pro Gym',
+    compareAtPrice: 790,
+    isNew: true,
+    inStock: true,
+    leadTime: 'Ships in 2–4 days',
+    warranty: 'Lifetime steel warranty',
+    finishes: ['glacier', 'basalt'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: 'Pair · 4–24 kg each', price: 590, weight: '48 kg total', dimensions: 'Compact home rack' },
+      { label: 'Pair · 4–32 kg each', price: 690, weight: '64 kg total', dimensions: 'Pro athlete spec' },
+    ],
+    specs: [
+      { label: 'Plates', value: 'CNC-turned solid stainless disks' },
+      { label: 'Grip', value: '28 mm volcano-knurled steel' },
+      { label: 'Lock Mechanism', value: 'Zero-play quarter-turn steel pin' },
+      { label: 'Finish', value: 'Floor-safe matte rubber trim' },
+    ],
+  },
+  {
+    id: 'modular-steel-studio-pod',
+    sku: 'MS-REC-902',
+    serialCode: 'MIA-2026-REC902-P2',
+    name: 'Modular Steel Prefab Studio Pod',
+    category: 'recovery',
+    categoryLabel: 'Recovery & Pods',
+    shortDesc: 'Turnkey architectural basalt steel & glass backyard office or wellness pod.',
+    description:
+      'Engineered structural steel frame with triple-glazed thermal glass walls, acoustic oak interior paneling, concealed HVAC channel, and plug-and-play smart electrical wiring.',
+    material: 'Structural 316 Steel · Triple Glass',
+    image: tinyPodImg,
+    imageAlt: 'Modern prefab modular matte basalt steel and glass studio pod in alpine pine setting',
+    rating: 5.0,
+    reviewCount: 24,
+    badge: 'Architectural',
+    isFreight: true,
+    isQuoteOnly: true,
+    isNew: true,
+    inStock: true,
+    leadTime: 'Built to order · 8–12 weeks',
+    warranty: '25-year structural warranty',
+    finishes: ['basalt', 'sage', 'glacier'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: 'Solo Office · 12 m²', price: 38500, weight: '3,200 kg', dimensions: '4.0 × 3.0 × 2.8 m' },
+      { label: 'Executive · 20 m²', price: 54000, weight: '4,800 kg', dimensions: '5.5 × 3.6 × 2.9 m' },
+    ],
+    specs: [
+      { label: 'Glazing', value: 'Floor-to-ceiling low-E triple glass' },
+      { label: 'Insulation', value: 'R-38 acoustic mineral core' },
+      { label: 'Install', value: 'Crane-delivered turnkey in 1 day' },
+      { label: 'Financing', value: 'From $685/mo commercial lease' },
+    ],
+  },
+  {
+    id: 'damascus-chef-knife',
+    sku: 'MS-UTN-205',
+    serialCode: 'MIA-2026-UTN205-K5',
+    name: '67-Layer Damascus Chef Knife',
+    category: 'kitchen',
+    categoryLabel: 'Kitchen',
+    shortDesc: 'Hand-forged rippling Damascus 8" chef blade with matte basalt handle.',
+    description:
+      'Forged around a razor-sharp VG-10 high-carbon steel core clad in 66 alternating stainless layers for lifetime edge retention, balanced weight, and unmistakable wave geometry.',
+    material: '67-Layer Damascus VG-10 Steel',
+    image: damascusKnifeImg,
+    imageAlt: 'Hand-forged Damascus steel chef knife with rippling blade and matte basalt handle on stone',
+    rating: 5.0,
+    reviewCount: 618,
+    badge: 'Vault Drop',
+    compareAtPrice: 240,
+    lowStockCount: 2,
+    isNew: true,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: 'Lifetime sharpening & blade',
+    finishes: ['basalt', 'glacier'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: '8" Chef Blade', price: 184, weight: '218 g', dimensions: '205 mm edge · 61 HRC' },
+      { label: '3-Piece Knife Trio', price: 448, weight: '610 g', dimensions: 'Chef + Santoku + Paring' },
+    ],
+    specs: [
+      { label: 'Hardness', value: '61 HRC vacuum heat-treated' },
+      { label: 'Angle', value: '15° hand-honed per side' },
+      { label: 'Handle', value: 'Triple-riveted matte G10 basalt' },
+      { label: 'Packaging', value: 'Serialized walnut gift box' },
+    ],
+  },
+  {
+    id: 'nesting-mixing-bowls',
+    sku: 'MS-UTN-206',
+    serialCode: 'MIA-2026-UTN206-B6',
+    name: 'Heavy-Gauge Nesting Steel Bowls',
+    category: 'kitchen',
+    categoryLabel: 'Kitchen',
+    shortDesc: 'Set of 4 thick brushed 18/8 prep bowls with matte silicone bases.',
+    description:
+      'Etched interior volume markers, wide pouring lips, and airtight lids stack tightly inside a single drawer footprint.',
+    material: '18/8 Steel · Silicone Base',
+    image: cookwareSetImg,
+    imageAlt: 'Brushed stainless steel cookware and nesting prep bowls',
+    rating: 4.9,
+    reviewCount: 289,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '10-year cookware warranty',
+    finishes: ['glacier', 'sage'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: '4-Bowl Set + Lids', price: 78, weight: '1.6 kg', dimensions: '1.2 L to 5.0 L nested' },
+      { label: '6-Bowl Pro Set', price: 112, weight: '2.3 kg', dimensions: 'Adds grater lid inserts' },
+    ],
+    specs: [
+      { label: 'Non-Slip', value: 'Thermal-bonded silicone underside' },
+      { label: 'Marks', value: 'Laser-etched liter & cup scale' },
+      { label: 'Stacking', value: 'Space-saving precision nest' },
+      { label: 'Dishwasher', value: 'Bowls safe, lids hand wash' },
+    ],
+  },
+  {
+    id: 'brushed-steel-air-fryer',
+    sku: 'MS-ELC-308',
+    serialCode: 'MIA-2026-ELC308-A8',
+    name: 'Brushed Steel Air Fryer Oven',
+    category: 'appliances',
+    categoryLabel: 'Appliances',
+    shortDesc: 'Plastic-free 304 steel interior convection air fryer with analog sage dial.',
+    description:
+      'Eliminates toxic coated baskets forever. Full stainless cooking chamber, double-pane viewing door, 1800W rapid vortex convection, and tactile milled rotary controls.',
+    material: '304 Steel · Tempered Glass',
+    image: airFryerImg,
+    imageAlt: 'Brushed stainless steel countertop air fryer oven with sage temperature dial',
+    rating: 4.9,
+    reviewCount: 542,
+    badge: 'Best Seller',
+    compareAtPrice: 310,
+    isNew: true,
+    inStock: true,
+    leadTime: 'Ships in 1–2 days',
+    warranty: '2-year electric warranty',
+    finishes: ['glacier', 'sage', 'basalt'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: '14 L · Compact', price: 248, power: '1650 W · 110–240 V', dimensions: '340 × 320 × 275 mm' },
+      { label: '22 L · Family Pro', price: 298, power: '1850 W · Dual Zone', dimensions: '395 × 360 × 310 mm' },
+    ],
+    specs: [
+      { label: 'Interior', value: '100% PFAS-free brushed steel' },
+      { label: 'Modes', value: 'Air Fry, Roast, Bake, Toast, Dehydrate' },
+      { label: 'Temp Range', value: '40°C – 235°C precision dial' },
+      { label: 'Includes', value: 'Wire basket, steel tray & crumb pan' },
+    ],
+  },
+  {
+    id: 'biometric-smart-vault-safe',
+    sku: 'MS-DOR-405',
+    serialCode: 'MIA-2026-DOR405-S5',
+    name: 'Biometric Smart Steel Vault Safe',
+    category: 'doors',
+    categoryLabel: 'Doors & Security',
+    shortDesc: 'Fireproof solid-plate steel safe with milled biometric dial & watch winders.',
+    description:
+      'Protects fine watches, documents, bullion, and hardware keys inside a 10 mm laser-cut hardened steel vault lined in acoustic charcoal suede with 90-minute fire rating.',
+    material: '10 mm Hardened Alloy Steel',
+    image: smartSafeImg,
+    imageAlt: 'Matte basalt black architectural steel smart vault safe with brushed stainless biometric ring',
+    rating: 5.0,
+    reviewCount: 84,
+    badge: 'Security',
+    isFreight: true,
+    isQuoteOnly: true,
+    isNew: true,
+    inStock: true,
+    leadTime: 'Freight · 5–10 days',
+    warranty: 'Lifetime anti-pry warranty',
+    finishes: ['basalt', 'glacier', 'slate'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: 'Compact · 42 L', price: 1890, weight: '86 kg', dimensions: '480 × 380 × 360 mm' },
+      { label: 'Watch Vault · 98 L', price: 3290, weight: '148 kg', dimensions: 'Adds 6 silent winders' },
+    ],
+    specs: [
+      { label: 'Fire Rating', value: '90 min at 927°C certified' },
+      { label: 'Entry', value: 'Fingerprint + PIN + backup key' },
+      { label: 'Bolts', value: '6 solid 32 mm chrome deadbolts' },
+      { label: 'Alarm', value: 'Tamper tilt & vibration alert' },
+    ],
+  },
+  {
+    id: 'ballistic-vault-entry-door',
+    sku: 'MS-DOR-406',
+    serialCode: 'MIA-2026-90421',
+    name: 'Ballistic Residential Vault Door',
+    category: 'doors',
+    categoryLabel: 'Doors & Security',
+    shortDesc: 'Architectural armored steel pivot door built for executive estates.',
+    description:
+      'Custom engineered to architect drawings with concealed reinforced hinge barrels, triple-sealed ballistic core, and integrated biometric access—masked inside calm minimalist steel.',
+    material: 'Armored 316 Steel Composite',
+    image: pivotDoorImg,
+    imageAlt: 'Monumental matte basalt armored architectural steel entry door',
+    rating: 5.0,
+    reviewCount: 19,
+    badge: 'Bespoke',
+    isFreight: true,
+    isQuoteOnly: true,
+    inStock: true,
+    leadTime: 'Made to order · 6–8 weeks',
+    warranty: '20-year structural warranty',
+    finishes: ['basalt', 'sage', 'glacier'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: '1200 × 2400 mm', price: 8900, weight: '380 kg', dimensions: 'Custom rough opening' },
+      { label: '1600 × 2800 mm Monumental', price: 18500, weight: '540 kg', dimensions: 'Architectural spec' },
+    ],
+    specs: [
+      { label: 'Protection', value: 'Reinforced multi-layer steel core' },
+      { label: 'Locking', value: 'Electronic biometric + 9-bolt throw' },
+      { label: 'Acoustic', value: '44 dB sound isolation rating' },
+      { label: 'Service', value: 'Includes CAD specs & install team' },
+    ],
+  },
+  {
+    id: 'founders-everyday-bundle',
+    sku: 'MS-BND-709',
+    serialCode: 'MIA-2026-BND709-F9',
+    name: 'The Founder Everyday Kit',
+    category: 'accessories',
+    categoryLabel: 'Luxury & Bundles',
+    shortDesc: '40oz Quencher + Heavyweight Hoodie + Cordura Duffle (Save $42).',
+    description:
+      'Our highest-demand viral daily carry stack bundled at member pricing. Coordinated finishes shipped together inside one recyclable mineral collector box.',
+    material: '18/8 Steel + 500 GSM Cotton',
+    image: gymDuffleImg,
+    imageAlt: 'MIA STEEL Founder Everyday Bundle featuring gym duffle and matching gear',
+    rating: 5.0,
+    reviewCount: 912,
+    badge: 'Save $42',
+    compareAtPrice: 252,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: 'Multi-product warranty',
+    finishes: ['basalt', 'sage', 'slate'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: 'Complete 3-Piece Kit', price: 210, weight: '2.65 kg', dimensions: 'Free express shipping' },
+    ],
+    specs: [
+      { label: 'Includes', value: '40oz Tumbler, Hoodie, 35L Duffle' },
+      { label: 'Savings', value: '$42 instant bundle discount' },
+      { label: 'Color Match', value: 'Matched matte architectural tones' },
+      { label: 'Gift Ready', value: 'Serialized collector sleeve' },
+    ],
+  },
+  {
+    id: 'cad-blueprint-library',
+    sku: 'MS-DIG-710',
+    serialCode: 'MIA-2026-DIG710-C0',
+    name: 'Steel Door CAD & BIM Library',
+    category: 'accessories',
+    categoryLabel: 'Luxury & Bundles',
+    shortDesc: 'Commercial DWG, Revit & STEP blueprints for architects & builders.',
+    description:
+      'Instant digital license covering full wall-section details, pivot hinge cutouts, anchor specs, and thermal break drawings across our entire architectural door & pod series.',
+    material: 'Digital License · DWG/BIM/STEP',
+    image: glassDoorImg,
+    imageAlt: 'Architectural steel and fluted glass door CAD blueprint reference',
+    rating: 5.0,
+    reviewCount: 164,
+    badge: 'Digital Pro',
+    inStock: true,
+    leadTime: 'Instant download link',
+    warranty: 'Free lifetime updates',
+    finishes: ['glacier'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: 'Studio License', price: 149, dimensions: 'Up to 5 seats' },
+      { label: 'Enterprise Firm License', price: 450, dimensions: 'Unlimited seats + 1hr consult' },
+    ],
+    specs: [
+      { label: 'Formats', value: 'AutoCAD DWG, Revit RFA, 3D STEP' },
+      { label: 'Coverage', value: 'All doors, gates & studio pods' },
+      { label: 'Updates', value: 'Automatic annual spec refreshes' },
+      { label: 'Support', value: 'Direct engineering desk email' },
+    ],
+  },
+];
+
+export const VAULT_DROPS = [
+  {
+    productId: 'damascus-chef-knife',
+    dropLabel: 'Drop 01 · Forged Series',
+    totalUnits: 100,
+    remainingUnits: 14,
+  },
+  {
+    productId: 'steel-chronograph-watch',
+    dropLabel: 'Drop 02 · Alpine Dial',
+    totalUnits: 150,
+    remainingUnits: 23,
+  },
+  {
+    productId: 'uv-self-cleaning-bottle',
+    dropLabel: 'Drop 03 · Quartz Cap',
+    totalUnits: 250,
+    remainingUnits: 41,
+  },
+];
+
+export const B2B_TIERS = [
+  {
+    name: 'Stockist',
+    moq: '25+ Units',
+    discount: 'Up to 28% off retail',
+    terms: 'Prepaid / 14-day dispatch',
+    perks: 'Curated drinkware & hoodie display kits',
+  },
+  {
+    name: 'Studio',
+    moq: '100+ Units',
+    discount: 'Up to 38% off retail',
+    terms: 'Net-30 approved credit',
+    perks: 'Custom laser logo engraving + dedicated rep',
+  },
+  {
+    name: 'Empire',
+    moq: '500+ Units',
+    discount: 'Custom factory pricing',
+    terms: 'Net-45 + global freight',
+    perks: 'OEM tooling, hotel supply & architectural doors',
+  },
+];
+
+export const VIP_TIERS = [
+  {
+    name: 'Silver',
+    price: '$0 / yr',
+    perks: ['10% welcome code FORGE10', 'Early newsletter drops', 'Standard buyer shield'],
+  },
+  {
+    name: 'Obsidian',
+    price: '$149 / yr',
+    featured: true,
+    perks: ['15% off all essentials year-round', '24-hour early Vault Drop access', 'Free express shipping globally'],
+  },
+  {
+    name: 'Sovereign',
+    price: '$490 / yr',
+    perks: ['20% off via MIAVIP20', 'Private door & pod concierge', 'Annual numbered gift piece'],
+  },
 ];
 
 export const ACTIVEWEAR_PRODUCTS = PRODUCTS.filter((p) => p.category === 'apparel');
@@ -1734,19 +2387,19 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-authenticity',
     question: 'How do I verify my MIA STEEL product is 100% authentic?',
     answer:
-      'Every product leaves our facility with a laser-etched serial code (format MIA-2026-XXXXXX-XX). Enter it inside our Authenticity Checker section above to confirm the exact SKU, steel/material certification, batch date, and SHA-256 verification digest.',
+      'Every product leaves our facility with a laser-etched serial code (such as MIA-2026-88412). Enter it inside our Authenticity Checker section above to confirm the exact SKU, alloy grade, manufacturing batch, and verified status.',
   },
   {
     id: 'faq-shipping',
     question: 'How fast do orders ship and what does freight cost?',
     answer:
-      'Bottles, blanket hoodies, athletic apparel, kitchenware, appliances, and accessories ship within 24–48 hours with free standard shipping over $75. Architectural steel doors are crated to order in 7–18 days and delivered via scheduled curbside freight for a flat $140.',
+      'Bottles, blanket hoodies, athletic apparel, kitchenware, appliances, and accessories ship within 24–48 hours with free standard shipping over $75. Architectural steel doors and prefab studio pods are crated to order with scheduled curbside freight or white-glove installation.',
   },
   {
     id: 'faq-security',
     question: 'How does MIA STEEL protect my account and transactions?',
     answer:
-      'Every shopping cart and completed order receipt is sealed with Web Crypto SHA-256 digests to detect tampering. Prices and promo codes are recalculated strictly against the verified catalog, cryptographic random IDs prevent duplicate submissions, and raw payment card numbers are never stored in the browser.',
+      'Cart prices and promo discounts are always verified strictly against the official product catalog, duplicate submissions are blocked automatically, passwords use salted browser hashing, and raw payment card numbers are never collected or stored in this browser.',
   },
   {
     id: 'faq-blanket-trial',
@@ -1758,13 +2411,13 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-steel-warranty',
     question: 'What warranty covers bottles, watches, apparel, and steel doors?',
     answer:
-      'Vacuum flasks, tumblers, aluminum carry-ons, and lever buckles carry lifetime structural warranties. Steel doors carry 10–15 years, cookware 10 years, watches 5 years, appliances 2 years, and athletic apparel a 1-year stitch guarantee.',
+      'Vacuum flasks, tumblers, aluminum carry-ons, and adjustable dumbbells carry lifetime structural warranties. Steel doors carry 15–20 years, studio pods 25 years, cookware 10 years, watches 5 years, appliances 2 years, and apparel a 1-year stitch guarantee.',
   },
   {
     id: 'faq-promo',
     question: 'Do you offer bundle discounts or promo codes?',
     answer:
-      'Use code MIA10 for 10% off any order, FIT15 for 15% off orders over $120, WARM15 for 15% off orders over $150, or STEEL15 for 15% off orders over $200.',
+      'Use code FORGE10 or MIA10 for 10% off any order, FIT15 for 15% off over $120, WARM15 over $150, STEEL15 over $200, or MIAVIP20 for 20% off orders over $250.',
   },
 ];
 

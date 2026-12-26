@@ -8,6 +8,7 @@ interface SiteFooterProps {
   onSelectCategory: (category: CategoryId) => void;
   onScrollTo: (e: ReactMouseEvent<HTMLAnchorElement>, sectionId: string) => void;
   onOpenTrustCenter: (tab: TrustTab) => void;
+  onReportCounterfeit: () => void;
   onNotify: (msg: string) => void;
 }
 
@@ -17,6 +18,7 @@ export function SiteFooter({
   onSelectCategory,
   onScrollTo,
   onOpenTrustCenter,
+  onReportCounterfeit,
   onNotify,
 }: SiteFooterProps) {
   const [email, setEmail] = useState<string>('');
@@ -42,7 +44,7 @@ export function SiteFooter({
     } catch {
       // ignore storage errors
     }
-    onNotify('Subscribed to MIA STEEL releases. Use code MIA10 for 10% off.');
+    onNotify('Saved locally in this browser. Sample promo code: FORGE10.');
   };
 
   const jumpToCategory = (
@@ -55,35 +57,36 @@ export function SiteFooter({
 
   return (
     <>
-      <section className="trust-strip" aria-label="Service guarantees">
+      <section className="trust-strip" aria-label="Service policies">
         <div className="container trust-grid">
           <div className="trust-item">
             <span className="trust-value">Free over $75</span>
-            <span className="trust-label">Standard shipping across daily essentials</span>
+            <span className="trust-label">Standard shipping policy on essentials</span>
           </div>
           <div className="trust-item">
             <span className="trust-value">30-Night Trial</span>
-            <span className="trust-label">Comfort guarantee on blanket hoodies</span>
+            <span className="trust-label">Comfort guarantee policy on hoodies</span>
           </div>
           <div className="trust-item">
-            <span className="trust-value">SHA-256 Sealed</span>
-            <span className="trust-label">Tamper-evident cart &amp; order receipts</span>
+            <span className="trust-value">100% Honest</span>
+            <span className="trust-label">Transparent preview data &amp; buyer shield</span>
           </div>
           <div className="trust-item">
-            <span className="trust-value">10–15 Year</span>
-            <span className="trust-label">Warranty on steel doors &amp; cookware</span>
+            <span className="trust-value">No Raw Cards</span>
+            <span className="trust-label">Card details never collected in browser</span>
           </div>
         </div>
       </section>
 
       <footer className="site-footer store-footer">
-        <div className="container footer-columns footer-columns-5">
+        <div className="container footer-columns footer-columns-6">
           <div className="footer-brand-col">
             <span className="footer-brand-lg">MIA STEEL</span>
             <p className="footer-about">
-              Insulated 18/8 vessels, Australian-inspired wearable blanket
-              hoodies, sculpted activewear, smart titanium wearables, barista
-              appliances, cold plunges, and architectural steel doors.
+              Insulated 18/8 vessels, wearable blanket hoodies, activewear,
+              lounge &amp; recovery pieces, kitchenware, appliances, architectural
+              doors, safes, and modular studio pods. Storefront preview using
+              illustrative pricing and local browser storage.
             </p>
             <div className="footer-verified-line">
               <svg width="14" height="14" viewBox="0 0 256 256" fill="none" aria-hidden="true">
@@ -101,11 +104,12 @@ export function SiteFooter({
                   strokeLinejoin="round"
                 />
               </svg>
-              <span>Verified Seller · Official Store</span>
+              <span>Buyer Shield · Preview Storefront</span>
             </div>
             {subscribed ? (
               <p className="footer-sub-confirm">
-                You are subscribed. Welcome code: <strong>MIA10</strong>
+                Saved locally. Try promo code <strong>FORGE10</strong> or{' '}
+                <strong>MIAVIP20</strong>.
               </p>
             ) : (
               <form className="footer-newsletter" onSubmit={handleSubscribe}>
@@ -114,7 +118,7 @@ export function SiteFooter({
                   maxLength={120}
                   value={email}
                   onChange={(e) => setEmail(e.target.value.slice(0, 120))}
-                  placeholder="Email for new drops"
+                  placeholder="Email for release notes"
                   aria-label="Email address for newsletter"
                 />
                 <button type="submit" className="btn btn-primary btn-sm">
@@ -135,17 +139,36 @@ export function SiteFooter({
             <a href="#catalog" onClick={(e) => jumpToCategory(e, 'apparel')}>
               Athletic Apparel
             </a>
-            <a href="#catalog" onClick={(e) => jumpToCategory(e, 'kitchen')}>
-              Kitchen &amp; Cookware
+            <a href="#catalog" onClick={(e) => jumpToCategory(e, 'lounge')}>
+              Lounge &amp; Beauty
             </a>
+            <a href="#catalog" onClick={(e) => jumpToCategory(e, 'recovery')}>
+              Recovery &amp; Pods
+            </a>
+            <a href="#catalog" onClick={(e) => jumpToCategory(e, 'kitchen')}>
+              Kitchen &amp; Knives
+            </a>
+          </div>
+
+          <div className="footer-link-col">
+            <h3 className="footer-col-title">Luxury &amp; B2B</h3>
             <a href="#catalog" onClick={(e) => jumpToCategory(e, 'appliances')}>
               Appliances &amp; Plunge
             </a>
             <a href="#catalog" onClick={(e) => jumpToCategory(e, 'doors')}>
-              Steel Doors
+              Doors &amp; Vaults
             </a>
             <a href="#catalog" onClick={(e) => jumpToCategory(e, 'accessories')}>
-              Watches &amp; Gear
+              Watches &amp; Bundles
+            </a>
+            <a href="#vault" onClick={(e) => onScrollTo(e, 'vault')}>
+              Vault Drops
+            </a>
+            <a href="#wholesale" onClick={(e) => onScrollTo(e, 'wholesale')}>
+              Wholesale Desk
+            </a>
+            <a href="#vip" onClick={(e) => onScrollTo(e, 'vip')}>
+              Members Club
             </a>
           </div>
 
@@ -161,10 +184,10 @@ export function SiteFooter({
               Architectural Doors
             </a>
             <a href="#authenticity" onClick={(e) => onScrollTo(e, 'authenticity')}>
-              Authenticity Checker
+              Serial Checker
             </a>
             <a href="#reviews" onClick={(e) => onScrollTo(e, 'reviews')}>
-              Verified Reviews
+              Reviews (Demo)
             </a>
             <a href="#faq" onClick={(e) => onScrollTo(e, 'faq')}>
               FAQ
@@ -208,22 +231,31 @@ export function SiteFooter({
             >
               Shipping Policy
             </button>
+            <button
+              type="button"
+              className="footer-link-btn"
+              onClick={onReportCounterfeit}
+            >
+              Report a Counterfeit
+            </button>
           </div>
 
           <div className="footer-link-col">
             <h3 className="footer-col-title">Support</h3>
             <span className="footer-static-item">hello@miasteel.example</span>
-            <span className="footer-static-item">Mon–Fri · 9:00–18:00</span>
-            <span className="footer-static-item">SSL 256-Bit Protected</span>
-            <span className="footer-static-item">Code MIA10 · 10% Off</span>
+            <span className="footer-static-item">Demo / Preview Mode</span>
+            <span className="footer-static-item">No Live Payments</span>
+            <span className="footer-static-item">Code FORGE10 · 10% Off</span>
+            <span className="footer-static-item">Code MIAVIP20 · $250+</span>
           </div>
         </div>
 
         <div className="container footer-bottom-row">
-          <span>© 2026 MIA STEEL. All rights reserved.</span>
-          <div className="payment-icon-row" aria-label="Accepted payment methods">
+          <span>© 2026 MIA STEEL · Preview storefront with honest disclosures.</span>
+          <div className="payment-icon-row" aria-label="Supported payment methods when live">
             <span>VISA</span>
             <span>MASTERCARD</span>
+            <span>AMEX</span>
             <span>PAYPAL</span>
             <span>APPLE PAY</span>
             <span>STRIPE</span>

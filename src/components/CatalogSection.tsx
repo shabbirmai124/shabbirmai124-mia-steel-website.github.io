@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
 import {
   CATEGORY_TABS,
@@ -8,27 +8,42 @@ import {
 } from '../data/products';
 import type { CategoryId, FinishId, Product } from '../data/products';
 
-type SortOption = 'featured' | 'price-asc' | 'price-desc' | 'rating';
+type SortOption = 'featured' | 'newest' | 'price-asc' | 'price-desc' | 'rating';
+
+const PAGE_SIZE = 12;
 
 interface CatalogSectionProps {
   activeCategory: CategoryId;
+  wishlistIds: string[];
   onCategoryChange: (category: CategoryId) => void;
   onQuickView: (product: Product, finish: FinishId) => void;
   onQuickAdd: (product: Product, finish: FinishId, variantIndex: number) => void;
+  onRequestQuote: (product: Product) => void;
+  onToggleWishlist: (productId: string) => void;
 }
 
 export function CatalogSection({
   activeCategory,
+  wishlistIds,
   onCategoryChange,
   onQuickView,
   onQuickAdd,
+  onRequestQuote,
+  onToggleWishlist,
 }: CatalogSectionProps) {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortBy, setSortBy] = useState<SortOption>('featured');
+  const [maxPrice, setMaxPrice] = useState<number>(60000);
+  const [inStockOnly, setInStockOnly] = useState<boolean>(false);
+  const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
   const [selectedFinishes, setSelectedFinishes] = useState<
     Record<string, FinishId>
   >({});
   const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [activeCategory, searchQuery, sortBy, maxPrice, inStockOnly]);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<CategoryId, number> = {
@@ -36,6 +51,8 @@ export function CatalogSection({
       bottles: 0,
       hoodies: 0,
       apparel: 0,
+      lounge: 0,
+      recovery: 0,
       kitchen: 0,
       appliances: 0,
       doors: 0,
@@ -53,6 +70,13 @@ export function CatalogSection({
       if (activeCategory !== 'all' && product.category !== activeCategory) {
         return false;
       }
+      if (inStockOnly && !product.inStock) {
+        return false;
+      }
+      const price = product.variants[product.defaultVariantIndex].price;
+      if (price > maxPrice) {
+        return false;
+      }
       if (!q) return true;
       return (
         product.name.toLowerCase().includes(q) ||
@@ -64,7 +88,9 @@ export function CatalogSection({
       );
     });
 
-    if (sortBy === 'price-asc') {
+    if (sortBy === 'newest') {
+      list = [...list].sort((a, b) => Number(Boolean(b.isNew)) - Number(Boolean(a.isNew)));
+    } else if (sortBy === 'price-asc') {
       list = [...list].sort(
         (a, b) =>
           a.variants[a.defaultVariantIndex].price -
@@ -83,7 +109,10 @@ export function CatalogSection({
     }
 
     return list;
-  }, [activeCategory, searchQuery, sortBy]);
+  }, [activeCategory, searchQuery, sortBy, maxPrice, inStockOnly]);
+
+  const displayedProducts = filteredProducts.slice(0, visibleCount);
+  const remainingCount = Math.max(0, filteredProducts.length - displayedProducts.length);
 
   const getProductFinish = (product: Product): FinishId =>
     selectedFinishes[product.id] ?? product.finishes[0];
@@ -92,6 +121,9 @@ export function CatalogSection({
     setSearchQuery('');
     onCategoryChange('all');
     setSortBy('featured');
+    setMaxPrice(60000);
+    setInStockOnly(false);
+    setVisibleCount(PAGE_SIZE);
   };
 
   const handleCardMove = (e: ReactPointerEvent<HTMLElement>) => {
@@ -123,13 +155,14 @@ export function CatalogSection({
         <div className="catalog-header">
           <div>
             <p className="section-kicker">
-              Collection · {PRODUCTS.length} Certified Products
+              Collection · {PRODUCTS.length} Catalog Items (Preview Pricing)
             </p>
             <h2 className="section-title">Everything built to last.</h2>
             <p className="section-sub">
-              Insulated 40oz tumblers, oversized wearable blanket hoodies,
-              sculpted activewear, smart titanium wearables, espresso stations,
-              cold plunges, cookware, and architectural steel doors.
+              Insulated tumblers, oversized wearable blanket hoodies, seamless
+              activewear, lounge &amp; recovery gear, kitchen steel, espresso
+              stations, architectural doors, safes, and modular pods. Ratings
+              shown are illustrative preview figures.
             </p>
           </div>
           <div className="catalog-controls-row">
@@ -163,7 +196,7 @@ export function CatalogSection({
                 maxLength={80}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value.slice(0, 80))}
-                placeholder="Search tumbler, hoodie, watch, espresso..."
+                placeholder="Search tumbler, hoodie, safe, pod..."
                 className="catalog-search-input"
               />
             </label>
@@ -177,12 +210,46 @@ export function CatalogSection({
                 aria-label="Sort products"
               >
                 <option value="featured">Sort: Featured</option>
+                <option value="newest">Newest Additions</option>
                 <option value="price-asc">Price: Low to High</option>
                 <option value="price-desc">Price: High to Low</option>
-                <option value="rating">Highest Rated</option>
+                <option value="rating">Sample Rating: High</option>
               </select>
             </label>
           </div>
+        </div>
+
+        <div className="catalog-secondary-bar">
+          <div className="catalog-price-filter">
+            <label htmlFor="catalog-max-price">
+              Max Price:{' '}
+              <strong>
+                {maxPrice >= 60000 ? 'Any' : formatMoney(maxPrice)}
+              </strong>
+            </label>
+            <input
+              id="catalog-max-price"
+              type="range"
+              min={50}
+              max={60000}
+              step={50}
+              value={maxPrice}
+              onChange={(e) => setMaxPrice(Number(e.target.value))}
+            />
+          </div>
+
+          <label className="catalog-stock-toggle">
+            <input
+              type="checkbox"
+              checked={inStockOnly}
+              onChange={(e) => setInStockOnly(e.target.checked)}
+            />
+            <span>In stock only</span>
+          </label>
+
+          <span className="catalog-result-count">
+            Showing {displayedProducts.length} of {filteredProducts.length}
+          </span>
         </div>
 
         <div
@@ -212,9 +279,9 @@ export function CatalogSection({
 
         {filteredProducts.length === 0 ? (
           <div className="catalog-empty">
-            <p className="catalog-empty-title">No products match your search.</p>
+            <p className="catalog-empty-title">No products match your filters.</p>
             <p className="catalog-empty-sub">
-              Try a different keyword or reset the category filter.
+              Try widening the price slider, another keyword, or reset filters.
             </p>
             <button
               type="button"
@@ -225,163 +292,248 @@ export function CatalogSection({
             </button>
           </div>
         ) : (
-          <div className="product-grid">
-            {filteredProducts.map((product) => {
-              const activeFinish = getProductFinish(product);
-              const defaultVariant =
-                product.variants[product.defaultVariantIndex];
-              return (
-                <article
-                  key={product.id}
-                  className="product-card product-card-3d"
-                  style={
-                    {
-                      '--tilt-x': '0deg',
-                      '--tilt-y': '0deg',
-                      '--sheen-px': '50%',
-                      '--sheen-py': '50%',
-                    } as CSSProperties
-                  }
-                  onPointerMove={handleCardMove}
-                  onPointerLeave={handleCardLeave}
-                >
-                  <div className="product-card-sheen" aria-hidden="true" />
-                  <button
-                    type="button"
-                    className="product-media-btn"
-                    onClick={() => onQuickView(product, activeFinish)}
-                    aria-label={`View details for ${product.name}`}
+          <>
+            <div className="product-grid">
+              {displayedProducts.map((product) => {
+                const activeFinish = getProductFinish(product);
+                const defaultVariant =
+                  product.variants[product.defaultVariantIndex];
+                const isWishlisted = wishlistIds.includes(product.id);
+                return (
+                  <article
+                    key={product.id}
+                    className="product-card product-card-3d"
+                    style={
+                      {
+                        '--tilt-x': '0deg',
+                        '--tilt-y': '0deg',
+                        '--sheen-px': '50%',
+                        '--sheen-py': '50%',
+                      } as CSSProperties
+                    }
+                    onPointerMove={handleCardMove}
+                    onPointerLeave={handleCardLeave}
                   >
-                    {brokenImages[product.id] ? (
-                      <div className="product-img-fallback" aria-hidden="true">
-                        <span>{product.sku}</span>
-                        <strong>{product.name}</strong>
-                      </div>
-                    ) : (
-                      <img
-                        src={product.image}
-                        alt={product.imageAlt}
-                        className="product-card-img"
-                        loading="lazy"
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                        onError={() =>
-                          setBrokenImages((prev) => ({
-                            ...prev,
-                            [product.id]: true,
-                          }))
-                        }
-                      />
-                    )}
-                    {product.badge ? (
-                      <span className="product-media-tag">{product.badge}</span>
-                    ) : null}
-                    <span className="product-auth-tag">
-                      <svg width="11" height="11" viewBox="0 0 256 256" fill="none" aria-hidden="true">
+                    <div className="product-card-sheen" aria-hidden="true" />
+                    <button
+                      type="button"
+                      className={`product-wish-btn${
+                        isWishlisted ? ' is-active' : ''
+                      }`}
+                      aria-label={
+                        isWishlisted
+                          ? `Remove ${product.name} from saved items`
+                          : `Save ${product.name} to wishlist`
+                      }
+                      aria-pressed={isWishlisted}
+                      onClick={() => onToggleWishlist(product.id)}
+                    >
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 256 256"
+                        fill={isWishlisted ? 'currentColor' : 'none'}
+                        aria-hidden="true"
+                      >
                         <path
-                          d="M128 24 40 58v66c0 54 37.5 103.5 88 118 50.5-14.5 88-64 88-118V58L128 24Z"
+                          d="M128 216S28 160 28 92a52 52 0 0 1 100-20 52 52 0 0 1 100 20c0 68-100 124-100 124Z"
                           stroke="currentColor"
-                          strokeWidth="26"
-                          strokeLinejoin="round"
-                        />
-                        <polyline
-                          points="88 130 116 158 170 104"
-                          stroke="currentColor"
-                          strokeWidth="26"
-                          strokeLinecap="round"
+                          strokeWidth="20"
                           strokeLinejoin="round"
                         />
                       </svg>
-                      Certified Authentic
-                    </span>
-                  </button>
+                    </button>
 
-                  <div className="product-card-body">
-                    <div className="product-meta-line">
-                      <span>{product.categoryLabel}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{product.material}</span>
-                    </div>
-
-                    <div className="product-title-row">
-                      <button
-                        type="button"
-                        className="product-card-title"
-                        onClick={() => onQuickView(product, activeFinish)}
-                      >
-                        {product.name}
-                      </button>
-                      <span className="product-card-price">
-                        {formatMoney(defaultVariant.price)}
+                    <button
+                      type="button"
+                      className="product-media-btn"
+                      onClick={() => onQuickView(product, activeFinish)}
+                      aria-label={`View details for ${product.name}`}
+                    >
+                      {brokenImages[product.id] ? (
+                        <div className="product-img-fallback" aria-hidden="true">
+                          <span>{product.sku}</span>
+                          <strong>{product.name}</strong>
+                        </div>
+                      ) : (
+                        <img
+                          src={product.image}
+                          alt={product.imageAlt}
+                          className="product-card-img"
+                          loading="lazy"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          onError={() =>
+                            setBrokenImages((prev) => ({
+                              ...prev,
+                              [product.id]: true,
+                            }))
+                          }
+                        />
+                      )}
+                      {product.badge ? (
+                        <span className="product-media-tag">{product.badge}</span>
+                      ) : product.isNew ? (
+                        <span className="product-media-tag">New</span>
+                      ) : null}
+                      <span className="product-auth-tag">
+                        <svg
+                          width="11"
+                          height="11"
+                          viewBox="0 0 256 256"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M128 24 40 58v66c0 54 37.5 103.5 88 118 50.5-14.5 88-64 88-118V58L128 24Z"
+                            stroke="currentColor"
+                            strokeWidth="26"
+                            strokeLinejoin="round"
+                          />
+                          <polyline
+                            points="88 130 116 158 170 104"
+                            stroke="currentColor"
+                            strokeWidth="26"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                        Serial Ready
                       </span>
-                    </div>
+                    </button>
 
-                    <p className="product-card-desc">{product.shortDesc}</p>
+                    <div className="product-card-body">
+                      <div className="product-meta-line">
+                        <span>{product.categoryLabel}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{product.material}</span>
+                      </div>
 
-                    <div className="product-option-bar">
-                      <div
-                        className="product-swatch-row"
-                        role="group"
-                        aria-label={`${product.name} finishes`}
-                      >
-                        {product.finishes.map((fid) => (
-                          <button
-                            key={fid}
-                            type="button"
-                            className={`mini-swatch${
-                              activeFinish === fid ? ' is-active' : ''
-                            }`}
-                            title={FINISH_META[fid].name}
-                            aria-label={`${FINISH_META[fid].name} finish`}
-                            aria-pressed={activeFinish === fid}
-                            onClick={() =>
-                              setSelectedFinishes((prev) => ({
-                                ...prev,
-                                [product.id]: fid,
-                              }))
-                            }
-                          >
-                            <span
-                              style={{ background: FINISH_META[fid].dot }}
-                            />
-                          </button>
-                        ))}
-                        <span className="product-variant-hint">
-                          {defaultVariant.label}
+                      <div className="product-title-row">
+                        <button
+                          type="button"
+                          className="product-card-title"
+                          onClick={() => onQuickView(product, activeFinish)}
+                        >
+                          {product.name}
+                        </button>
+                        <div className="product-price-stack">
+                          <span className="product-card-price">
+                            {formatMoney(defaultVariant.price)}
+                          </span>
+                          {product.compareAtPrice &&
+                          product.compareAtPrice > defaultVariant.price ? (
+                            <span className="product-compare-price">
+                              {formatMoney(product.compareAtPrice)}
+                            </span>
+                          ) : null}
+                        </div>
+                      </div>
+
+                      <p className="product-card-desc">{product.shortDesc}</p>
+
+                      {product.lowStockCount ? (
+                        <p className="product-low-stock">
+                          Sample batch note: {product.lowStockCount} allocated
+                        </p>
+                      ) : null}
+
+                      <div className="product-option-bar">
+                        <div
+                          className="product-swatch-row"
+                          role="group"
+                          aria-label={`${product.name} finishes`}
+                        >
+                          {product.finishes.map((fid) => (
+                            <button
+                              key={fid}
+                              type="button"
+                              className={`mini-swatch${
+                                activeFinish === fid ? ' is-active' : ''
+                              }`}
+                              title={FINISH_META[fid].name}
+                              aria-label={`${FINISH_META[fid].name} finish`}
+                              aria-pressed={activeFinish === fid}
+                              onClick={() =>
+                                setSelectedFinishes((prev) => ({
+                                  ...prev,
+                                  [product.id]: fid,
+                                }))
+                              }
+                            >
+                              <span
+                                style={{ background: FINISH_META[fid].dot }}
+                              />
+                            </button>
+                          ))}
+                          <span className="product-variant-hint">
+                            {defaultVariant.label}
+                          </span>
+                        </div>
+                        <span
+                          className="product-rating"
+                          title="Illustrative preview rating"
+                        >
+                          {product.rating.toFixed(1)} ★ ({product.reviewCount}*)
                         </span>
                       </div>
-                      <span className="product-rating">
-                        {product.rating.toFixed(1)} ★ ({product.reviewCount})
-                      </span>
-                    </div>
 
-                    <div className="product-card-actions">
-                      <button
-                        type="button"
-                        className="btn btn-primary btn-sm product-add-btn"
-                        onClick={() =>
-                          onQuickAdd(
-                            product,
-                            activeFinish,
-                            product.defaultVariantIndex
-                          )
-                        }
-                      >
-                        Add to Bag
-                      </button>
-                      <button
-                        type="button"
-                        className="btn btn-ghost btn-sm"
-                        onClick={() => onQuickView(product, activeFinish)}
-                      >
-                        Details
-                      </button>
+                      <div className="product-card-actions">
+                        {product.isQuoteOnly ? (
+                          <button
+                            type="button"
+                            className="btn btn-primary btn-sm product-add-btn"
+                            onClick={() => onRequestQuote(product)}
+                          >
+                            Request Quote
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            className="btn btn-primary btn-sm product-add-btn"
+                            onClick={() =>
+                              onQuickAdd(
+                                product,
+                                activeFinish,
+                                product.defaultVariantIndex
+                              )
+                            }
+                          >
+                            Add to Bag
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          className="btn btn-ghost btn-sm"
+                          onClick={() => onQuickView(product, activeFinish)}
+                        >
+                          Details
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            {remainingCount > 0 ? (
+              <div className="catalog-load-more">
+                <button
+                  type="button"
+                  className="btn btn-ghost"
+                  onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                >
+                  Load More ({remainingCount} remaining)
+                </button>
+              </div>
+            ) : null}
+
+            <p className="catalog-honest-footnote">
+              *Prices, stock counts, and review ratings shown in this catalog
+              are illustrative preview data — no live inventory or third-party
+              verified purchase feed is connected yet.
+            </p>
+          </>
         )}
       </div>
     </section>

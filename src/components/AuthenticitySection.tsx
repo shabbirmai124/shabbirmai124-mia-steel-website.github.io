@@ -6,15 +6,32 @@ import type { FinishId, Product } from '../data/products';
 
 interface AuthenticitySectionProps {
   onOpenProduct: (product: Product, finish: FinishId) => void;
-  onOpenTrustCenter: (tab: 'privacy' | 'terms' | 'refund' | 'shipping' | 'security') => void;
+  onOpenTrustCenter: (
+    tab: 'privacy' | 'terms' | 'refund' | 'shipping' | 'security'
+  ) => void;
+  onReportCounterfeit: (serial?: string) => void;
 }
 
+const SERIAL_SCANS_KEY = 'mia_steel_serial_scans_v1';
+
 const SAMPLE_CODES = [
-  { code: 'MIA-2026-DRK102-Q4', label: '40oz Tumbler' },
+  { code: 'MIA-2026-88412', label: 'UV Bottle' },
   { code: 'MIA-2026-BLK501-W1', label: 'Blanket Hoodie' },
-  { code: 'MIA-2026-ACC707-R7', label: 'Smart Ring' },
+  { code: 'MIA-2026-90421', label: 'Vault Door' },
   { code: 'MIA-2026-FAKE00-X0', label: 'Test Unverified' },
 ];
+
+function loadScanCounts(): Record<string, number> {
+  try {
+    const raw = window.localStorage.getItem(SERIAL_SCANS_KEY);
+    if (!raw) return {};
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return {};
+    return parsed as Record<string, number>;
+  } catch {
+    return {};
+  }
+}
 
 function HashQrMatrix({ digest }: { digest: string }) {
   const cells: boolean[] = [];
@@ -66,10 +83,14 @@ function HashQrMatrix({ digest }: { digest: string }) {
 export function AuthenticitySection({
   onOpenProduct,
   onOpenTrustCenter,
+  onReportCounterfeit,
 }: AuthenticitySectionProps) {
-  const [serialInput, setSerialInput] = useState<string>('MIA-2026-DRK102-Q4');
+  const [serialInput, setSerialInput] = useState<string>('MIA-2026-88412');
   const [checking, setChecking] = useState<boolean>(false);
   const [result, setResult] = useState<AuthenticityResult | null>(null);
+  const [scanCounts, setScanCounts] = useState<Record<string, number>>(() =>
+    loadScanCounts()
+  );
 
   const runCheck = async (code: string) => {
     const trimmed = code.trim();
@@ -78,6 +99,18 @@ export function AuthenticitySection({
     try {
       const res = await verifyProductSerial(trimmed);
       setResult(res);
+      setScanCounts((prev) => {
+        const next = {
+          ...prev,
+          [res.normalizedCode]: (prev[res.normalizedCode] ?? 0) + 1,
+        };
+        try {
+          window.localStorage.setItem(SERIAL_SCANS_KEY, JSON.stringify(next));
+        } catch {
+          // ignore storage errors
+        }
+        return next;
+      });
     } finally {
       setChecking(false);
     }
@@ -88,50 +121,53 @@ export function AuthenticitySection({
     void runCheck(serialInput);
   };
 
+  const currentScans = result ? scanCounts[result.normalizedCode] ?? 1 : 0;
+
   return (
     <section id="authenticity" className="auth-section">
       <div className="container">
         <div className="auth-grid">
           <div className="auth-copy">
-            <p className="section-kicker">Official MIA STEEL Store · Verification</p>
-            <h2 className="section-title">Verify every serial &amp; seal.</h2>
+            <p className="section-kicker">Official Storefront · Serial Registry</p>
+            <h2 className="section-title">Verify every serial &amp; code.</h2>
             <p className="section-sub">
-              Every bottle, blanket hoodie, timepiece, appliance, and steel door
-              ships with a laser-etched serial code and SHA-256 verification
-              digest. Check yours below to confirm certified materials and origin.
+              Look up any product serial code below to inspect its matching
+              catalog entry, material specification, and local scan counter.
+              Note: this preview validates against the built-in catalog list
+              rather than a live factory database.
             </p>
 
             <div className="auth-guarantee-grid">
               <article className="auth-guarantee-card">
                 <span className="auth-guarantee-idx">01</span>
-                <h3>18/8 &amp; 316L Certified Steel</h3>
+                <h3>Material Specification</h3>
                 <p>
-                  Mill-tested food-grade 304 and coastal 316L alloys free of lead,
-                  BPA, and reactive coatings.
+                  Every listing declares its target alloy or fabric grade (18/8
+                  stainless, 316L steel, merino wool, or brushed fleece).
                 </p>
               </article>
               <article className="auth-guarantee-card">
                 <span className="auth-guarantee-idx">02</span>
-                <h3>Traceable Material Sourcing</h3>
+                <h3>Honest Origin Labels</h3>
                 <p>
-                  OEKO-TEX certified fleece &amp; sherpa textiles, traceable
-                  Australian merino, and audited factories.
+                  Batch dates and facility labels shown in this preview are
+                  illustrative templates until live factory records are linked.
                 </p>
               </article>
               <article className="auth-guarantee-card">
                 <span className="auth-guarantee-idx">03</span>
-                <h3>Anti-Counterfeit Serialization</h3>
+                <h3>Unique Check Codes</h3>
                 <p>
-                  Unique etched serials linked directly to product SKU, batch
-                  date, and SHA-256 verification digest.
+                  Each catalog item maps to a sample serial code and visual QR
+                  pattern generated deterministically in your browser.
                 </p>
               </article>
               <article className="auth-guarantee-card">
                 <span className="auth-guarantee-idx">04</span>
-                <h3>Official Store Buyer Shield</h3>
+                <h3>Buyer Shield &amp; Reporting</h3>
                 <p>
-                  Direct warranty coverage, 30-night blanket trial, and
-                  tamper-evident receipt sealing on every order.
+                  Direct policy transparency plus a dedicated Report a
+                  Counterfeit form to log suspicious third-party listings.
                 </p>
               </article>
             </div>
@@ -153,15 +189,24 @@ export function AuthenticitySection({
                     strokeLinejoin="round"
                   />
                 </svg>
-                Official MIA STEEL Store · Verified Seller
+                Buyer Shield · Transparent Preview Registry
               </span>
-              <button
-                type="button"
-                className="btn btn-ghost btn-sm"
-                onClick={() => onOpenTrustCenter('security')}
-              >
-                Open Trust Center
-              </button>
+              <div className="auth-seal-btns">
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  onClick={() => onReportCounterfeit(result?.normalizedCode)}
+                >
+                  Report a Counterfeit
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  onClick={() => onOpenTrustCenter('security')}
+                >
+                  Trust Center
+                </button>
+              </div>
             </div>
           </div>
 
@@ -171,7 +216,7 @@ export function AuthenticitySection({
                 <span className="receipt-hash-label">Serial &amp; QR Lookup</span>
                 <h3 className="auth-panel-title">Authenticity Checker</h3>
               </div>
-              <span className="auth-sha-tag">SHA-256</span>
+              <span className="auth-sha-tag">Catalog Registry</span>
             </div>
 
             <form className="auth-form" onSubmit={handleSubmit}>
@@ -180,7 +225,7 @@ export function AuthenticitySection({
                 maxLength={40}
                 value={serialInput}
                 onChange={(e) => setSerialInput(e.target.value.slice(0, 40))}
-                placeholder="Enter serial (e.g. MIA-2026-DRK102-Q4)"
+                placeholder="Enter serial (e.g. MIA-2026-88412)"
                 className="auth-input"
                 aria-label="Product serial number"
               />
@@ -220,7 +265,7 @@ export function AuthenticitySection({
                   <div className="auth-result-meta">
                     <span className="auth-status-text">
                       {result.status === 'authentic'
-                        ? 'Certified Authentic'
+                        ? 'Matched in Catalog Registry'
                         : 'Unrecognized Serial'}
                     </span>
                     <strong className="auth-result-name">
@@ -231,7 +276,7 @@ export function AuthenticitySection({
                     <span className="auth-result-sub">
                       {result.status === 'authentic'
                         ? `${result.product?.sku} · ${result.materialCert}`
-                        : 'No matching batch record in the official MIA STEEL registry.'}
+                        : 'No matching record in this catalog preview.'}
                     </span>
                   </div>
                   {result.digest ? <HashQrMatrix digest={result.digest} /> : null}
@@ -239,18 +284,20 @@ export function AuthenticitySection({
 
                 <div className="spec-list auth-spec-list">
                   <div className="spec-row">
-                    <span className="spec-key">Batch Run</span>
+                    <span className="spec-key">Batch Run (Template)</span>
                     <span className="spec-val">{result.batchDate}</span>
                   </div>
                   <div className="spec-row">
-                    <span className="spec-key">Origin Facility</span>
-                    <span className="spec-val">{result.facility}</span>
+                    <span className="spec-key">Local Lookups</span>
+                    <span className="spec-val">
+                      {currentScans} check{currentScans === 1 ? '' : 's'} in this browser
+                    </span>
                   </div>
                   {result.digest ? (
                     <div className="spec-row auth-digest-row">
-                      <span className="spec-key">SHA-256 Digest</span>
+                      <span className="spec-key">Verification Code</span>
                       <span className="receipt-hash-digest">
-                        {result.digest.slice(0, 32)}…
+                        {result.digest.slice(0, 28)}…
                       </span>
                     </div>
                   ) : null}
@@ -267,23 +314,23 @@ export function AuthenticitySection({
                       )
                     }
                   >
-                    Inspect Certified Product
+                    Inspect Product
                   </button>
                 ) : (
                   <button
                     type="button"
                     className="btn btn-ghost btn-sm btn-full"
-                    onClick={() => onOpenTrustCenter('refund')}
+                    onClick={() => onReportCounterfeit(result.normalizedCode)}
                   >
-                    Report Counterfeit / Protection Policy
+                    Report Suspicious Listing
                   </button>
                 )}
               </div>
             ) : (
               <div className="auth-empty-hint">
                 <p>
-                  Enter any laser-etched code above or click a sample serial to
-                  generate its live SHA-256 verification card and QR matrix.
+                  Enter a sample serial code above or tap a quick button to test
+                  the lookup flow, local scan counter, and verification card.
                 </p>
               </div>
             )}

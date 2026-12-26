@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent, RefObject } from 'react';
-import { FINISH_META, formatMoney } from '../data/products';
-import type { BagItem, SavedOrder } from '../data/products';
+import { FINISH_META, PRODUCTS, formatMoney } from '../data/products';
+import type { BagItem, FinishId, Product, SavedOrder } from '../data/products';
 import {
   verifyAndCalculateTotals,
   verifyOrderReceipt,
@@ -17,6 +17,7 @@ interface CartDrawerProps {
   onClose: () => void;
   onUpdateQty: (idx: number, delta: number) => void;
   onRemoveItem: (idx: number) => void;
+  onQuickAdd: (product: Product, finish: FinishId, variantIndex: number) => void;
   onApplyPromo: (code: string | null) => { ok: boolean; message: string };
   onProceedCheckout: () => void;
   onBrowseCatalog: () => void;
@@ -32,6 +33,7 @@ export function CartDrawer({
   onClose,
   onUpdateQty,
   onRemoveItem,
+  onQuickAdd,
   onApplyPromo,
   onProceedCheckout,
   onBrowseCatalog,
@@ -74,13 +76,21 @@ export function CartDrawer({
     e.preventDefault();
     const cleaned = promoInput.trim().toUpperCase().slice(0, 16);
     if (!cleaned || !/^[A-Z0-9]{3,16}$/.test(cleaned)) {
-      setPromoMsg({ text: 'Enter a valid code such as MIA10 or FIT15.', ok: false });
+      setPromoMsg({
+        text: 'Enter a valid code such as FORGE10 or MIAVIP20.',
+        ok: false,
+      });
       return;
     }
     const res = onApplyPromo(cleaned);
     setPromoMsg({ text: res.message, ok: res.ok });
     if (res.ok) setPromoInput('');
   };
+
+  const upsellCandidates = ['bottle-accessories-kit', 'quencher-40oz-tumbler']
+    .filter((id) => !bag.some((item) => item.productId === id))
+    .map((id) => PRODUCTS.find((p) => p.id === id))
+    .filter((p): p is Product => Boolean(p));
 
   return (
     <>
@@ -194,7 +204,7 @@ export function CartDrawer({
                       {order.receiptHash ? (
                         <div className="order-verify-row">
                           <span className="order-hash-short">
-                            SHA-256: {order.receiptHash.slice(0, 12)}…
+                            Verification Code: {order.receiptHash.slice(0, 12)}…
                           </span>
                           <button
                             type="button"
@@ -205,7 +215,7 @@ export function CartDrawer({
                               ? 'Verified'
                               : status === 'tampered'
                               ? 'Modified!'
-                              : 'Verify Hash'}
+                              : 'Verify Receipt'}
                           </button>
                         </div>
                       ) : null}
@@ -216,10 +226,10 @@ export function CartDrawer({
                           }`}
                         >
                           {status === 'verified'
-                            ? 'Receipt matches original SHA-256 digest.'
+                            ? 'Receipt matches original local verification code.'
                             : status === 'tampered'
-                            ? 'Warning: Stored order fields no longer match hash.'
-                            : 'Earlier receipt saved without SHA-256 digest.'}
+                            ? 'Warning: Stored order fields were modified since saving.'
+                            : 'Earlier receipt saved without a verification code.'}
                         </p>
                       ) : null}
                     </div>
@@ -319,6 +329,44 @@ export function CartDrawer({
                   </div>
                 ))}
               </div>
+
+              {bag.length > 0 && upsellCandidates.length > 0 ? (
+                <div className="drawer-upsell-wrap">
+                  <p className="drawer-upsell-title">Complete your carry</p>
+                  <div className="drawer-upsell-list">
+                    {upsellCandidates.map((prod) => {
+                      const variant = prod.variants[prod.defaultVariantIndex];
+                      return (
+                        <div key={prod.id} className="drawer-upsell-card">
+                          <img
+                            src={prod.image}
+                            alt={prod.imageAlt}
+                            className="drawer-upsell-img"
+                            referrerPolicy="no-referrer"
+                          />
+                          <div className="drawer-upsell-info">
+                            <strong>{prod.name}</strong>
+                            <span>{formatMoney(variant.price)}</span>
+                          </div>
+                          <button
+                            type="button"
+                            className="btn btn-ghost btn-sm"
+                            onClick={() =>
+                              onQuickAdd(
+                                prod,
+                                prod.finishes[0],
+                                prod.defaultVariantIndex
+                              )
+                            }
+                          >
+                            + Add
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : null}
             </>
           )}
         </div>
@@ -331,7 +379,7 @@ export function CartDrawer({
           >
             <div className="drawer-shipping-bar">
               {hasFreight
-                ? 'Curbside architectural freight delivery included for steel doors'
+                ? 'Curbside architectural freight estimate included for doors'
                 : remainingForFree > 0
                 ? `Add ${formatMoney(remainingForFree)} more for free shipping`
                 : 'Complimentary standard shipping unlocked'}
@@ -342,7 +390,7 @@ export function CartDrawer({
                 type="text"
                 maxLength={16}
                 className="promo-input"
-                placeholder="Code (MIA10, FIT15)"
+                placeholder="Code (FORGE10, MIAVIP20)"
                 value={promoInput}
                 onChange={(e) => setPromoInput(e.target.value.slice(0, 16))}
                 aria-label="Promo code"

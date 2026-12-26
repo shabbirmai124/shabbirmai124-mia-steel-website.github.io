@@ -6,7 +6,10 @@ import type { FinishId, Product } from '../data/products';
 interface ProductModalProps {
   product: Product | null;
   initialFinish: FinishId;
+  isWishlisted: boolean;
   onClose: () => void;
+  onToggleWishlist: (productId: string) => void;
+  onRequestQuote: (product: Product) => void;
   onAddToBag: (
     product: Product,
     finish: FinishId,
@@ -18,7 +21,10 @@ interface ProductModalProps {
 export function ProductModal({
   product,
   initialFinish,
+  isWishlisted,
   onClose,
+  onToggleWishlist,
+  onRequestQuote,
   onAddToBag,
 }: ProductModalProps) {
   const [finish, setFinish] = useState<FinishId>(initialFinish);
@@ -175,11 +181,24 @@ export function ProductModal({
             <h2 id="product-modal-title" className="product-modal-title">
               {product.name}
             </h2>
-            <p className="product-modal-price">{formatMoney(variant.price)}</p>
+            <div className="modal-price-row">
+              <p className="product-modal-price">{formatMoney(variant.price)}</p>
+              {product.compareAtPrice && product.compareAtPrice > variant.price ? (
+                <span className="product-compare-price modal-compare-price">
+                  {formatMoney(product.compareAtPrice)}
+                </span>
+              ) : null}
+            </div>
+            {variant.price >= 2000 ? (
+              <p className="modal-financing-note">
+                Illustrative 60-month estimate: ~{formatMoney(Math.round(variant.price / 60))}/mo
+                (no live lender connected).
+              </p>
+            ) : null}
             <p className="product-modal-desc">{product.description}</p>
 
             <p className="product-modal-stock">
-              {product.inStock ? 'In stock' : 'Backorder'} · {product.leadTime}{' '}
+              {product.inStock ? 'Preview status: In stock' : 'Backorder'} · {product.leadTime}{' '}
               · {product.warranty}
             </p>
 
@@ -239,7 +258,7 @@ export function ProductModal({
 
             <div className="spec-list modal-spec-list">
               <div className="spec-row">
-                <span className="spec-key">Authenticity Serial</span>
+                <span className="spec-key">Sample Serial Code</span>
                 <span className="spec-val spec-mono">{product.serialCode}</span>
               </div>
               {variant.dimensions ? (
@@ -269,34 +288,59 @@ export function ProductModal({
             </div>
 
             <div className="product-modal-actions">
-              <div className="modal-qty-picker" aria-label="Quantity">
+              {product.isQuoteOnly ? (
                 <button
                   type="button"
-                  className="qty-btn"
-                  aria-label="Decrease quantity"
-                  onClick={() => setQty((q) => Math.max(1, q - 1))}
+                  className="btn btn-primary modal-add-cta"
+                  onClick={() => {
+                    onClose();
+                    onRequestQuote(product);
+                  }}
                 >
-                  −
+                  Request Custom Quote
                 </button>
-                <span className="bag-qty">{qty}</span>
-                <button
-                  type="button"
-                  className="qty-btn"
-                  aria-label="Increase quantity"
-                  onClick={() => setQty((q) => Math.min(20, q + 1))}
-                >
-                  +
-                </button>
-              </div>
+              ) : (
+                <>
+                  <div className="modal-qty-picker" aria-label="Quantity">
+                    <button
+                      type="button"
+                      className="qty-btn"
+                      aria-label="Decrease quantity"
+                      onClick={() => setQty((q) => Math.max(1, q - 1))}
+                    >
+                      −
+                    </button>
+                    <span className="bag-qty">{qty}</span>
+                    <button
+                      type="button"
+                      className="qty-btn"
+                      aria-label="Increase quantity"
+                      onClick={() => setQty((q) => Math.min(20, q + 1))}
+                    >
+                      +
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-primary modal-add-cta"
+                    onClick={() => {
+                      onAddToBag(product, finish, variantIdx, qty);
+                      onClose();
+                    }}
+                  >
+                    Add to Bag — {formatMoney(lineTotal)}
+                  </button>
+                </>
+              )}
               <button
                 type="button"
-                className="btn btn-primary modal-add-cta"
-                onClick={() => {
-                  onAddToBag(product, finish, variantIdx, qty);
-                  onClose();
-                }}
+                className={`btn btn-ghost modal-wish-btn${
+                  isWishlisted ? ' is-active' : ''
+                }`}
+                aria-pressed={isWishlisted}
+                onClick={() => onToggleWishlist(product.id)}
               >
-                Add to Bag — {formatMoney(lineTotal)}
+                {isWishlisted ? 'Saved' : 'Save'}
               </button>
             </div>
           </div>

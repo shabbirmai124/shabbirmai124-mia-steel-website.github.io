@@ -1,16 +1,16 @@
 import { EXPANDED_CATALOG_PRODUCTS } from './expandedCatalog';
-import kettleImg from '../assets/images/product_electric_kettle_1798283530495.jpg';
-import toasterImg from '../assets/images/product_steel_toaster_1798283530799.jpg';
-import blenderImg from '../assets/images/product_steel_blender_1798283531442.jpg';
-import grinderImg from '../assets/images/product_steel_coffee_grinder_1798283553088.jpg';
-import saucepanImg from '../assets/images/product_triply_cookware_1798283531509.jpg';
-import cookwareSetImg from '../assets/images/product_steel_cookware_set_1798283553073.jpg';
-import tiffinImg from '../assets/images/product_tiffin_lunchbox_1798283531596.jpg';
-import utensilSetImg from '../assets/images/product_cutlery_utensils_1798283532029.jpg';
-import pivotDoorImg from '../assets/images/product_steel_entry_door_1798283551003.jpg';
-import glassDoorImg from '../assets/images/product_steel_glass_door_1798283552378.jpg';
-import doubleDoorImg from '../assets/images/product_steel_french_door_1798283552734.jpg';
-import gatePanelImg from '../assets/images/product_steel_gate_panel_1798283552434.jpg';
+import kettleImg from '../assets/images/product_espresso_machine_1798284372294.jpg';
+import toasterImg from '../assets/images/product_air_fryer_1798285070342.jpg';
+import blenderImg from '../assets/images/product_air_fryer_1798285070342.jpg';
+import grinderImg from '../assets/images/product_espresso_machine_1798284372294.jpg';
+import saucepanImg from '../assets/images/product_damascus_knife_1798285068707.jpg';
+import cookwareSetImg from '../assets/images/product_damascus_knife_1798285068707.jpg';
+import tiffinImg from '../assets/images/product_coffee_tumbler_20oz_1798284252749.jpg';
+import utensilSetImg from '../assets/images/product_damascus_knife_1798285068707.jpg';
+import pivotDoorImg from '../assets/images/product_smart_safe_1798285069903.jpg';
+import glassDoorImg from '../assets/images/product_smart_safe_1798285069903.jpg';
+import doubleDoorImg from '../assets/images/product_smart_safe_1798285069903.jpg';
+import gatePanelImg from '../assets/images/product_smart_safe_1798285069903.jpg';
 import hoodieBlanketImg from '../assets/images/product_wearable_hoodie_blanket_1798283825362.jpg';
 import merinoThrowImg from '../assets/images/product_merino_cashmere_throw_1798283827144.jpg';
 import weightedBlanketImg from '../assets/images/product_weighted_recovery_blanket_1798283828401.jpg';
@@ -1181,7 +1181,7 @@ export const PRODUCTS: Product[] = [
       'Heavy-gauge 18/8 stainless steel wrapped around a responsive aluminum core for fast, even heating across induction, gas, and ceramic stovetops. Oven-safe to 260°C.',
     material: 'Tri-Ply Bonded 18/8 Steel',
     image: saucepanImg,
-    imageAlt: 'Brushed stainless steel tri-ply saucepan with fitted steel lid',
+    imageAlt: 'Damascus knife product image used as a demo placeholder for this cookware item',
     rating: 4.9,
     reviewCount: 264,
     badge: 'Best Seller',
@@ -1214,7 +1214,7 @@ export const PRODUCTS: Product[] = [
       'A disciplined stainless kitchen foundation crafted from thick brushed 18/8 steel. Flared rims, heavy rivets, and laser-etched interior volume marks built for decades of daily cooking.',
     material: 'Heavy-Gauge 18/8 Steel',
     image: cookwareSetImg,
-    imageAlt: 'Three-piece brushed stainless steel skillet, bowl, and stockpot set',
+    imageAlt: 'Damascus knife product image used as a demo placeholder for this cookware set',
     rating: 4.9,
     reviewCount: 193,
     badge: 'Value Set',
@@ -1246,7 +1246,7 @@ export const PRODUCTS: Product[] = [
       'Keep meals hot or crisp for up to 6 hours without plastic containers. Brushed stainless cylinders lock tight with precision tension latches and an alpine sage woven carry strap.',
     material: '18/8 Stainless Steel',
     image: tiffinImg,
-    imageAlt: 'Two-tier stainless steel insulated tiffin lunchbox with alpine sage lid',
+    imageAlt: 'Brushed stainless steel coffee tumbler shown as a demo placeholder for this food carrier',
     rating: 4.8,
     reviewCount: 241,
     inStock: true,
@@ -1277,7 +1277,7 @@ export const PRODUCTS: Product[] = [
       'Balanced, single-piece forged 18/8 steel kitchen tools with satin-brushed ergonomic handles that resist bending, warping, and rust in commercial or home kitchens.',
     material: 'Forged 18/8 Steel',
     image: utensilSetImg,
-    imageAlt: 'Seven forged brushed stainless steel kitchen utensils arranged flat',
+    imageAlt: 'Damascus knife product image used as a demo placeholder for this utensil set',
     rating: 4.9,
     reviewCount: 315,
     inStock: true,
@@ -1310,7 +1310,7 @@ export const PRODUCTS: Product[] = [
       'Designed for balanced pour-over coffee and loose-leaf tea. A 1200W concealed heating element brings water to target temperature quickly, while the counterbalanced handle delivers laminar flow.',
     material: '304 Steel · Matte Base',
     image: kettleImg,
-    imageAlt: 'Brushed stainless steel electric gooseneck kettle on minimalist base',
+    imageAlt: 'Stainless steel espresso machine product image used as a demo placeholder for this kettle',
     rating: 4.9,
     reviewCount: 489,
     badge: 'New Release',
@@ -1342,7 +1342,7 @@ export const PRODUCTS: Product[] = [
       'Heavy brushed 18/8 housing engineered to eliminate flex and uneven heating. Extra-wide self-centering slots handle thick sourdough loaves, with dedicated defrost and reheat modes.',
     material: 'Brushed 18/8 Steel',
     image: toasterImg,
-    imageAlt: 'Brushed stainless steel 2-slice electric toaster with sage dial',
+    imageAlt: 'Stainless steel air fryer product image used as a demo placeholder for this toaster',
     rating: 4.8,
     reviewCount: 252,
     inStock: true,
@@ -1373,7 +1373,7 @@ export const PRODUCTS: Product[] = [
       'Crushes ice, nuts, and whole produce with a 1400W brushless motor housed in a damped brushed steel chassis. Features hardened Japanese steel 6-wing blades and stepless rotary control.',
     material: '304 Steel · Borosilicate Glass',
     image: blenderImg,
-    imageAlt: 'Stainless steel countertop electric blender with glass pitcher',
+    imageAlt: 'Stainless steel air fryer product image used as a demo placeholder for this blender',
     rating: 4.9,
     reviewCount: 218,
     inStock: true,
@@ -1404,7 +1404,7 @@ export const PRODUCTS: Product[] = [
       'Low-retention vertical chute and CNC-machined 40 mm stainless burrs ensure uniform particle sizing with minimal static. Knurled aluminum dial locks cleanly across 40 precision settings.',
     material: 'Brushed Steel · Anodized Dial',
     image: grinderImg,
-    imageAlt: 'Brushed stainless steel electric burr coffee grinder with matte dial',
+    imageAlt: 'Stainless steel espresso machine product image used as a demo placeholder for this grinder',
     rating: 4.9,
     reviewCount: 304,
     inStock: true,
@@ -1469,7 +1469,7 @@ export const PRODUCTS: Product[] = [
       'Statement residential entrance engineered with vertical brushed stainless fluting, thermally broken steel core, concealed hydraulic pivot hinge, and multi-point deadbolt security.',
     material: '304 Marine-Grade Steel',
     image: pivotDoorImg,
-    imageAlt: 'Modern fluted stainless steel and matte basalt black pivot entry door',
+    imageAlt: 'Smart safe product image used as a demo placeholder for this architectural steel door',
     rating: 5.0,
     reviewCount: 68,
     badge: 'Architectural',
@@ -1503,7 +1503,7 @@ export const PRODUCTS: Product[] = [
       'Brings calm daylight between offices, kitchens, and hallways while preserving visual privacy. Welded slimline 304 steel stile with tempered laminated fluted architectural glass.',
     material: 'Brushed Steel · Fluted Glass',
     image: glassDoorImg,
-    imageAlt: 'Slim brushed stainless steel frame interior door with fluted glass',
+    imageAlt: 'Smart safe product image used as a demo placeholder for this steel-framed glass door',
     rating: 4.9,
     reviewCount: 94,
     inStock: true,
@@ -1536,7 +1536,7 @@ export const PRODUCTS: Product[] = [
       'Heavy-duty architectural double entrance combining laser-true geometric panel geometry, alpine sage anodized trim lines, reinforced internal steel ribs, and recessed pull bars.',
     material: '316 Exterior Stainless Steel',
     image: doubleDoorImg,
-    imageAlt: 'Double-leaf brushed stainless steel security entry door with sage inlay',
+    imageAlt: 'Smart safe product image used as a demo placeholder for this double entry door',
     rating: 5.0,
     reviewCount: 49,
     badge: 'Flagship Door',
@@ -1570,7 +1570,7 @@ export const PRODUCTS: Product[] = [
       'Architectural outdoor gate designed for villa courtyards and side entries. Hot-dip galvanized stainless frame finished in UV-stable matte powder coat with heavy-duty stainless hinges.',
     material: '304 Steel · UV Powder Coat',
     image: gatePanelImg,
-    imageAlt: 'Horizontal slatted alpine sage and brushed stainless steel courtyard gate',
+    imageAlt: 'Smart safe product image used as a demo placeholder for this steel gate',
     rating: 4.9,
     reviewCount: 77,
     inStock: true,
@@ -2303,7 +2303,7 @@ export const PRODUCTS: Product[] = [
       'Etched interior volume markers, wide pouring lips, and airtight lids stack tightly inside a single drawer footprint.',
     material: '18/8 Steel · Silicone Base',
     image: cookwareSetImg,
-    imageAlt: 'Brushed stainless steel cookware and nesting prep bowls',
+    imageAlt: 'Damascus knife product image used as a demo placeholder for this cookware',
     rating: 4.9,
     reviewCount: 289,
     inStock: true,
@@ -2403,7 +2403,7 @@ export const PRODUCTS: Product[] = [
       'Custom engineered to architect drawings with concealed reinforced hinge barrels, triple-sealed ballistic core, and integrated biometric access—masked inside calm minimalist steel.',
     material: 'Armored 316 Steel Composite',
     image: pivotDoorImg,
-    imageAlt: 'Monumental matte basalt armored architectural steel entry door',
+    imageAlt: 'Smart safe product image used as a demo placeholder for this architectural steel door',
     rating: 5.0,
     reviewCount: 19,
     badge: 'Bespoke',
@@ -2469,7 +2469,7 @@ export const PRODUCTS: Product[] = [
       'Instant digital license covering full wall-section details, pivot hinge cutouts, anchor specs, and thermal break drawings across our entire architectural door & pod series.',
     material: 'Digital License · DWG/BIM/STEP',
     image: glassDoorImg,
-    imageAlt: 'Architectural steel and fluted glass door CAD blueprint reference',
+    imageAlt: 'Smart safe product image used as a demo placeholder for this steel-framed glass door',
     rating: 5.0,
     reviewCount: 164,
     badge: 'Digital Pro',

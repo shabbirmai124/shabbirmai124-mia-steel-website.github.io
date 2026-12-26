@@ -201,6 +201,16 @@ export function ProductModal({
                   onError={() => setImgFailed(true)}
                 />
               )}
+              {!product.isFlaskCutout && !imgFailed ? (
+                <span className="pdp-finish-preview-tag" aria-live="polite">
+                  <span
+                    className="pdp-finish-preview-dot"
+                    style={{ background: FINISH_META[finish].dot }}
+                    aria-hidden="true"
+                  />
+                  {FINISH_META[finish].name} tint preview
+                </span>
+              ) : null}
               <span className="modal-zoom-hint">
                 {zoomed ? 'Click to reset' : 'Click to zoom'}
               </span>

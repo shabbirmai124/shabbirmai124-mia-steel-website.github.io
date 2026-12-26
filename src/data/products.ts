@@ -56,6 +56,11 @@ import techUsbcHubImg from '../assets/images/tech_usbc_hub_1798285985163.jpg';
 import techLightbarImg from '../assets/images/tech_desk_lightbar_1798285981960.jpg';
 import apexPureHeroImg from '../assets/images/apex_pure_flask_hero_1798286152450.jpg';
 import apexPureBundleImg from '../assets/images/apex_pure_refill_bundle_1798286149801.jpg';
+import flaskOrderCutoutImg from '../assets/images/flask-order-cutout.webp';
+import flaskShowcaseStudioImg from '../assets/images/flask-showcase-studio.webp';
+import flaskShowcaseRiverImg from '../assets/images/flask-showcase-river.webp';
+import flaskShowcaseTrailImg from '../assets/images/flask-showcase-trail.webp';
+import flaskThermalHotImg from '../assets/images/flask-thermal-hot.webp';
 
 export type FinishId =
   | 'sage'
@@ -224,8 +229,7 @@ export const FLAT_SHIPPING_FEE = 8;
 export const EXPRESS_SHIPPING_FEE = 18;
 export const FREIGHT_DELIVERY_FEE = 140;
 
-export const FLASK_CUTOUT_IMG =
-  'https://www.gstatic.com/aistudio/starter-apps/flask-applet/flask-order-cutout.webp';
+export const FLASK_CUTOUT_IMG = flaskOrderCutoutImg;
 
 export const PRODUCTS: Product[] = [
   // ── FLAGSHIP WINNING SYSTEM (MODULAR FILTRATION) (2) ──────
@@ -311,8 +315,7 @@ export const PRODUCTS: Product[] = [
     description:
       'Engineered for ridge hikes and daily carry, our flagship vacuum-sealed bottle maintains ice-cold water for 24 hours and piping hot drinks for 12 hours with zero exterior condensation.',
     material: '18/8 Stainless Steel',
-    image:
-      'https://www.gstatic.com/aistudio/starter-apps/flask-applet/flask-showcase-studio.webp',
+    image: flaskShowcaseStudioImg,
     imageAlt: 'MIA STEEL Alpine Vacuum Flask on dark architectural slate',
     isFlaskCutout: true,
     rating: 4.9,
@@ -379,8 +382,7 @@ export const PRODUCTS: Product[] = [
     description:
       'Designed to drop cleanly into vehicle consoles, gym machines, and backpack side sleeves. Powder-coated grip stays bone-dry outside while a flip-seal straw lid resists spills in motion.',
     material: '18/8 Stainless Steel',
-    image:
-      'https://www.gstatic.com/aistudio/starter-apps/flask-applet/flask-showcase-river.webp',
+    image: flaskShowcaseRiverImg,
     imageAlt: 'MIA STEEL 30oz Travel Straw Tumbler beside alpine river',
     rating: 4.9,
     reviewCount: 792,
@@ -475,8 +477,7 @@ export const PRODUCTS: Product[] = [
     description:
       'Paired directly with our Performance Wear training drop. One-handed flip straw valve lets you hydrate quickly without breaking focus during heavy sets, cycling, or trail runs.',
     material: '18/8 Stainless Steel',
-    image:
-      'https://www.gstatic.com/aistudio/starter-apps/flask-applet/flask-showcase-trail.webp',
+    image: flaskShowcaseTrailImg,
     imageAlt: 'MIA STEEL wide-mouth insulated sports bottle on granite boulder overlooking alpine trail',
     rating: 4.8,
     reviewCount: 410,
@@ -507,8 +508,7 @@ export const PRODUCTS: Product[] = [
     description:
       'Built for cold-weather climbs and long site days. Copper-lined vacuum insulation preserves boiling water temperature up to 18 hours with an insulated outer drinking cup.',
     material: 'Copper-Lined 18/8 Steel',
-    image:
-      'https://www.gstatic.com/aistudio/starter-apps/flask-applet/flask-thermal-hot.webp',
+    image: flaskThermalHotImg,
     imageAlt: 'MIA STEEL Summit Hot Thermos in alpine sunrise light',
     rating: 4.9,
     reviewCount: 327,

@@ -9,7 +9,6 @@ An interactive multi-category e-commerce storefront demo featuring **74 unique w
 | Environment | URL |
 | :--- | :--- |
 | **GitHub Pages (Live Host)** | [https://shabbirmai124.github.io/shabbirmai124-mia-steel-website.github.io/](https://shabbirmai124.github.io/shabbirmai124-mia-steel-website.github.io/) |
-| **AI Studio Preview (Shared)** | [https://ais-pre-iuhx23l6e7yy3rkemk6in6-126873748428.asia-southeast1.run.app](https://ais-pre-iuhx23l6e7yy3rkemk6in6-126873748428.asia-southeast1.run.app) |
 | **Source Repository** | [https://github.com/shabbirmai124/shabbirmai124-mia-steel-website.github.io](https://github.com/shabbirmai124/shabbirmai124-mia-steel-website.github.io) |
 
 ---

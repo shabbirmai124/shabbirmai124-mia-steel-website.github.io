@@ -5984,65 +5984,171 @@ main {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  mix-blend-mode: soft-light;
+  mix-blend-mode: color;
   opacity: 0;
-  transition: opacity 260ms var(--ease-out), background-color 260ms var(--ease-out);
+  transition: opacity 280ms var(--ease-out), background-color 280ms var(--ease-out);
+  z-index: 1;
 }
 
+.product-media-btn .product-card-img,
+.pdp-media-frame[data-finish] .pdp-hero-img {
+  transition: filter 280ms var(--ease-out), transform 360ms var(--ease-out);
+}
+
+/* Alpine Sage — natural muted olive-sage */
 .product-media-btn[data-finish='sage']::after,
 .pdp-media-frame[data-finish='sage']::after {
   background-color: #48634b;
-  opacity: 0.22;
+  opacity: 0.34;
+}
+.product-media-btn[data-finish='sage'] .product-card-img,
+.pdp-media-frame[data-finish='sage'] .pdp-hero-img {
+  filter: saturate(0.95) brightness(0.98);
 }
 
+/* Basalt Black — deep anodized charcoal */
 .product-media-btn[data-finish='basalt']::after,
 .pdp-media-frame[data-finish='basalt']::after {
-  background-color: #161a18;
-  opacity: 0.26;
+  background-color: #1c201e;
+  opacity: 0.62;
+}
+.product-media-btn[data-finish='basalt'] .product-card-img,
+.pdp-media-frame[data-finish='basalt'] .pdp-hero-img {
+  filter: saturate(0.18) brightness(0.84) contrast(1.1);
 }
 
+/* Glacier Silver — cool brushed steel neutral */
 .product-media-btn[data-finish='glacier']::after,
 .pdp-media-frame[data-finish='glacier']::after {
-  background-color: #cbd5d0;
-  opacity: 0.22;
+  background-color: #b4bdb8;
+  opacity: 0.56;
+}
+.product-media-btn[data-finish='glacier'] .product-card-img,
+.pdp-media-frame[data-finish='glacier'] .pdp-hero-img {
+  filter: saturate(0.22) brightness(1.06) contrast(0.98);
 }
 
+/* Warm Sand — soft mineral beige */
 .product-media-btn[data-finish='sand']::after,
 .pdp-media-frame[data-finish='sand']::after {
-  background-color: #c9bea9;
-  opacity: 0.26;
+  background-color: #c9b596;
+  opacity: 0.52;
+}
+.product-media-btn[data-finish='sand'] .product-card-img,
+.pdp-media-frame[data-finish='sand'] .pdp-hero-img {
+  filter: sepia(0.26) saturate(0.92) brightness(1.03);
 }
 
+/* Storm Slate — cool steel blue-grey */
 .product-media-btn[data-finish='slate']::after,
 .pdp-media-frame[data-finish='slate']::after {
-  background-color: #455966;
-  opacity: 0.24;
+  background-color: #3f5d70;
+  opacity: 0.58;
+}
+.product-media-btn[data-finish='slate'] .product-card-img,
+.pdp-media-frame[data-finish='slate'] .pdp-hero-img {
+  filter: saturate(0.55) brightness(0.93) contrast(1.04);
 }
 
+/* Clay Ember — warm terracotta mineral oxide */
 .product-media-btn[data-finish='ember']::after,
 .pdp-media-frame[data-finish='ember']::after {
-  background-color: #8d5b4c;
-  opacity: 0.26;
+  background-color: #9f4f38;
+  opacity: 0.62;
+}
+.product-media-btn[data-finish='ember'] .product-card-img,
+.pdp-media-frame[data-finish='ember'] .pdp-hero-img {
+  filter: sepia(0.35) saturate(1.12) brightness(0.95) contrast(1.03);
+}
+
+.product-media-tag,
+.product-auth-tag,
+.modal-zoom-hint,
+.pdp-finish-preview-tag {
+  z-index: 2;
+}
+
+.pdp-finish-preview-tag {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgba(16, 20, 18, 0.72);
+  color: #f3f6f4;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+.pdp-finish-preview-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  flex-shrink: 0;
 }
 
 .pdp-media-frame[data-finish] {
   transition: border-color 240ms var(--ease-out);
 }
 .pdp-media-frame[data-finish='sage'] {
-  border-color: rgba(72, 99, 75, 0.55);
+  border-color: rgba(72, 99, 75, 0.6);
 }
 .pdp-media-frame[data-finish='basalt'] {
-  border-color: rgba(34, 38, 36, 0.55);
+  border-color: rgba(34, 38, 36, 0.6);
 }
 .pdp-media-frame[data-finish='glacier'] {
-  border-color: rgba(154, 165, 159, 0.7);
+  border-color: rgba(154, 165, 159, 0.75);
 }
 .pdp-media-frame[data-finish='sand'] {
-  border-color: rgba(185, 171, 145, 0.7);
+  border-color: rgba(185, 165, 132, 0.75);
 }
 .pdp-media-frame[data-finish='slate'] {
-  border-color: rgba(78, 93, 102, 0.6);
+  border-color: rgba(63, 93, 112, 0.65);
 }
 .pdp-media-frame[data-finish='ember'] {
-  border-color: rgba(141, 91, 76, 0.6);
+  border-color: rgba(159, 79, 56, 0.68);
 }
+
+/* Slim, clean scrollbars inside Product Detail Modal columns */
+.pdp-gallery-col,
+.pdp-info-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 128, 123, 0.42) transparent;
+}
+
+.pdp-gallery-col::-webkit-scrollbar,
+.pdp-info-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.pdp-gallery-col::-webkit-scrollbar-track,
+.pdp-info-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.pdp-gallery-col::-webkit-scrollbar-thumb,
+.pdp-info-scroll::-webkit-scrollbar-thumb {
+  background: rgba(120, 128, 123, 0.4);
+  border-radius: 999px;
+}
+
+.pdp-gallery-col::-webkit-scrollbar-thumb:hover,
+.pdp-info-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 128, 123, 0.65);
+}
+
+/* Keep active modal chip outline single & crisp (no double ring) */
+.pdp-info-col .chip-btn.is-active,
+.pdp-info-col .swatch-pill.is-active {
+  outline: none;
+  box-shadow: 0 0 0 1.5px var(--accent);
+}
+

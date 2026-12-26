@@ -60,6 +60,15 @@ import {
   sanitizeBagAgainstCatalog,
   timingSafeEqual,
 } from './utils/security';
+import flaskShowcaseStudioImg from './assets/images/flask-showcase-studio.webp';
+import flaskShowcaseRiverImg from './assets/images/flask-showcase-river.webp';
+import flaskShowcaseTrailImg from './assets/images/flask-showcase-trail.webp';
+import flaskShowcaseLakeImg from './assets/images/flask-showcase-lake.webp';
+import flaskCutoutImg from './assets/images/flask-cutout.webp';
+import flaskThermalHotImg from './assets/images/flask-thermal-hot.webp';
+import flaskThermalColdImg from './assets/images/flask-thermal-cold.webp';
+import flaskBentoLidImg from './assets/images/flask-bento-lid.webp';
+import flaskBentoSunnyImg from './assets/images/flask-bento-sunny.webp';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -122,25 +131,25 @@ const SIZE_OPTIONS: {
 
 const SHOWCASE_STAGES = [
   {
-    src: 'https://www.gstatic.com/aistudio/starter-apps/flask-applet/flask-showcase-studio.webp',
+    src: flaskShowcaseStudioImg,
     alt: 'MIA STEEL Flask standing on honed dark basalt slate in an architectural studio',
     title: 'Alpine Sage Matte',
     sub: 'Powder-coated 18/8 stainless steel',
   },
   {
-    src: 'https://www.gstatic.com/aistudio/starter-apps/flask-applet/flask-showcase-river.webp',
+    src: flaskShowcaseRiverImg,
     alt: 'MIA STEEL Flask on a sunlit cedar picnic table beside a clear mountain river',
     title: 'Made for the Outside',
     sub: 'Zero condensation from morning trails to sunny riverbanks',
   },
   {
-    src: 'https://www.gstatic.com/aistudio/starter-apps/flask-applet/flask-showcase-trail.webp',
+    src: flaskShowcaseTrailImg,
     alt: 'MIA STEEL Flask resting on a sunlit granite boulder overlooking golden alpine meadows',
     title: 'Machined Steel Collar',
     sub: 'Leakproof chug lid built to take a knock',
   },
   {
-    src: 'https://www.gstatic.com/aistudio/starter-apps/flask-applet/flask-showcase-lake.webp',
+    src: flaskShowcaseLakeImg,
     alt: 'MIA STEEL Flask on a stone lakeside dock at dusk overlooking calm alpine water',
     title: 'All-Day Carry',
     sub: 'Built to go from sunny ridge hikes to quiet evening camp',
@@ -1386,7 +1395,7 @@ export default function App() {
                   style={{ '--sheen-x': '38%' } as CSSProperties}
                 >
                   <img
-                    src="https://www.gstatic.com/aistudio/starter-apps/flask-applet/flask-cutout.webp"
+                    src={flaskCutoutImg}
                     alt={`MIA STEEL Flask ${size} in ${FINISH_META[finish].name} powder coat with black chug lid`}
                     className="flask-hero-img"
                     id="hero-flask-img"
@@ -1607,7 +1616,7 @@ export default function App() {
 
               <div className="comparison-layer comparison-hot">
                 <img
-                  src="https://www.gstatic.com/aistudio/starter-apps/flask-applet/flask-thermal-hot.webp"
+                  src={flaskThermalHotImg}
                   alt="MIA STEEL Flask in warm alpine sunrise light"
                   className="comparison-img"
                 />
@@ -1624,7 +1633,7 @@ export default function App() {
                 }}
               >
                 <img
-                  src="https://www.gstatic.com/aistudio/starter-apps/flask-applet/flask-thermal-cold.webp"
+                  src={flaskThermalColdImg}
                   alt="MIA STEEL Flask dry on frost-covered alpine ledge in sub-zero air"
                   className="comparison-img"
                 />
@@ -1751,7 +1760,7 @@ export default function App() {
             <div className="bento-grid" ref={bentoGridRef}>
               <article className="bento-tile bento-tall reveal-tile">
                 <img
-                  src="https://www.gstatic.com/aistudio/starter-apps/flask-applet/flask-bento-lid.webp"
+                  src={flaskBentoLidImg}
                   alt="Close-up of threaded black chug cap and brushed steel neck"
                   className="bento-img"
                 />
@@ -1765,7 +1774,7 @@ export default function App() {
 
               <article className="bento-tile bento-top reveal-tile">
                 <img
-                  src="https://www.gstatic.com/aistudio/starter-apps/flask-applet/flask-bento-sunny.webp"
+                  src={flaskBentoSunnyImg}
                   alt="Matte olive-sage green powder coat resting on sunlit trail timber"
                   className="bento-img"
                 />

@@ -24,11 +24,19 @@ export function EditorialCursor() {
     const onMove = (e: PointerEvent) => {
       targetX = e.clientX;
       targetY = e.clientY;
+      const el = document.elementFromPoint(e.clientX, e.clientY);
+      const inOverlay = Boolean(
+        el?.closest('[role="dialog"], .modal-backdrop, .drawer, .pdp-modal')
+      );
+      if (inOverlay) {
+        visible = false;
+        ring.classList.remove('is-visible', 'is-active');
+        return;
+      }
       if (!visible) {
         visible = true;
         ring.classList.add('is-visible');
       }
-      const el = document.elementFromPoint(e.clientX, e.clientY);
       const isInteractive = Boolean(el?.closest(interactiveSelector));
       ring.classList.toggle('is-active', isInteractive);
     };

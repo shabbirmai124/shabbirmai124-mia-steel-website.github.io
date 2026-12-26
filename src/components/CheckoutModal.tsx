@@ -22,19 +22,35 @@ interface CheckoutModalProps {
   open: boolean;
   bag: BagItem[];
   appliedPromo: string | null;
+  demoCardsEnabled: boolean;
+  demoCardVisaEnabled: boolean;
+  demoCardMastercardEnabled: boolean;
   onClose: () => void;
   onCompleteOrder: (order: SavedOrder) => void;
 }
 
-type PaymentMethod = 'Invoice Link' | 'Bank Transfer' | 'Cash on Delivery';
+type PaymentMethod =
+  | 'Demo Card'
+  | 'Invoice Link'
+  | 'Bank Transfer'
+  | 'Cash on Delivery';
+
+type DemoCardBrand = 'visa' | 'mastercard';
 
 export function CheckoutModal({
   open,
   bag,
   appliedPromo,
+  demoCardsEnabled,
+  demoCardVisaEnabled,
+  demoCardMastercardEnabled,
   onClose,
   onCompleteOrder,
 }: CheckoutModalProps) {
+  const canUseVisa = demoCardsEnabled && demoCardVisaEnabled;
+  const canUseMc = demoCardsEnabled && demoCardMastercardEnabled;
+  const anyDemoCard = canUseVisa || canUseMc;
+
   const [step, setStep] = useState<'shipping' | 'payment' | 'done'>('shipping');
   const [name, setName] = useState<string>('');
   const [email, setEmail] = useState<string>('');
@@ -43,7 +59,12 @@ export function CheckoutModal({
   const [city, setCity] = useState<string>('');
   const [postal, setPostal] = useState<string>('');
   const [delivery, setDelivery] = useState<'standard' | 'express'>('standard');
-  const [payment, setPayment] = useState<PaymentMethod>('Invoice Link');
+  const [payment, setPayment] = useState<PaymentMethod>(
+    anyDemoCard ? 'Demo Card' : 'Invoice Link'
+  );
+  const [demoBrand, setDemoBrand] = useState<DemoCardBrand>(
+    canUseVisa ? 'visa' : 'mastercard'
+  );
   const [error, setError] = useState<string>('');
   const [confirmed, setConfirmed] = useState<SavedOrder | null>(null);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
@@ -58,6 +79,8 @@ export function CheckoutModal({
     setError('');
     setConfirmed(null);
     setIsSubmitting(false);
+    setPayment(anyDemoCard ? 'Demo Card' : 'Invoice Link');
+    setDemoBrand(canUseVisa ? 'visa' : 'mastercard');
     submittingRef.current = false;
     try {
       idempotencyKeyRef.current = generateSecureToken('IDEM', 12);
@@ -65,7 +88,7 @@ export function CheckoutModal({
       idempotencyKeyRef.current = '';
     }
     submittedKeyRef.current = '';
-  }, [open]);
+  }, [open, anyDemoCard, canUseVisa]);
 
   useEffect(() => {
     if (!open) return;
@@ -148,7 +171,12 @@ export function CheckoutModal({
         email: sanitizeText(email, 120),
         city: sanitizeText(city, 80),
         address: sanitizeText(address, 160),
-        paymentMethod: payment,
+        paymentMethod:
+          payment === 'Demo Card' && anyDemoCard
+            ? demoBrand === 'visa'
+              ? 'Demo Visa ••4242 (No charge)'
+              : 'Demo Mastercard ••5555 (No charge)'
+            : payment,
         deliveryMethod: hasFreight
           ? 'Curbside Steel Freight'
           : delivery === 'express'
@@ -458,6 +486,7 @@ export function CheckoutModal({
                 <div className="payment-methods">
                   {(
                     [
+                      ...(anyDemoCard ? (['Demo Card'] as PaymentMethod[]) : []),
                       'Invoice Link',
                       'Bank Transfer',
                       'Cash on Delivery',
@@ -471,14 +500,71 @@ export function CheckoutModal({
                       }`}
                       onClick={() => setPayment(method)}
                     >
-                      <span>{method}</span>
+                      <span>{method === 'Demo Card' ? 'Demo Card' : method}</span>
                     </button>
                   ))}
                 </div>
 
-                {payment === 'Invoice Link' ? (
+                {payment === 'Demo Card' && anyDemoCard ? (
+                  <div className="demo-cards-wrap">
+                    <div className="demo-cards-grid" role="radiogroup" aria-label="Select demo test card">
+                      {canUseVisa ? (
+                        <button
+                          type="button"
+                          role="radio"
+                          aria-checked={demoBrand === 'visa'}
+                          className={`demo-card-visual is-visa${demoBrand === 'visa' ? ' is-active' : ''}`}
+                          onClick={() => setDemoBrand('visa')}
+                        >
+                          <div className="demo-card-top">
+                            <span className="demo-card-pill">DEMO ONLY</span>
+                            <svg className="brand-visa-svg" width="46" height="15" viewBox="0 0 60 20" aria-hidden="true">
+                              <text x="0" y="16" fill="currentColor" fontFamily="DM Sans, sans-serif" fontWeight="800" fontSize="19" letterSpacing="1.2">VISA</text>
+                            </svg>
+                          </div>
+                          <div className="demo-card-number">•••• •••• •••• 4242</div>
+                          <div className="demo-card-meta">
+                            <span>SAMPLE HOLDER</span>
+                            <span>12/29 · TEST</span>
+                          </div>
+                        </button>
+                      ) : null}
+
+                      {canUseMc ? (
+                        <button
+                          type="button"
+                          role="radio"
+                          aria-checked={demoBrand === 'mastercard'}
+                          className={`demo-card-visual is-mc${demoBrand === 'mastercard' ? ' is-active' : ''}`}
+                          onClick={() => setDemoBrand('mastercard')}
+                        >
+                          <div className="demo-card-top">
+                            <span className="demo-card-pill">DEMO ONLY</span>
+                            <svg width="34" height="21" viewBox="0 0 36 22" aria-hidden="true">
+                              <circle cx="13" cy="11" r="9" fill="#EB001B" />
+                              <circle cx="23" cy="11" r="9" fill="#F79E1B" fillOpacity="0.88" />
+                            </svg>
+                          </div>
+                          <div className="demo-card-number">•••• •••• •••• 5555</div>
+                          <div className="demo-card-meta">
+                            <span>SAMPLE HOLDER</span>
+                            <span>10/30 · TEST</span>
+                          </div>
+                        </button>
+                      ) : null}
+                    </div>
+                    <p className="checkout-note">
+                      <strong>Sandbox demo card selected:</strong>{' '}
+                      {demoBrand === 'visa'
+                        ? 'Demo Visa (ending 4242)'
+                        : 'Demo Mastercard (ending 5555)'}
+                      . No real card numbers, CVVs, or live charges are ever
+                      collected — this checkout is for learning and preview only.
+                    </p>
+                  </div>
+                ) : payment === 'Invoice Link' ? (
                   <p className="checkout-note">
-                    This preview storefront never collects raw payment card
+                    This learning storefront never collects raw payment card
                     numbers in the browser. Confirming saves a local order
                     record with a tamper-check verification code for{' '}
                     <strong>{email}</strong> (no real charge is made).
@@ -568,12 +654,16 @@ export function CheckoutModal({
                   </svg>
                   No card numbers collected · Local preview checkout
                 </p>
-                <div className="payment-icon-row" aria-label="Supported payment methods when live">
-                  <span>VISA</span>
-                  <span>MC</span>
-                  <span>PAYPAL</span>
-                  <span>APPLE PAY</span>
-                  <span>STRIPE</span>
+                <div className="payment-icon-row" aria-label="Demo payment marks">
+                  <span className="pay-chip pay-chip-visa">VISA · DEMO</span>
+                  <span className="pay-chip pay-chip-mc">
+                    <svg width="18" height="11" viewBox="0 0 36 22" aria-hidden="true">
+                      <circle cx="13" cy="11" r="9" fill="#EB001B" />
+                      <circle cx="23" cy="11" r="9" fill="#F79E1B" fillOpacity="0.88" />
+                    </svg>
+                    MASTERCARD · DEMO
+                  </span>
+                  <span>NO REAL CHARGE</span>
                 </div>
               </div>
             </aside>

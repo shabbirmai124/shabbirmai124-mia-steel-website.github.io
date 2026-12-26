@@ -16,6 +16,7 @@ import {
   FLASK_CUTOUT_IMG,
   PRODUCTS,
   getSafePromo,
+  syncActivePromos,
 } from './data/products';
 import type {
   BagItem,
@@ -24,6 +25,12 @@ import type {
   Product,
   SavedOrder,
 } from './data/products';
+import {
+  buildActivePromoRecord,
+  loadMarketingConfig,
+  saveMarketingConfig,
+} from './data/marketing';
+import type { MarketingConfig } from './data/marketing';
 import { CatalogSection } from './components/CatalogSection';
 import { WinningProductSection } from './components/WinningProductSection';
 import { ActivewearShowcase } from './components/ActivewearShowcase';
@@ -46,6 +53,7 @@ import { CounterfeitModal } from './components/CounterfeitModal';
 import { TrustCenterModal } from './components/TrustCenterModal';
 import type { TrustTab } from './components/TrustCenterModal';
 import { AccountModal } from './components/AccountModal';
+import { AdminMarketingModal } from './components/AdminMarketingModal';
 import { SiteFooter } from './components/SiteFooter';
 import {
   computeCartDigest,
@@ -65,14 +73,14 @@ const WISHLIST_STORAGE_KEY = 'mia_steel_wishlist_v1';
 const SESSION_IDLE_TIMEOUT_MS = 30 * 60 * 1000;
 
 const MARQUEE_ITEMS = [
-  'MIA STEEL Preview Storefront',
-  `${PRODUCTS.length} Catalog Pieces Across 11 Lines`,
+  'MIA STEEL Learning Demo',
+  `${PRODUCTS.length} Catalog Pieces Across 10 Lines`,
   '18/8 & 316L Target Material Specs',
   '30-Night Blanket Trial Policy',
-  '100% Honest Preview Disclosures',
-  'No Raw Payment Cards Collected',
+  'Demo Visa & Mastercard Sandbox',
+  'Admin-Only Discount Controls',
   'PBKDF2 Local Account Protection',
-  'Sample Reviews Clearly Labeled',
+  'Educational Project · Not a Real Store',
 ];
 
 const FLAGSHIP_FLASK =
@@ -270,6 +278,11 @@ export default function App() {
     email: string;
     joinedAt: string;
   } | null>(() => loadSessionUser());
+  const [marketingConfig, setMarketingConfig] = useState<MarketingConfig>(() => {
+    const loaded = loadMarketingConfig();
+    syncActivePromos(buildActivePromoRecord(loaded));
+    return loaded;
+  });
   const [appliedPromo, setAppliedPromo] = useState<string | null>(null);
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
   const [wishlistOpen, setWishlistOpen] = useState<boolean>(false);
@@ -277,6 +290,7 @@ export default function App() {
   const [trustOpen, setTrustOpen] = useState<boolean>(false);
   const [trustTab, setTrustTab] = useState<TrustTab>('security');
   const [accountOpen, setAccountOpen] = useState<boolean>(false);
+  const [adminOpen, setAdminOpen] = useState<boolean>(false);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [quickViewFinish, setQuickViewFinish] = useState<FinishId>('sage');
   const [quoteProduct, setQuoteProduct] = useState<Product | null>(null);
@@ -649,6 +663,7 @@ export default function App() {
     checkoutOpen ||
     trustOpen ||
     accountOpen ||
+    adminOpen ||
     counterfeitOpen ||
     quoteProduct !== null ||
     quickViewProduct !== null;
@@ -696,6 +711,7 @@ export default function App() {
         !checkoutOpen &&
         !trustOpen &&
         !accountOpen &&
+        !adminOpen &&
         !counterfeitOpen &&
         quoteProduct === null &&
         quickViewProduct === null
@@ -711,6 +727,7 @@ export default function App() {
     checkoutOpen,
     trustOpen,
     accountOpen,
+    adminOpen,
     counterfeitOpen,
     quoteProduct,
     quickViewProduct,
@@ -957,6 +974,16 @@ export default function App() {
     });
   };
 
+  const handleSaveMarketingConfig = (next: MarketingConfig) => {
+    setMarketingConfig(next);
+    saveMarketingConfig(next);
+    syncActivePromos(buildActivePromoRecord(next));
+    setShowBanner(next.bannerEnabled);
+    if (appliedPromo && !buildActivePromoRecord(next)[appliedPromo]) {
+      setAppliedPromo(null);
+    }
+  };
+
   const handleApplyPromo = (code: string | null) => {
     if (!code) {
       setAppliedPromo(null);
@@ -965,9 +992,16 @@ export default function App() {
     const cleaned = code.trim().toUpperCase().slice(0, 16);
     const def = getSafePromo(cleaned);
     if (!def) {
+      const sampleCodes = marketingConfig.promos
+        .filter((p) => p.active)
+        .slice(0, 3)
+        .map((p) => p.code)
+        .join(', ');
       return {
         ok: false,
-        message: 'Invalid code. Try FORGE10, MIA10, FIT15, or MIAVIP20.',
+        message: sampleCodes
+          ? `Invalid or paused code. Active codes include ${sampleCodes}.`
+          : 'No active promo codes right now.',
       };
     }
     setAppliedPromo(cleaned);
@@ -1037,7 +1071,6 @@ export default function App() {
               />
             </svg>
             <span className="brand-wordmark">MIA STEEL</span>
-            <span className="nav-verified-tag">Verified</span>
           </a>
 
           <nav className="header-nav" aria-label="Primary">
@@ -1209,13 +1242,27 @@ export default function App() {
       </header>
 
       <main>
-        {showBanner ? (
+        {showBanner && marketingConfig.bannerEnabled ? (
           <div className="promo-banner" role="region" aria-label="Store notice">
             <span>
-              Preview storefront · Illustrative pricing &amp; sample reviews ·
-              Try promo code{' '}
-              <span className="promo-banner-code">FORGE10</span> or{' '}
-              <span className="promo-banner-code">MIAVIP20</span>
+              {marketingConfig.bannerText}
+              {marketingConfig.bannerCode ? (
+                <>
+                  {' '}
+                  <span className="promo-banner-code">
+                    {marketingConfig.bannerCode}
+                  </span>
+                </>
+              ) : null}
+              {marketingConfig.bannerSecondaryCode ? (
+                <>
+                  {' '}
+                  or{' '}
+                  <span className="promo-banner-code">
+                    {marketingConfig.bannerSecondaryCode}
+                  </span>
+                </>
+              ) : null}
             </span>
             <button
               type="button"
@@ -1230,7 +1277,9 @@ export default function App() {
         {/* SECTION 1: Asymmetric Split Hero */}
         <section
           id="hero"
-          className={`hero${showBanner ? ' hero-has-banner' : ''}`}
+          className={`hero${
+            showBanner && marketingConfig.bannerEnabled ? ' hero-has-banner' : ''
+          }`}
         >
           <canvas
             ref={heroCanvasRef}
@@ -1902,6 +1951,7 @@ export default function App() {
         onSelectCategory={setActiveCategory}
         onScrollTo={scrollToSection}
         onOpenTrustCenter={handleOpenTrustCenter}
+        onOpenAdmin={() => setAdminOpen(true)}
         onReportCounterfeit={() => handleOpenCounterfeit('')}
         onNotify={notify}
       />
@@ -1982,6 +2032,9 @@ export default function App() {
         open={checkoutOpen && bag.length > 0}
         bag={bag}
         appliedPromo={appliedPromo}
+        demoCardsEnabled={marketingConfig.demoCardsEnabled}
+        demoCardVisaEnabled={marketingConfig.demoCardVisaEnabled}
+        demoCardMastercardEnabled={marketingConfig.demoCardMastercardEnabled}
         onClose={() => setCheckoutOpen(false)}
         onCompleteOrder={handleCompleteOrder}
       />
@@ -2007,6 +2060,15 @@ export default function App() {
           setCurrentUser(null);
           notify('Signed out safely.');
         }}
+      />
+
+      {/* Owner-Only Admin Marketing & Discount Controls */}
+      <AdminMarketingModal
+        open={adminOpen}
+        config={marketingConfig}
+        onClose={() => setAdminOpen(false)}
+        onSaveConfig={handleSaveMarketingConfig}
+        onNotify={notify}
       />
 
       {toastMsg ? (

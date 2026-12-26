@@ -1,6 +1,6 @@
 {
   "name": "MIA STEEL",
-  "description": "MIA STEEL — Interactive insulated stainless steel flask landing page with shaded WebGL2 alpine terrain, pinned multi-angle showcase, thermal comparison slider, CAD cutaway schematic, and finish configurator. Built as a static site for free GitHub Pages hosting.",
+  "description": "MIA STEEL — Educational demo storefront featuring 323 products across 10 lines (drinkware, activewear, blanket hoodies, desk tech, recovery, kitchenware, appliances, architectural doors, and accessories), admin-only marketing controls, and demo Visa/Mastercard checkout. Not a real store.",
   "requestFramePermissions": [],
   "majorCapabilities": []
 }

@@ -1,38 +1,47 @@
 # MIA STEEL
 
-> Built for altitude.
+> Built for altitude. Crafted for everyday utility. *(Educational Learning Storefront)*
 
-An interactive product landing page for the **MIA STEEL** insulated stainless steel flask. Built with **React 19, TypeScript, WebGL2, GSAP, Lenis, and Vite**, designed as a fast, zero-backend static site ready for free hosting on **GitHub Pages**.
+An interactive multi-category e-commerce storefront demo featuring **323 products across 10 divisions**, editorial showcase chapters, a redesigned side-by-side product detail modal, an **owner-only Admin Marketing Studio**, and a **sandbox Demo Visa & Mastercard checkout** — built with **React 19, TypeScript, WebGL2, GSAP, Lenis, and Vite** with zero backend required.
 
-**Live Site:** [https://shabbirmai124.github.io/shabbirmai124-mia-steel-website.github.io/](https://shabbirmai124.github.io/shabbirmai124-mia-steel-website.github.io/)  
-**Repository:** [https://github.com/shabbirmai124/shabbirmai124-mia-steel-website.github.io](https://github.com/shabbirmai124/shabbirmai124-mia-steel-website.github.io)
+## Live Hosting Links
 
----
-
-## Features
-
-- **Shaded WebGL2 Alpine Hero** — Custom procedural WebGL2 terrain shader paired with interactive pointer tilt, contact shadows, and quick finish switching.
-- **Pinned Multi-Angle Showcase** — Scroll-scrubbed 4-stage editorial gallery powered by GSAP `ScrollTrigger` and smooth Lenis scrolling (`Alpine Sage Matte`, `Made for the Outside`, `Machined Steel Collar`, and `All-Day Carry`).
-- **Thermal Comparison Slider** — Accessible, draggable, and keyboard-navigable split view comparing 24-hour cold retention (`4°C`) and 12-hour heat retention (`85°C`) with segmented quick toggles.
-- **Editorial Craft Bento & CAD Cutaway** — Asymmetric 3-tile section featuring a live WebGL2 cutaway schematic canvas that updates dimensions dynamically for the selected bottle size.
-- **Finish & Size Configurator** — Interactive product selector with live pricing, weight, diameter, and height specs.
-- **Persistent Order Bag Drawer** — Slide-over cart drawer with quantity controls, free shipping progress (`$60` threshold, `$6` flat fee otherwise), simulated order confirmation reference, and `localStorage` persistence (`mia_steel_bag_v1`).
-- **Light & Dark Theme Toggle** — Defaults to light mode with instant `data-theme` switching, bundled local fonts (`DM Sans`, `DM Mono`), and reduced-motion respect.
+| Environment | URL |
+| :--- | :--- |
+| **GitHub Pages (Live Host)** | [https://shabbirmai124.github.io/shabbirmai124-mia-steel-website.github.io/](https://shabbirmai124.github.io/shabbirmai124-mia-steel-website.github.io/) |
+| **AI Studio Preview (Shared)** | [https://ais-pre-iuhx23l6e7yy3rkemk6in6-126873748428.asia-southeast1.run.app](https://ais-pre-iuhx23l6e7yy3rkemk6in6-126873748428.asia-southeast1.run.app) |
+| **Source Repository** | [https://github.com/shabbirmai124/shabbirmai124-mia-steel-website.github.io](https://github.com/shabbirmai124/shabbirmai124-mia-steel-website.github.io) |
 
 ---
 
-## Product Specifications
+## Key Features
 
-| Size | Price | Weight | Diameter | Height |
-| :--- | :--- | :--- | :--- | :--- |
-| **750 ml** | $42 | 440 g | 82 mm | 254 mm |
-| **950 ml** | $48 | 520 g | 88 mm | 278 mm |
-| **1.2 L** | $54 | 610 g | 94 mm | 302 mm |
+### Storefront & Product Experience
+- **WebGL2 Alpine Hero & CAD Cutaway** — Shaded procedural contour terrain, pointer-tilt hero flask, thermal split-comparison slider (`4°C` cold / `85°C` hot), and live WebGL2 cutaway schematic canvas.
+- **323-Product Master Catalog (10 Lines)** — Search, sort, category filter tabs, max-price slider, in-stock toggle, paginated Load More (`12` per page), finish swatches, wishlist saves, and Quick Add.
+  - Bottles & Hydration (`APEX-PURE Filtration Flask`, tumblers, jugs, UV bottles)
+  - Wearable Blanket Hoodies & Comfort Throws
+  - Performance Activewear Studio (seamless tops, leggings, shorts, outerwear, lifting gear)
+  - Lounge & Beauty
+  - Recovery & Modular Pods
+  - Kitchen & Damascus Knives
+  - Countertop Appliances & Cold Plunge
+  - Architectural Steel Doors & Smart Safes
+  - Desk & Tech Lab (CNC keyboards, mice, risers, stands, hubs, lightbars + **Build Your Desk** configurator)
+  - Luxury Accessories & Bundles
+- **Market-Researched Flagship (`APEX-PURE`)** — Modular filtration flask blueprint with refill 3-pack ecosystem, photo view toggle, honest repeat-rate benchmarks, and an interactive unit-economics planner.
+- **Redesigned Side-by-Side Product Detail Modal** — Anchored zoomable gallery, 4 quick specs, finish & variant pickers, `Specifications` / `Shipping & Care` / `Preview Note` tabs, related-item switcher, and a pinned **Add to Bag** bar on desktop and mobile.
+- **Dedicated About Us & Trust Center** — Craft pillars, roadmap timeline, transparency cards, policy center, sample serial verification lab, and counterfeit reporting modal.
+- **Light & Dark Theme** — Instant `data-theme` toggle using self-hosted `DM Sans` and `DM Mono` fonts with full `prefers-reduced-motion` support.
 
-**Available Finishes:**
-- **Alpine Sage** (`#48634B`) — Matte Powder Coat
-- **Basalt Black** (`#222624`) — Anodized Matte Coat
-- **Glacier Silver** (`#B4BDB8`) — Satin Brushed Steel
+### Checkout, Security & Admin Marketing Controls
+- **Persistent Cart Drawer & Wishlist** — Local `localStorage` persistence with catalog price re-verification, free standard shipping over `$75` (`$8` flat fee below, `$18` express, `$140` curbside freight for doors), undo remove, and promo codes (`FORGE10`, `MIA10`, `FIT15`, `WARM15`, `STEEL15`, `MIAVIP20`).
+- **Demo Visa & Mastercard Sandbox Checkout** — Step 2 offers clearly marked **non-editable test cards** (`Demo Visa ••4242` and `Demo Mastercard ••5555`) with zero raw card number, CVV, or expiry inputs collected. Confirming saves a local preview order with a SHA-256 tamper-check receipt hash.
+- **Owner-Only Admin Marketing Studio** — Accessible via **Admin Studio (Owner)** in the footer. Protected by an owner-chosen passphrase (no hardcoded default password), salted **PBKDF2-SHA256** (`150,000` iterations), a 5-attempt / 60-second lockout timer, and session lock. Controls:
+  - Create, pause/resume, and remove promo discount codes (`1%–50%`, min spend `$0–$10,000`)
+  - Toggle and edit the top announcement banner and highlighted promo codes
+  - Enable or disable the Demo Visa / Demo Mastercard sandbox cards at checkout
+- **Baseline Browser Hardening** — Content Security Policy & `nosniff` meta headers, `no-referrer` policy, strict input sanitization, zero `dangerouslySetInnerHTML` or hardcoded secrets, and timing-safe digest comparison.
 
 ---
 
@@ -41,11 +50,11 @@ An interactive product landing page for the **MIA STEEL** insulated stainless st
 | Layer | Technology |
 | :--- | :--- |
 | **UI Framework** | React 19 + TypeScript |
-| **Build Tool** | Vite 8 (`base: '/shabbirmai124-mia-steel-website.github.io/'`) |
+| **Build Tool** | Vite 8 (`base: './'` for portable relative hosting) |
 | **Graphics** | Native WebGL2 (`heroCanvas.ts`, `specsCanvas.ts`) |
 | **Animation & Scroll** | GSAP 3 (`ScrollTrigger`) + Lenis |
 | **Typography** | Self-hosted `DM Sans` & `DM Mono` (`.ttf`) |
-| **Hosting & CI/CD** | GitHub Pages + GitHub Actions |
+| **Hosting & CI/CD** | GitHub Pages + GitHub Actions (Node.js 24-native actions) |
 
 ---
 
@@ -53,32 +62,38 @@ An interactive product landing page for the **MIA STEEL** insulated stainless st
 
 ```text
 shabbirmai124-mia-steel-website.github.io/
-├── .github/workflows/deploy.yml   # Automated GitHub Pages build & deploy workflow
+├── .github/workflows/deploy.yml   # GitHub Pages workflow (Node 24, checkout@v6, deploy-pages@v5)
 ├── public/
 │   ├── .nojekyll                  # Disables Jekyll processing on GitHub Pages
-│   ├── favicon.svg                # Site icon
-│   └── assets/aistudio/           # Static public assets
+│   └── favicon.svg                # Site icon
 ├── src/
-│   ├── assets/fonts/              # Self-hosted DM Sans & DM Mono font files
-│   ├── styles/main.css            # Global design tokens, themes, and responsive layout
-│   ├── webgl/
-│   │   ├── heroCanvas.ts          # WebGL2 alpine contour terrain renderer
-│   │   └── specsCanvas.ts         # WebGL2 dynamic CAD cutaway schematic renderer
-│   ├── App.tsx                    # Main landing page, configurator, showcase & cart drawer
-│   ├── main.tsx                   # React root entry point
-│   └── vite-env.d.ts              # Vite TypeScript declarations
-├── index.html                     # HTML entry point & Open Graph metadata
+│   ├── assets/
+│   │   ├── fonts/                 # Self-hosted DM Sans & DM Mono fonts
+│   │   └── images/                # Bundled local product & editorial photography
+│   ├── components/                # Catalog, modals, Admin Studio, Demo Checkout, Footer, About, etc.
+│   ├── data/
+│   │   ├── products.ts            # Core 75 products, finishes, promo registry & shipping constants
+│   │   ├── expandedCatalog.ts     # 248 additional SKUs across 10 categories (323 total)
+│   │   └── marketing.ts           # Admin-managed banner, promo rules & demo card toggles
+│   ├── styles/
+│   │   ├── main.css               # Design tokens, dual themes, base typography & header
+│   │   └── store.css              # Storefront sections, modals, demo cards, admin & responsive rules
+│   ├── utils/security.ts          # PBKDF2-SHA256, sanitization, cart digest & receipt verification
+│   ├── webgl/                     # WebGL2 terrain & cutaway schematic renderers
+│   ├── App.tsx                    # App shell, state coordination & modals
+│   └── main.tsx                   # React root entry point
+├── index.html                     # CSP, nosniff, Open Graph & HTML entry
 ├── metadata.json                  # Project metadata
 ├── package.json                   # Dependencies and npm scripts
-├── tsconfig.json                  # Strict TypeScript configuration
-└── vite.config.ts                 # Vite build & dev server configuration
+├── tsconfig.json                  # Strict TypeScript config
+└── vite.config.ts                 # Vite build config (base: './')
 ```
 
 ---
 
 ## Local Development
 
-**Prerequisites:** [Node.js](https://nodejs.org/) 22+ (or 20+) and npm.
+**Prerequisites:** [Node.js](https://nodejs.org/) 24+ (or 22+) and npm.
 
 ```bash
 # 1. Clone the repository
@@ -92,7 +107,7 @@ npm install
 npm run dev
 ```
 
-### Available Scripts
+### Scripts
 
 | Command | Description |
 | :--- | :--- |
@@ -103,28 +118,33 @@ npm run dev
 
 ---
 
-## Hosting on GitHub Pages
+## Deploying to GitHub Pages (Conflict-Free Setup)
 
-This repository is pre-configured to build and publish automatically with **GitHub Actions** using `base: '/shabbirmai124-mia-steel-website.github.io/'` in `vite.config.ts`, a SHA-256-compatible `git clone` checkout step in `.github/workflows/deploy.yml`, and a `.nojekyll` marker so all styles, scripts, fonts, and icons load correctly on GitHub Pages.
+This repository uses `base: './'` in `vite.config.ts` so built assets resolve cleanly on GitHub Pages subpaths, custom domains, and preview hosts with zero path conflicts.
 
-### First-Time Setup
-
-1. Push your latest changes to the `main` branch on GitHub.
-2. Go to your repository on GitHub and open **Settings → Pages**.
-3. Under **Build and deployment → Source**, select **GitHub Actions**.
-4. Open the **Actions** tab to watch the **Deploy Vite site to Pages** workflow run (it clones the repo, sets up Node.js 22, installs dependencies, runs `npm run lint`, builds `dist/`, and deploys to GitHub Pages).
-5. Once complete, your site is live at:  
+1. Push your latest commits to the `main` branch.
+2. On GitHub, open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+3. The workflow `.github/workflows/deploy.yml` runs on **Node.js 24** with `actions/checkout@v6` (`ref: ${{ github.ref }}` to avoid stale commit SHA fetch errors), `actions/setup-node@v6`, `actions/configure-pages@v6`, `actions/upload-pages-artifact@v5`, and `actions/deploy-pages@v5`.
+4. After deployment succeeds, verify the site at:  
    **`https://shabbirmai124.github.io/shabbirmai124-mia-steel-website.github.io/`**
 
-You can also trigger a deployment manually anytime from **Actions → Deploy Vite site to Pages → Run workflow**.
-
 ### Troubleshooting
-
-- **Blank page or missing assets on GitHub Pages:** Ensure `vite.config.ts` keeps `base: '/shabbirmai124-mia-steel-website.github.io/'` (matching the repository name) and has only one `export default defineConfig(...)` block, and that **Settings → Pages → Source** is set to **GitHub Actions** (not "Deploy from a branch").
-- **Workflow fails during deployment:** Confirm **Settings → Actions → General → Workflow permissions** allows read/write or Pages token permissions, and that `main` matches your default branch name in `.github/workflows/deploy.yml`.
+- **GitHub Actions `couldn't find remote ref`:** Ensure your local changes are pushed to `main` and `.github/workflows/deploy.yml` keeps `ref: ${{ github.ref }}` on `actions/checkout@v6`.
+- **Blank page or missing images:** Keep `base: './'` in `vite.config.ts` and ensure **Settings → Pages → Source** is set to **GitHub Actions**.
+- **Admin Studio passphrase forgotten (local browser):** Clear the site's `localStorage` entry `mia_steel_admin_cred_v1` in browser DevTools to reset the local demo lock.
 
 ---
 
 ## License
 
 This project is licensed under the **Apache License 2.0**. See the [LICENSE](./LICENSE) file for full details.
+
+---
+
+## Educational & Learning Project Notice (Not a Real Website)
+
+**Important:** This website is built strictly for **educational, portfolio, and learning purposes**. It is **not a real commercial e-commerce business**.
+
+- All **323 products, prices, stock badges, reviews, ratings, serial codes, and unit-economics figures** are illustrative demo data.
+- The **Demo Visa (`•••• 4242`)** and **Demo Mastercard (`•••• 5555`)** checkout cards are **non-real sandbox displays** — no real card numbers, CVVs, or live charges are collected or processed.
+- User accounts, order receipts, promo codes, and the **Admin Marketing Studio** are stored locally inside your browser (`localStorage` / `sessionStorage`) to demonstrate frontend architecture and security patterns. Before launching a real online store, real authentication, admin authorization, payment processing, inventory, and discount validation must run on a secure backend server.

@@ -8,6 +8,7 @@ interface SiteFooterProps {
   onSelectCategory: (category: CategoryId) => void;
   onScrollTo: (e: ReactMouseEvent<HTMLAnchorElement>, sectionId: string) => void;
   onOpenTrustCenter: (tab: TrustTab) => void;
+  onOpenAdmin: () => void;
   onReportCounterfeit: () => void;
   onNotify: (msg: string) => void;
 }
@@ -18,6 +19,7 @@ export function SiteFooter({
   onSelectCategory,
   onScrollTo,
   onOpenTrustCenter,
+  onOpenAdmin,
   onReportCounterfeit,
   onNotify,
 }: SiteFooterProps) {
@@ -249,23 +251,41 @@ export function SiteFooter({
           <div className="footer-link-col">
             <h3 className="footer-col-title">Support</h3>
             <span className="footer-static-item">hello@miasteel.example</span>
-            <span className="footer-static-item">Demo / Preview Mode</span>
+            <span className="footer-static-item">Learning / Demo Mode</span>
             <span className="footer-static-item">No Live Payments</span>
-            <span className="footer-static-item">Code FORGE10 · 10% Off</span>
-            <span className="footer-static-item">Code MIAVIP20 · $250+</span>
+            <button
+              type="button"
+              className="footer-link-btn footer-admin-link"
+              onClick={onOpenAdmin}
+            >
+              Admin Studio (Owner)
+            </button>
           </div>
         </div>
 
         <div className="container footer-bottom-row">
-          <span>© 2026 MIA STEEL · Preview storefront with honest disclosures.</span>
-          <div className="payment-icon-row" aria-label="Supported payment methods when live">
-            <span>VISA</span>
-            <span>MASTERCARD</span>
-            <span>AMEX</span>
-            <span>PAYPAL</span>
-            <span>APPLE PAY</span>
-            <span>STRIPE</span>
+          <span>
+            © 2026 MIA STEEL · Educational learning project — not a real store.
+          </span>
+          <div className="payment-icon-row" aria-label="Demo card marks">
+            <span className="pay-chip pay-chip-visa">VISA · DEMO</span>
+            <span className="pay-chip pay-chip-mc">
+              <svg width="18" height="11" viewBox="0 0 36 22" aria-hidden="true">
+                <circle cx="13" cy="11" r="9" fill="#EB001B" />
+                <circle cx="23" cy="11" r="9" fill="#F79E1B" fillOpacity="0.88" />
+              </svg>
+              MASTERCARD · DEMO
+            </span>
+            <span>LEARNING ONLY</span>
           </div>
+        </div>
+
+        <div className="container footer-learning-notice" role="note">
+          <strong>Notice:</strong> This website is built strictly for
+          educational and learning purposes — it is not a real commercial store.
+          All products, prices, ratings, serial checks, promo discounts, demo
+          Visa/Mastercard cards, and admin controls run locally in your browser
+          with no real payments or shipments.
         </div>
       </footer>
     </>

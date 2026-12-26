@@ -198,14 +198,26 @@ export const PROMO_CODES: Record<
   MIAVIP20: { pct: 20, minSubtotal: 250, label: '20% VIP discount over $250' },
 };
 
+let activePromoOverrides: Record<
+  string,
+  { pct: number; minSubtotal: number; label: string }
+> | null = null;
+
+export function syncActivePromos(
+  promos: Record<string, { pct: number; minSubtotal: number; label: string }>
+): void {
+  activePromoOverrides = promos;
+}
+
 export function getSafePromo(
   code: string | null | undefined
 ): { pct: number; minSubtotal: number; label: string } | null {
   if (!code || typeof code !== 'string') return null;
   const cleaned = code.trim().toUpperCase();
   if (!/^[A-Z0-9]{3,16}$/.test(cleaned)) return null;
-  if (!Object.prototype.hasOwnProperty.call(PROMO_CODES, cleaned)) return null;
-  return PROMO_CODES[cleaned];
+  const source = activePromoOverrides ?? PROMO_CODES;
+  if (!Object.prototype.hasOwnProperty.call(source, cleaned)) return null;
+  return source[cleaned];
 }
 
 export const FREE_SHIPPING_THRESHOLD = 75;

@@ -7,7 +7,8 @@ interface ChapterItem {
 }
 
 const CHAPTERS: ChapterItem[] = [
-  { id: 'hero', num: '00', label: 'Flagship' },
+  { id: 'hero', num: '00', label: 'Hero' },
+  { id: 'winner', num: '★', label: 'APEX-PURE' },
   { id: 'catalog', num: '01', label: 'Catalog' },
   { id: 'activewear', num: '02', label: 'Activewear' },
   { id: 'blankets', num: '03', label: 'Blankets' },

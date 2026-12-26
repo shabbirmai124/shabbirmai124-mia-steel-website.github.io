@@ -1,14 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { FormEvent, RefObject } from 'react';
-import {
-  FINISH_META,
-  FLAT_SHIPPING_FEE,
-  FREE_SHIPPING_THRESHOLD,
-  FREIGHT_DELIVERY_FEE,
-  PROMO_CODES,
-  formatMoney,
-} from '../data/products';
+import { FINISH_META, formatMoney } from '../data/products';
 import type { BagItem, SavedOrder } from '../data/products';
+import {
+  verifyAndCalculateTotals,
+  verifyOrderReceipt,
+} from '../utils/security';
 
 interface CartDrawerProps {
   drawerRef: RefObject<HTMLElement | null>;
@@ -44,38 +41,40 @@ export function CartDrawer({
   const [promoMsg, setPromoMsg] = useState<{ text: string; ok: boolean } | null>(
     null
   );
+  const [verifyStates, setVerifyStates] = useState<
+    Record<string, 'verified' | 'tampered' | 'legacy'>
+  >({});
 
-  const totalQty = bag.reduce((sum, item) => sum + item.qty, 0);
-  const subtotal = bag.reduce((sum, item) => sum + item.price * item.qty, 0);
-  const hasFreight = bag.some((item) => item.isFreight);
+  useEffect(() => {
+    if (open && bag.length > 0) {
+      setView('bag');
+    }
+  }, [open, bag.length]);
 
-  const promoDef = appliedPromo ? PROMO_CODES[appliedPromo] : null;
-  const promoEligible =
-    promoDef && subtotal >= promoDef.minSubtotal ? promoDef : null;
-  const discount = promoEligible
-    ? Math.round((subtotal * promoEligible.pct) / 100)
-    : 0;
+  const totals = verifyAndCalculateTotals(bag, appliedPromo, 'standard');
+  const {
+    itemCount: totalQty,
+    subtotal,
+    hasFreight,
+    promoEligible,
+    promoPct,
+    promoMinSubtotal,
+    discount,
+    shipping: shippingCost,
+    remainingForFree,
+    total: orderTotal,
+  } = totals;
 
-  const shippingCost =
-    subtotal === 0
-      ? 0
-      : hasFreight
-      ? FREIGHT_DELIVERY_FEE
-      : subtotal - discount >= FREE_SHIPPING_THRESHOLD
-      ? 0
-      : FLAT_SHIPPING_FEE;
-
-  const remainingForFree = Math.max(
-    0,
-    FREE_SHIPPING_THRESHOLD - (subtotal - discount)
-  );
-  const orderTotal = Math.max(0, subtotal - discount + shippingCost);
+  const handleVerifyOrder = async (order: SavedOrder) => {
+    const result = await verifyOrderReceipt(order);
+    setVerifyStates((prev) => ({ ...prev, [order.orderRef]: result }));
+  };
 
   const handlePromoSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const cleaned = promoInput.trim().toUpperCase();
-    if (!cleaned) {
-      setPromoMsg({ text: 'Enter a promo code such as MIA10.', ok: false });
+    const cleaned = promoInput.trim().toUpperCase().slice(0, 16);
+    if (!cleaned || !/^[A-Z0-9]{3,16}$/.test(cleaned)) {
+      setPromoMsg({ text: 'Enter a valid code such as MIA10 or FIT15.', ok: false });
       return;
     }
     const res = onApplyPromo(cleaned);
@@ -172,26 +171,60 @@ export function CartDrawer({
                   <p>No completed orders yet.</p>
                 </div>
               ) : (
-                orders.map((order) => (
-                  <div key={order.orderRef} className="order-history-card">
-                    <div className="order-history-top">
-                      <span className="order-history-ref">{order.orderRef}</span>
-                      <span className="order-history-total">
-                        {formatMoney(order.total)}
-                      </span>
+                orders.map((order) => {
+                  const status = verifyStates[order.orderRef];
+                  return (
+                    <div key={order.orderRef} className="order-history-card">
+                      <div className="order-history-top">
+                        <span className="order-history-ref">{order.orderRef}</span>
+                        <span className="order-history-total">
+                          {formatMoney(order.total)}
+                        </span>
+                      </div>
+                      <p className="order-history-meta">
+                        {order.createdAt} · {order.items.length} item
+                        {order.items.length === 1 ? '' : 's'} ·{' '}
+                        {order.paymentMethod}
+                      </p>
+                      <p className="order-history-items">
+                        {order.items
+                          .map((i) => `${i.qty}× ${i.name}`)
+                          .join(', ')}
+                      </p>
+                      {order.receiptHash ? (
+                        <div className="order-verify-row">
+                          <span className="order-hash-short">
+                            SHA-256: {order.receiptHash.slice(0, 12)}…
+                          </span>
+                          <button
+                            type="button"
+                            className="verify-hash-btn"
+                            onClick={() => handleVerifyOrder(order)}
+                          >
+                            {status === 'verified'
+                              ? 'Verified'
+                              : status === 'tampered'
+                              ? 'Modified!'
+                              : 'Verify Hash'}
+                          </button>
+                        </div>
+                      ) : null}
+                      {status ? (
+                        <p
+                          className={`verify-status${
+                            status === 'verified' ? ' is-ok' : ' is-warn'
+                          }`}
+                        >
+                          {status === 'verified'
+                            ? 'Receipt matches original SHA-256 digest.'
+                            : status === 'tampered'
+                            ? 'Warning: Stored order fields no longer match hash.'
+                            : 'Earlier receipt saved without SHA-256 digest.'}
+                        </p>
+                      ) : null}
                     </div>
-                    <p className="order-history-meta">
-                      {order.createdAt} · {order.items.length} item
-                      {order.items.length === 1 ? '' : 's'} ·{' '}
-                      {order.paymentMethod}
-                    </p>
-                    <p className="order-history-items">
-                      {order.items
-                        .map((i) => `${i.qty}× ${i.name}`)
-                        .join(', ')}
-                    </p>
-                  </div>
-                ))
+                  );
+                })
               )}
             </div>
           ) : (
@@ -307,10 +340,11 @@ export function CartDrawer({
             <form className="promo-form" onSubmit={handlePromoSubmit}>
               <input
                 type="text"
+                maxLength={16}
                 className="promo-input"
-                placeholder="Promo code (MIA10)"
+                placeholder="Code (MIA10, FIT15)"
                 value={promoInput}
-                onChange={(e) => setPromoInput(e.target.value)}
+                onChange={(e) => setPromoInput(e.target.value.slice(0, 16))}
                 aria-label="Promo code"
               />
               <button type="submit" className="btn btn-ghost btn-sm">
@@ -322,8 +356,8 @@ export function CartDrawer({
                 <span>
                   {appliedPromo} applied
                   {promoEligible
-                    ? ` (−${promoEligible.pct}%)`
-                    : ` (needs $${promoDef?.minSubtotal}+)`}
+                    ? ` (−${promoPct}%)`
+                    : ` (needs $${promoMinSubtotal}+)`}
                 </span>
                 <button
                   type="button"

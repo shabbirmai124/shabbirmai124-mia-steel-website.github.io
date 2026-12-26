@@ -10,15 +10,50 @@ import pivotDoorImg from '../assets/images/product_steel_entry_door_179828355100
 import glassDoorImg from '../assets/images/product_steel_glass_door_1798283552378.jpg';
 import doubleDoorImg from '../assets/images/product_steel_french_door_1798283552734.jpg';
 import gatePanelImg from '../assets/images/product_steel_gate_panel_1798283552434.jpg';
+import hoodieBlanketImg from '../assets/images/product_wearable_hoodie_blanket_1798283825362.jpg';
+import merinoThrowImg from '../assets/images/product_merino_cashmere_throw_1798283827144.jpg';
+import weightedBlanketImg from '../assets/images/product_weighted_recovery_blanket_1798283828401.jpg';
+import campBlanketImg from '../assets/images/product_sherpa_camp_blanket_1798283826969.jpg';
+import compressionTeeImg from '../assets/images/product_compression_tee_1798284015233.jpg';
+import sculptLeggingsImg from '../assets/images/product_sculpt_leggings_1798284015022.jpg';
+import pumpHoodieImg from '../assets/images/product_pump_hoodie_1798284016575.jpg';
+import trainingShortsImg from '../assets/images/product_training_shorts_1798284015943.jpg';
+import massagerImg from '../assets/images/product_recovery_massager_1798284016278.jpg';
+import cabinLuggageImg from '../assets/images/product_cabin_luggage_1798284016328.jpg';
+import quencher40Img from '../assets/images/product_quencher_40oz_1798284251689.jpg';
+import adventureJugImg from '../assets/images/product_adventure_jug_64oz_1798284252427.jpg';
+import coffeeTumblerImg from '../assets/images/product_coffee_tumbler_20oz_1798284252749.jpg';
+import reversibleHoodieImg from '../assets/images/product_reversible_hoodie_1798284252996.jpg';
+import joggersImg from '../assets/images/product_performance_joggers_1798284253296.jpg';
+import sportsBraImg from '../assets/images/product_sports_bra_1798284253338.jpg';
+import gymDuffleImg from '../assets/images/product_gym_duffle_1798284268263.jpg';
+import liftingBeltImg from '../assets/images/product_lifting_belt_1798284268020.jpg';
+import steelWatchImg from '../assets/images/product_steel_watch_1798284268956.jpg';
+import steelSunglassesImg from '../assets/images/product_steel_sunglasses_1798284268767.jpg';
+import steelJewelryImg from '../assets/images/product_steel_jewelry_1798284268851.jpg';
+import accessoriesKitImg from '../assets/images/product_accessories_kit_1798284269343.jpg';
+import titaniumRingImg from '../assets/images/product_titanium_ring_1798284372080.jpg';
+import coldPlungeImg from '../assets/images/product_cold_plunge_1798284371700.jpg';
+import espressoMachineImg from '../assets/images/product_espresso_machine_1798284372294.jpg';
+import deskOrganizerImg from '../assets/images/product_desk_organizer_1798284372401.jpg';
 
-export type FinishId = 'sage' | 'basalt' | 'glacier';
+export type FinishId =
+  | 'sage'
+  | 'basalt'
+  | 'glacier'
+  | 'sand'
+  | 'slate'
+  | 'ember';
 
 export type CategoryId =
   | 'all'
-  | 'drinkware'
-  | 'utensils'
-  | 'electric'
-  | 'doors';
+  | 'bottles'
+  | 'hoodies'
+  | 'apparel'
+  | 'kitchen'
+  | 'appliances'
+  | 'doors'
+  | 'accessories';
 
 export interface ProductVariant {
   label: string;
@@ -36,6 +71,7 @@ export interface ProductSpec {
 export interface Product {
   id: string;
   sku: string;
+  serialCode: string;
   name: string;
   category: Exclude<CategoryId, 'all'>;
   categoryLabel: string;
@@ -86,6 +122,10 @@ export interface SavedOrder {
   shipping: number;
   total: number;
   items: BagItem[];
+  transactionId?: string;
+  idempotencyKey?: string;
+  receiptHash?: string;
+  hashAlgorithm?: 'SHA-256';
 }
 
 export const FINISH_META: Record<
@@ -99,14 +139,20 @@ export const FINISH_META: Record<
     dot: '#B4BDB8',
     coat: 'Satin Brushed Steel',
   },
+  sand: { name: 'Warm Sand', dot: '#C9BEA9', coat: 'Soft Mineral Matte' },
+  slate: { name: 'Storm Slate', dot: '#4E5D66', coat: 'Brushed Steel Tint' },
+  ember: { name: 'Clay Ember', dot: '#8D5B4C', coat: 'Mineral Oxide Finish' },
 };
 
 export const CATEGORY_TABS: { id: CategoryId; label: string }[] = [
-  { id: 'all', label: 'All Products' },
-  { id: 'drinkware', label: 'Drinkware' },
-  { id: 'utensils', label: 'Utensils & Cookware' },
-  { id: 'electric', label: 'Electric' },
-  { id: 'doors', label: 'Steel Doors' },
+  { id: 'all', label: 'All' },
+  { id: 'bottles', label: 'Bottles' },
+  { id: 'hoodies', label: 'Hoodies' },
+  { id: 'apparel', label: 'Apparel' },
+  { id: 'kitchen', label: 'Kitchen' },
+  { id: 'appliances', label: 'Appliances' },
+  { id: 'doors', label: 'Doors' },
+  { id: 'accessories', label: 'Accessories' },
 ];
 
 export const PROMO_CODES: Record<
@@ -114,8 +160,20 @@ export const PROMO_CODES: Record<
   { pct: number; minSubtotal: number; label: string }
 > = {
   MIA10: { pct: 10, minSubtotal: 0, label: '10% off your order' },
+  FIT15: { pct: 15, minSubtotal: 120, label: '15% off orders over $120' },
+  WARM15: { pct: 15, minSubtotal: 150, label: '15% off orders over $150' },
   STEEL15: { pct: 15, minSubtotal: 200, label: '15% off orders over $200' },
 };
+
+export function getSafePromo(
+  code: string | null | undefined
+): { pct: number; minSubtotal: number; label: string } | null {
+  if (!code || typeof code !== 'string') return null;
+  const cleaned = code.trim().toUpperCase();
+  if (!/^[A-Z0-9]{3,16}$/.test(cleaned)) return null;
+  if (!Object.prototype.hasOwnProperty.call(PROMO_CODES, cleaned)) return null;
+  return PROMO_CODES[cleaned];
+}
 
 export const FREE_SHIPPING_THRESHOLD = 75;
 export const FLAT_SHIPPING_FEE = 8;
@@ -126,13 +184,14 @@ export const FLASK_CUTOUT_IMG =
   'https://www.gstatic.com/aistudio/starter-apps/flask-applet/flask-order-cutout.webp';
 
 export const PRODUCTS: Product[] = [
-  // ── Drinkware ─────────────────────────────────────────────
+  // ── BOTTLES & TUMBLERS (7) ─────────────────────────────────
   {
     id: 'alpine-vacuum-flask',
     sku: 'MS-DRK-101',
+    serialCode: 'MIA-2026-DRK101-A9',
     name: 'Alpine Vacuum Flask',
-    category: 'drinkware',
-    categoryLabel: 'Drinkware',
+    category: 'bottles',
+    categoryLabel: 'Bottles',
     shortDesc: 'Double-wall 18/8 insulated bottle with machined leakproof lid.',
     description:
       'Engineered for ridge hikes and daily carry, our flagship vacuum-sealed bottle maintains ice-cold water for 24 hours and piping hot drinks for 12 hours with zero exterior condensation.',
@@ -142,12 +201,12 @@ export const PRODUCTS: Product[] = [
     imageAlt: 'MIA STEEL Alpine Vacuum Flask on dark architectural slate',
     isFlaskCutout: true,
     rating: 4.9,
-    reviewCount: 418,
+    reviewCount: 1418,
     badge: 'Flagship',
     inStock: true,
     leadTime: 'Ships in 24 hrs',
     warranty: 'Lifetime steel warranty',
-    finishes: ['sage', 'basalt', 'glacier'],
+    finishes: ['sage', 'basalt', 'glacier', 'sand', 'slate', 'ember'],
     defaultVariantIndex: 1,
     variants: [
       { label: '750 ml', price: 42, weight: '440 g', dimensions: '254 × Ø82 mm' },
@@ -155,49 +214,180 @@ export const PRODUCTS: Product[] = [
       { label: '1.2 L', price: 54, weight: '610 g', dimensions: '302 × Ø94 mm' },
     ],
     specs: [
-      { label: 'Steel Grade', value: '18/8 (304) Food-Grade' },
-      { label: 'Cold / Hot Retention', value: '24h cold · 12h hot' },
+      { label: 'Steel Grade', value: 'Certified 18/8 (304) Food-Grade' },
+      { label: 'Thermal Hold', value: '24h cold · 12h hot' },
       { label: 'Interior', value: 'Electropolished, BPA-free' },
       { label: 'Cap', value: 'Dual-threaded leakproof chug lid' },
     ],
   },
   {
-    id: 'river-insulated-tumbler',
+    id: 'quencher-40oz-tumbler',
     sku: 'MS-DRK-102',
-    name: 'River Insulated Tumbler',
-    category: 'drinkware',
-    categoryLabel: 'Drinkware',
-    shortDesc: 'Sweat-free outdoor tumbler built for hot pour-overs and cold brew.',
+    serialCode: 'MIA-2026-DRK102-Q4',
+    name: '40oz Quencher Handle Tumbler',
+    category: 'bottles',
+    categoryLabel: 'Bottles',
+    shortDesc: 'Cup-holder friendly insulated tumbler with ergonomic grip and steel straw.',
     description:
-      'Wide-mouth stainless steel tumbler with tapered base for cup holders and pack pockets. Powder-coated for confident wet-hand grip from early camp mornings to commutes.',
-    material: '18/8 Stainless Steel',
-    image:
-      'https://www.gstatic.com/aistudio/starter-apps/flask-applet/flask-showcase-river.webp',
-    imageAlt: 'MIA STEEL River Insulated Tumbler beside a mountain river',
-    rating: 4.8,
-    reviewCount: 192,
+      'Built for all-day hydration from studio desks to road trips. Triple-layer vacuum steel keeps iced drinks chilled up to 48 hours, with a tapered base engineered for every standard car cup holder and a comfort-grip powder-coated handle.',
+    material: '18/8 Recycled Steel',
+    image: quencher40Img,
+    imageAlt: 'Matte alpine sage 40oz insulated stainless steel quencher tumbler with handle and straw',
+    rating: 5.0,
+    reviewCount: 2840,
+    badge: 'Viral Hit',
     inStock: true,
     leadTime: 'Ships in 24 hrs',
     warranty: 'Lifetime steel warranty',
-    finishes: ['sage', 'basalt', 'glacier'],
+    finishes: ['sage', 'sand', 'basalt', 'glacier', 'slate', 'ember'],
     defaultVariantIndex: 0,
     variants: [
-      { label: '470 ml', price: 36, weight: '310 g', dimensions: '172 × Ø82 mm' },
-      { label: '600 ml', price: 44, weight: '365 g', dimensions: '198 × Ø84 mm' },
+      { label: '40 oz · 1.18 L', price: 46, weight: '635 g', dimensions: '275 × Ø100 mm' },
+      { label: '30 oz · 887 ml', price: 38, weight: '540 g', dimensions: '242 × Ø90 mm' },
+      { label: 'Duo Pack (2× 40oz)', price: 84, weight: '1.27 kg', dimensions: 'Includes 2 steel straws' },
     ],
     specs: [
-      { label: 'Steel Grade', value: '18/8 Double-Wall Vacuum' },
-      { label: 'Retention', value: '16h cold · 8h hot' },
-      { label: 'Base', value: 'Silicone anti-slip coaster ring' },
-      { label: 'Dishwasher Safe', value: 'Yes (top rack lid)' },
+      { label: 'Steel Grade', value: '90% recycled 18/8 stainless' },
+      { label: 'Iced Retention', value: '48h iced · 11h cold · 7h hot' },
+      { label: 'Lid System', value: '3-position splash-resistant swivel' },
+      { label: 'Dishwasher', value: 'Fully dishwasher safe' },
+    ],
+  },
+  {
+    id: 'travel-tumbler-30oz',
+    sku: 'MS-DRK-103',
+    serialCode: 'MIA-2026-DRK103-T3',
+    name: '30oz Travel Straw Tumbler',
+    category: 'bottles',
+    categoryLabel: 'Bottles',
+    shortDesc: 'Slim tapered travel tumbler built for daily commutes and flights.',
+    description:
+      'Designed to drop cleanly into vehicle consoles, gym machines, and backpack side sleeves. Powder-coated grip stays bone-dry outside while a flip-seal straw lid resists spills in motion.',
+    material: '18/8 Stainless Steel',
+    image:
+      'https://www.gstatic.com/aistudio/starter-apps/flask-applet/flask-showcase-river.webp',
+    imageAlt: 'MIA STEEL 30oz Travel Straw Tumbler beside alpine river',
+    rating: 4.9,
+    reviewCount: 792,
+    badge: 'Best Seller',
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: 'Lifetime steel warranty',
+    finishes: ['sage', 'basalt', 'glacier', 'sand', 'slate', 'ember'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: '30 oz · 887 ml', price: 38, weight: '490 g', dimensions: '234 × Ø88 mm' },
+      { label: '24 oz · 710 ml', price: 34, weight: '420 g', dimensions: '212 × Ø82 mm' },
+    ],
+    specs: [
+      { label: 'Insulation', value: 'Double-wall copper vacuum' },
+      { label: 'Cold / Hot', value: '30h iced · 9h cold · 6h hot' },
+      { label: 'Base', value: 'Quiet silicone anti-slip pad' },
+      { label: 'Fit', value: 'Universal cup-holder taper' },
+    ],
+  },
+  {
+    id: 'adventure-jug-64oz',
+    sku: 'MS-DRK-104',
+    serialCode: 'MIA-2026-DRK104-J6',
+    name: '64oz Adventure Flask Jug',
+    category: 'bottles',
+    categoryLabel: 'Bottles',
+    shortDesc: 'Heavy-duty half-gallon steel jug with hinged bail handle.',
+    description:
+      'Built for worksites, marathon gym sessions, and remote camp kitchens. Thick 18/8 outer armor and a wide ice-ready mouth maintain freezing cold hydration across two full days outdoors.',
+    material: 'Heavy-Gauge 18/8 Steel',
+    image: adventureJugImg,
+    imageAlt: 'Matte basalt black 64oz insulated stainless steel adventure jug with steel handle',
+    rating: 4.9,
+    reviewCount: 615,
+    badge: 'Expedition',
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: 'Lifetime steel warranty',
+    finishes: ['basalt', 'sage', 'slate', 'glacier'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: '64 oz · 1.9 L', price: 68, weight: '920 g', dimensions: '286 × Ø128 mm' },
+      { label: '128 oz · 3.8 L', price: 96, weight: '1.48 kg', dimensions: '342 × Ø156 mm' },
+    ],
+    specs: [
+      { label: 'Cold Hold', value: '72h iced · 36h cold' },
+      { label: 'Handle', value: 'Locking steel bail carry grip' },
+      { label: 'Pour Spout', value: 'Dual-stage twist spout + wide mouth' },
+      { label: 'Durability', value: 'Drop-tested matte armor coat' },
+    ],
+  },
+  {
+    id: 'coffee-tumbler-20oz',
+    sku: 'MS-DRK-105',
+    serialCode: 'MIA-2026-DRK105-C2',
+    name: '20oz Barista Coffee Tumbler',
+    category: 'bottles',
+    categoryLabel: 'Bottles',
+    shortDesc: 'Satin steel commuter mug engineered to preserve espresso aroma.',
+    description:
+      'Interior ceramic-grade electropolished stainless eliminates metallic aftertaste for pour-overs, flat whites, and iced matcha. One-hand flip lid locks leakproof inside laptop bags.',
+    material: '18/8 Steel · Flip Seal',
+    image: coffeeTumblerImg,
+    imageAlt: 'Brushed satin stainless steel 20oz insulated coffee tumbler with matte black lid',
+    rating: 4.9,
+    reviewCount: 534,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: 'Lifetime steel warranty',
+    finishes: ['glacier', 'basalt', 'sage', 'sand'],
+    defaultVariantIndex: 1,
+    variants: [
+      { label: '16 oz · 470 ml', price: 32, weight: '295 g', dimensions: '168 × Ø78 mm' },
+      { label: '20 oz · 590 ml', price: 36, weight: '340 g', dimensions: '192 × Ø82 mm' },
+    ],
+    specs: [
+      { label: 'Retention', value: '10h hot · 20h iced' },
+      { label: 'Taste Shield', value: 'Electropolished pure-flavor wall' },
+      { label: 'Lid', value: '360° leakproof travel latch' },
+      { label: 'Grip', value: 'Sweat-free brushed satin skin' },
+    ],
+  },
+  {
+    id: 'straw-lid-sports-bottle',
+    sku: 'MS-DRK-106',
+    serialCode: 'MIA-2026-DRK106-S8',
+    name: 'Wide-Mouth Sports Straw Bottle',
+    category: 'bottles',
+    categoryLabel: 'Bottles',
+    shortDesc: 'High-flow athletic straw bottle made for rapid mid-set hydration.',
+    description:
+      'Paired directly with our Performance Wear training drop. One-handed flip straw valve lets you hydrate quickly without breaking focus during heavy sets, cycling, or trail runs.',
+    material: '18/8 Stainless Steel',
+    image:
+      'https://www.gstatic.com/aistudio/starter-apps/flask-applet/flask-showcase-trail.webp',
+    imageAlt: 'MIA STEEL wide-mouth insulated sports bottle on granite boulder overlooking alpine trail',
+    rating: 4.8,
+    reviewCount: 410,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: 'Lifetime steel warranty',
+    finishes: ['sage', 'basalt', 'glacier', 'slate', 'ember'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: '32 oz · 950 ml', price: 40, weight: '465 g', dimensions: '260 × Ø90 mm' },
+      { label: '40 oz · 1.18 L', price: 46, weight: '535 g', dimensions: '286 × Ø92 mm' },
+    ],
+    specs: [
+      { label: 'Mouth', value: '58 mm easy-ice wide opening' },
+      { label: 'Flow Rate', value: 'High-flow removable bite valve' },
+      { label: 'Cold Hold', value: '28h cold · 12h hot' },
+      { label: 'Loop', value: 'Reinforced flexible carry strap' },
     ],
   },
   {
     id: 'summit-hot-thermos',
-    sku: 'MS-DRK-103',
+    sku: 'MS-DRK-107',
+    serialCode: 'MIA-2026-DRK107-H1',
     name: 'Summit Hot Thermos',
-    category: 'drinkware',
-    categoryLabel: 'Drinkware',
+    category: 'bottles',
+    categoryLabel: 'Bottles',
     shortDesc: 'Expedition high-volume thermos with twist-pour steel cup lid.',
     description:
       'Built for cold-weather climbs and long site days. Copper-lined vacuum insulation preserves boiling water temperature up to 18 hours with an insulated outer drinking cup.',
@@ -206,11 +396,11 @@ export const PRODUCTS: Product[] = [
       'https://www.gstatic.com/aistudio/starter-apps/flask-applet/flask-thermal-hot.webp',
     imageAlt: 'MIA STEEL Summit Hot Thermos in alpine sunrise light',
     rating: 4.9,
-    reviewCount: 127,
+    reviewCount: 327,
     inStock: true,
     leadTime: 'Ships in 24 hrs',
     warranty: 'Lifetime steel warranty',
-    finishes: ['sage', 'basalt', 'glacier'],
+    finishes: ['sage', 'basalt', 'glacier', 'ember'],
     defaultVariantIndex: 0,
     variants: [
       { label: '1.0 L', price: 58, weight: '620 g', dimensions: '295 × Ø90 mm' },
@@ -224,13 +414,509 @@ export const PRODUCTS: Product[] = [
     ],
   },
 
-  // ── Utensils & Cookware ───────────────────────────────────
+  // ── BLANKET HOODIES & LUXURY THROWS (7) ────────────────────
+  {
+    id: 'cloud-sherpa-wearable-blanket',
+    sku: 'MS-BLK-501',
+    serialCode: 'MIA-2026-BLK501-W1',
+    name: 'Oversized Sherpa Blanket Hoodie',
+    category: 'hoodies',
+    categoryLabel: 'Hoodies',
+    shortDesc: 'Viral Australian-style wearable blanket lined in cloud ivory sherpa.',
+    description:
+      'Inspired by the globally celebrated oversized wearable-blanket silhouette perfected in Australia. Cut with generous drape from 460 GSM brushed fleece outside and thick cruelty-free sherpa fleece inside, with ribbed storm cuffs and a deep kangaroo pocket.',
+    material: '460 GSM Fleece · Sherpa',
+    image: hoodieBlanketImg,
+    imageAlt: 'Oversized alpine sage wearable hooded blanket lined with ivory sherpa fleece',
+    rating: 5.0,
+    reviewCount: 1942,
+    badge: 'Trending',
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '30-night comfort trial',
+    finishes: ['sage', 'basalt', 'glacier', 'sand', 'slate', 'ember'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: 'Adult Oversized', price: 98, weight: '1.35 kg', dimensions: '98 × 105 cm drape' },
+      { label: 'Tall / Longline', price: 112, weight: '1.58 kg', dimensions: '115 × 108 cm drape' },
+      { label: 'Couples Duo Pack', price: 178, weight: '2.7 kg', dimensions: '2× Adult Oversized' },
+    ],
+    specs: [
+      { label: 'Exterior', value: 'Brushed 460 GSM anti-pill flannel' },
+      { label: 'Interior', value: 'Cruelty-free plush ivory sherpa' },
+      { label: 'Fit Range', value: 'One-size-fits-most (XS–4XL)' },
+      { label: 'Care', value: 'Cold gentle machine wash' },
+    ],
+  },
+  {
+    id: 'reversible-fleece-hoodie',
+    sku: 'MS-BLK-502',
+    serialCode: 'MIA-2026-BLK502-R2',
+    name: 'Reversible Fleece Blanket Hoodie',
+    category: 'hoodies',
+    categoryLabel: 'Hoodies',
+    shortDesc: 'Two-sided luxury wearable blanket switching between charcoal matte & cream sherpa.',
+    description:
+      'Flip between minimalist matte basalt fleece and full plush cream sherpa depending on your mood and climate. Reinforced double-stitched seams, oversized double-layer hood, and dual-access hand-warmer pockets.',
+    material: 'Dual-Face 480 GSM Fleece',
+    image: reversibleHoodieImg,
+    imageAlt: 'Folded oversized reversible basalt charcoal and cream sherpa fleece blanket hoodie on oak bench',
+    rating: 4.9,
+    reviewCount: 684,
+    badge: 'Best Seller',
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '30-night comfort trial',
+    finishes: ['basalt', 'sage', 'sand', 'slate', 'glacier', 'ember'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: 'Adult Reversible', price: 108, weight: '1.46 kg', dimensions: '100 × 106 cm drape' },
+      { label: 'Family 4-Pack', price: 368, weight: '5.8 kg', dimensions: 'Save $64 bundle' },
+    ],
+    specs: [
+      { label: 'Design', value: '100% reversible inside-out wear' },
+      { label: 'Warmth Rating', value: 'Sub-zero lounge certified' },
+      { label: 'Cuffs', value: 'Stay-up elastic knit rib' },
+      { label: 'Certification', value: 'OEKO-TEX Standard 100 safe dyes' },
+    ],
+  },
+  {
+    id: 'kids-blanket-hoodie',
+    sku: 'MS-BLK-503',
+    serialCode: 'MIA-2026-BLK503-K3',
+    name: 'Kids Cloud Blanket Hoodie',
+    category: 'hoodies',
+    categoryLabel: 'Hoodies',
+    shortDesc: 'Scaled-down ultra-soft sherpa blanket hoodie for ages 4–12.',
+    description:
+      'All the warmth and softness of our flagship adult wearable blanket, sized carefully for children with hypoallergenic dyes, zero scratchy tags, and easy tumble-dry durability built for movie nights and camping trips.',
+    material: 'Hypoallergenic Sherpa Fleece',
+    image: hoodieBlanketImg,
+    imageAlt: 'Soft oversized wearable blanket hoodie sized for kids',
+    rating: 4.9,
+    reviewCount: 412,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '30-night comfort trial',
+    finishes: ['sand', 'sage', 'slate', 'ember', 'basalt', 'glacier'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: 'Ages 4–7', price: 68, weight: '720 g', dimensions: '68 × 72 cm drape' },
+      { label: 'Ages 8–12', price: 74, weight: '860 g', dimensions: '78 × 82 cm drape' },
+    ],
+    specs: [
+      { label: 'Safety', value: 'OEKO-TEX hypoallergenic fabric' },
+      { label: 'Lining', value: 'Tag-free cloud sherpa interior' },
+      { label: 'Pocket', value: 'Reinforced wide snack pocket' },
+      { label: 'Care', value: 'Machine washable, colorfast' },
+    ],
+  },
+  {
+    id: 'hoodie-blanket-gift-set',
+    sku: 'MS-BLK-504',
+    serialCode: 'MIA-2026-BLK504-G4',
+    name: 'Hoodie Blanket Gift Box Set',
+    category: 'hoodies',
+    categoryLabel: 'Hoodies',
+    shortDesc: 'Wearable blanket hoodie + matching 40oz tumbler + woven gift tote.',
+    description:
+      'Our most-gifted launch bundle packaged inside a rigid mineral keepsake box with embossed authenticity card. Pairs the bestselling Cloud Sherpa Blanket Hoodie with a matching matte insulated tumbler and brushed steel straw kit.',
+    material: 'Sherpa Hoodie + 18/8 Steel',
+    image: reversibleHoodieImg,
+    imageAlt: 'MIA STEEL luxury wearable blanket hoodie gift box bundle',
+    rating: 5.0,
+    reviewCount: 528,
+    badge: 'Gift Set',
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '30-night comfort trial',
+    finishes: ['sage', 'sand', 'basalt', 'slate', 'ember', 'glacier'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: 'Solo Gift Box', price: 134, weight: '2.1 kg', dimensions: 'Hoodie + 40oz Tumbler' },
+      { label: 'Couples Luxury Box', price: 248, weight: '4.0 kg', dimensions: '2× Hoodies + 2× Tumblers' },
+    ],
+    specs: [
+      { label: 'Includes', value: 'Hoodie, tumbler, steel straw & card' },
+      { label: 'Packaging', value: 'Rigid recyclable matte gift box' },
+      { label: 'Authenticity', value: 'Laser-serialized certificate inside' },
+      { label: 'Savings', value: 'Save $28 vs separate pieces' },
+    ],
+  },
+  {
+    id: 'australian-merino-cashmere-throw',
+    sku: 'MS-BLK-505',
+    serialCode: 'MIA-2026-BLK505-M5',
+    name: 'Australian Merino & Cashmere Throw',
+    category: 'hoodies',
+    categoryLabel: 'Hoodies & Throws',
+    shortDesc: 'Heirloom herringbone weave spun from fine Australian merino and cashmere.',
+    description:
+      'Woven to executive hotel standards using 85% traceable 18.5-micron Australian merino wool and 15% combed cashmere. Naturally thermoregulating, odor-resistant, and finished with hand-twisted fringe edges.',
+    material: '85% Merino · 15% Cashmere',
+    image: merinoThrowImg,
+    imageAlt: 'Glacier silver and alpine sage Australian merino wool cashmere herringbone throw blanket',
+    rating: 5.0,
+    reviewCount: 284,
+    badge: 'Reserve',
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '5-year weave guarantee',
+    finishes: ['glacier', 'sage', 'sand', 'basalt', 'slate'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: 'Throw · 130×180 cm', price: 240, weight: '740 g', dimensions: '130 × 180 cm + fringe' },
+      { label: 'Grand · 150×200 cm', price: 295, weight: '960 g', dimensions: '150 × 200 cm + fringe' },
+      { label: 'Bed · 220×240 cm', price: 380, weight: '1.52 kg', dimensions: '220 × 240 cm + fringe' },
+    ],
+    specs: [
+      { label: 'Fiber Micron', value: '18.5 µm ultra-fine Australian merino' },
+      { label: 'Weight Rating', value: '320 GSM breathable four-season' },
+      { label: 'Edge Finish', value: 'Hand-twisted 8 cm woven fringe' },
+      { label: 'Origin', value: 'Ethically sourced traceable wool' },
+    ],
+  },
+  {
+    id: 'cooling-weighted-recovery-blanket',
+    sku: 'MS-BLK-506',
+    serialCode: 'MIA-2026-BLK506-W6',
+    name: 'Cooling Weighted Recovery Blanket',
+    category: 'hoodies',
+    categoryLabel: 'Hoodies & Throws',
+    shortDesc: 'Quilted bamboo-cotton shell with silent precision glass-bead chambers.',
+    description:
+      'Calibrated gentle pressure designed to quiet restless evenings and promote deeper recovery. Double-stitched 10 cm baffle pockets prevent shifting while breathable organic bamboo viscose keeps sleepers cool.',
+    material: 'Bamboo Cotton · Micro-Beads',
+    image: weightedBlanketImg,
+    imageAlt: 'Deep basalt charcoal quilted cooling weighted recovery blanket draped over an oak bench',
+    rating: 4.9,
+    reviewCount: 319,
+    badge: 'Sleep Lab',
+    inStock: true,
+    leadTime: 'Ships in 1–2 days',
+    warranty: '30-night comfort trial',
+    finishes: ['basalt', 'sage', 'glacier', 'slate'],
+    defaultVariantIndex: 1,
+    variants: [
+      { label: '6.8 kg · Single', price: 185, weight: '6.8 kg', dimensions: '122 × 183 cm' },
+      { label: '9.0 kg · Queen', price: 218, weight: '9.0 kg', dimensions: '152 × 203 cm' },
+      { label: '11.3 kg · King', price: 248, weight: '11.3 kg', dimensions: '180 × 210 cm' },
+    ],
+    specs: [
+      { label: 'Shell Material', value: '300-thread-count bamboo cotton' },
+      { label: 'Fill Core', value: 'Silent hypoallergenic micro-beads' },
+      { label: 'Baffle Grid', value: '10 × 10 cm reinforced box stitch' },
+      { label: 'Temperature', value: 'Moisture-wicking cool touch' },
+    ],
+  },
+  {
+    id: 'all-weather-sherpa-camp-blanket',
+    sku: 'MS-BLK-507',
+    serialCode: 'MIA-2026-BLK507-C7',
+    name: 'All-Weather Sherpa Camp Blanket',
+    category: 'hoodies',
+    categoryLabel: 'Hoodies & Throws',
+    shortDesc: 'Water-resistant ripstop shell paired with thick cream sherpa fleece.',
+    description:
+      'Built to travel alongside the MIA STEEL Flask from mountain ridges to backyard fire pits. One side shrugs off damp grass, wind, and embers; the reverse wraps you in warm plush sherpa fleece.',
+    material: 'DWR Ripstop · Sherpa Fleece',
+    image: campBlanketImg,
+    imageAlt: 'Rolled olive-sage waterproof quilted outdoor camp blanket with plush cream sherpa reverse',
+    rating: 4.8,
+    reviewCount: 176,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '3-year outdoor warranty',
+    finishes: ['sage', 'basalt', 'ember', 'sand'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: 'Trail · 140×190 cm', price: 128, weight: '1.15 kg', dimensions: '140 × 190 cm open' },
+      { label: 'Basecamp · 180×220 cm', price: 164, weight: '1.62 kg', dimensions: '180 × 220 cm open' },
+    ],
+    specs: [
+      { label: 'Weather Shell', value: 'DWR water-repellent ripstop' },
+      { label: 'Reverse Side', value: '380 GSM anti-pill ivory sherpa' },
+      { label: 'Carry System', value: 'Anodized buckle compression straps' },
+      { label: 'Pack Size', value: 'Ø18 × 36 cm rolled cylinder' },
+    ],
+  },
+
+  // ── ATHLETIC APPAREL & GYM GEAR (8) ────────────────────────
+  {
+    id: 'seamless-compression-tee',
+    sku: 'MS-FIT-601',
+    serialCode: 'MIA-2026-FIT601-C1',
+    name: 'Muscle Fit Compression Tee',
+    category: 'apparel',
+    categoryLabel: 'Apparel',
+    shortDesc: 'Sculpted seamless athletic knit tee with muscle-mapped ventilation.',
+    description:
+      'Engineered to compete with the world’s top direct-to-consumer gym apparel. High-compression nylon-elastane seamless knit contours cleanly across chest and shoulders with zero side-seam chafing and rapid sweat wicking.',
+    material: 'Seamless Nylon Knit',
+    image: compressionTeeImg,
+    imageAlt: 'Matte basalt charcoal seamless compression athletic training t-shirt on travertine plinth',
+    rating: 4.9,
+    reviewCount: 1814,
+    badge: 'Best Seller',
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '1-year stitch guarantee',
+    finishes: ['basalt', 'sage', 'glacier', 'slate', 'ember'],
+    defaultVariantIndex: 1,
+    variants: [
+      { label: 'Small', price: 48, weight: '165 g', dimensions: 'Chest 92 cm' },
+      { label: 'Medium', price: 48, weight: '180 g', dimensions: 'Chest 98 cm' },
+      { label: 'Large', price: 48, weight: '195 g', dimensions: 'Chest 106 cm' },
+      { label: 'XL', price: 48, weight: '210 g', dimensions: 'Chest 114 cm' },
+    ],
+    specs: [
+      { label: 'Fabric Blend', value: '82% Nylon · 18% Lycra Elastane' },
+      { label: 'Compression', value: 'Zone-mapped medium-high' },
+      { label: 'Treatment', value: 'Quick-dry antimicrobial finish' },
+      { label: 'Care', value: 'Cold gentle wash, hang dry' },
+    ],
+  },
+  {
+    id: 'high-waist-sculpt-leggings',
+    sku: 'MS-FIT-602',
+    serialCode: 'MIA-2026-FIT602-L2',
+    name: 'Seamless Sculpt Leggings',
+    category: 'apparel',
+    categoryLabel: 'Apparel',
+    shortDesc: 'Squat-proof ribbed seamless leggings with stay-put contoured waistband.',
+    description:
+      'Precision-knitted four-way stretch matte fabric built for strength training, Pilates, and travel. Double-layer high waistband stays anchored through deep squats with zero sheerness.',
+    material: 'Matte Ribbed Seamless',
+    image: sculptLeggingsImg,
+    imageAlt: 'Alpine sage high-waisted ribbed seamless athletic training leggings folded on limestone',
+    rating: 5.0,
+    reviewCount: 2138,
+    badge: 'Trending',
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '1-year stitch guarantee',
+    finishes: ['sage', 'basalt', 'sand', 'slate', 'ember'],
+    defaultVariantIndex: 1,
+    variants: [
+      { label: 'XS / 25"', price: 64, weight: '220 g', dimensions: 'Inseam 63.5 cm' },
+      { label: 'S / 26"', price: 64, weight: '235 g', dimensions: 'Inseam 66 cm' },
+      { label: 'M / 27"', price: 64, weight: '250 g', dimensions: 'Inseam 68.5 cm' },
+      { label: 'L / 28"', price: 64, weight: '268 g', dimensions: 'Inseam 71 cm' },
+    ],
+    specs: [
+      { label: 'Opacity', value: '100% squat-proof dense knit' },
+      { label: 'Waistband', value: 'Double-layer sculpted high rise' },
+      { label: 'Stretch', value: '360° recovery four-way knit' },
+      { label: 'Feel', value: 'Matte brushed second-skin touch' },
+    ],
+  },
+  {
+    id: 'heavyweight-pump-hoodie',
+    sku: 'MS-FIT-603',
+    serialCode: 'MIA-2026-FIT603-P3',
+    name: 'Heavyweight Training Hoodie',
+    category: 'apparel',
+    categoryLabel: 'Apparel',
+    shortDesc: '500 GSM acid-washed cotton fleece hoodie built for warm-ups and street.',
+    description:
+      'A structured heavyweight essential with dropped architectural shoulders, double-lined oversized hood, kangaroo pocket, and thick ribbed cuffs that hold their silhouette session after session.',
+    material: '500 GSM Loopback Cotton',
+    image: pumpHoodieImg,
+    imageAlt: 'Heavyweight washed basalt slate oversized cotton fleece athletic pump hoodie on oak bench',
+    rating: 4.9,
+    reviewCount: 947,
+    badge: 'Drop 01',
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '2-year durability warranty',
+    finishes: ['basalt', 'sage', 'sand', 'slate', 'glacier'],
+    defaultVariantIndex: 1,
+    variants: [
+      { label: 'Small', price: 88, weight: '820 g', dimensions: 'Boxy oversized fit' },
+      { label: 'Medium', price: 88, weight: '880 g', dimensions: 'Boxy oversized fit' },
+      { label: 'Large', price: 88, weight: '940 g', dimensions: 'Boxy oversized fit' },
+      { label: 'XL', price: 88, weight: '1.0 kg', dimensions: 'Boxy oversized fit' },
+    ],
+    specs: [
+      { label: 'Weight', value: '500 GSM combed organic cotton' },
+      { label: 'Hood', value: 'Double-layer self-fabric structure' },
+      { label: 'Dye Finish', value: 'Enzyme mineral pigment wash' },
+      { label: 'Fit', value: 'Dropped shoulder boxy athletic cut' },
+    ],
+  },
+  {
+    id: 'apex-training-shorts',
+    sku: 'MS-FIT-604',
+    serialCode: 'MIA-2026-FIT604-S4',
+    name: 'Apex 5" Training Shorts',
+    category: 'apparel',
+    categoryLabel: 'Apparel',
+    shortDesc: 'Featherweight 4-way stretch shorts with zip phone pocket and laser vents.',
+    description:
+      'Built for heavy squats, sprint intervals, and humid climates. Unrestrictive 5-inch split-hem cut crafted from matte recycled stretch woven cloth with bonded laser-cut ventilation.',
+    material: '4-Way Stretch Woven',
+    image: trainingShortsImg,
+    imageAlt: 'Matte obsidian-sage 5-inch technical training shorts with concealed zip pockets',
+    rating: 4.9,
+    reviewCount: 612,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '1-year stitch guarantee',
+    finishes: ['sage', 'basalt', 'slate'],
+    defaultVariantIndex: 1,
+    variants: [
+      { label: 'Small · 5"', price: 54, weight: '148 g', dimensions: 'Waist 74–78 cm' },
+      { label: 'Medium · 5"', price: 54, weight: '160 g', dimensions: 'Waist 80–84 cm' },
+      { label: 'Large · 5"', price: 54, weight: '172 g', dimensions: 'Waist 86–92 cm' },
+      { label: 'XL · 5"', price: 54, weight: '184 g', dimensions: 'Waist 94–100 cm' },
+    ],
+    specs: [
+      { label: 'Shell', value: '88% Recycled Poly · 12% Spandex' },
+      { label: 'Storage', value: 'Dual zip pockets + bounce-free liner' },
+      { label: 'Ventilation', value: 'Laser-perforated side hem panels' },
+      { label: 'Waistband', value: 'Flat-knit elastic + silicone drawcord' },
+    ],
+  },
+  {
+    id: 'performance-joggers',
+    sku: 'MS-FIT-605',
+    serialCode: 'MIA-2026-FIT605-J5',
+    name: 'Tapered Performance Joggers',
+    category: 'apparel',
+    categoryLabel: 'Apparel',
+    shortDesc: 'Tailored technical fleece joggers with weatherproof zip pockets.',
+    description:
+      'Bridges heavy gym training and effortless airport travel. Articulated knee darts prevent bagging while bonded zip pockets lock phone, keys, and passport cleanly against the thigh.',
+    material: 'Tech Stretch Interlock',
+    image: joggersImg,
+    imageAlt: 'Matte basalt black tapered technical athletic performance joggers on limestone',
+    rating: 4.9,
+    reviewCount: 744,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '1-year stitch guarantee',
+    finishes: ['basalt', 'sage', 'slate'],
+    defaultVariantIndex: 1,
+    variants: [
+      { label: 'Small', price: 78, weight: '410 g', dimensions: 'Inseam 73 cm' },
+      { label: 'Medium', price: 78, weight: '440 g', dimensions: 'Inseam 75 cm' },
+      { label: 'Large', price: 78, weight: '470 g', dimensions: 'Inseam 77 cm' },
+      { label: 'XL', price: 78, weight: '500 g', dimensions: 'Inseam 79 cm' },
+    ],
+    specs: [
+      { label: 'Fabric', value: '320 GSM breathable double-knit' },
+      { label: 'Pockets', value: 'Water-resistant matte sealed zips' },
+      { label: 'Ankle', value: 'Tapered soft ribbed cuff' },
+      { label: 'Stretch', value: '4-way articulated knee motion' },
+    ],
+  },
+  {
+    id: 'sculpt-sports-bra',
+    sku: 'MS-FIT-606',
+    serialCode: 'MIA-2026-FIT606-B6',
+    name: 'Seamless Sculpt Sports Bra',
+    category: 'apparel',
+    categoryLabel: 'Apparel',
+    shortDesc: 'Medium-high support ribbed racerback sports bra in matte knit.',
+    description:
+      'Matches our Seamless Sculpt Leggings colorway for colorway. Wide compressive underband eliminates ride-up during box jumps and HIIT while seamless racerback straps allow full shoulder range.',
+    material: 'Ribbed Seamless Knit',
+    image: sportsBraImg,
+    imageAlt: 'Alpine sage ribbed seamless athletic sports bra flat-laid on pale stone',
+    rating: 4.9,
+    reviewCount: 836,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '1-year stitch guarantee',
+    finishes: ['sage', 'basalt', 'sand', 'ember', 'slate'],
+    defaultVariantIndex: 1,
+    variants: [
+      { label: 'XS', price: 42, weight: '108 g', dimensions: 'Support: Medium–High' },
+      { label: 'S', price: 42, weight: '116 g', dimensions: 'Support: Medium–High' },
+      { label: 'M', price: 42, weight: '124 g', dimensions: 'Support: Medium–High' },
+      { label: 'L', price: 42, weight: '132 g', dimensions: 'Support: Medium–High' },
+    ],
+    specs: [
+      { label: 'Pads', value: 'Removable breathable molded cups' },
+      { label: 'Band', value: 'No-roll ribbed support hem' },
+      { label: 'Back', value: 'Ergonomic ventilated racerback' },
+      { label: 'Wicking', value: 'Hydro-wicking fast-dry yarns' },
+    ],
+  },
+  {
+    id: 'gym-duffle-bag',
+    sku: 'MS-FIT-607',
+    serialCode: 'MIA-2026-FIT607-D7',
+    name: 'Cordura Steel-Hardware Gym Duffle',
+    category: 'apparel',
+    categoryLabel: 'Apparel & Gear',
+    shortDesc: 'Weatherproof 40L training duffle with ventilated shoe tunnel and steel clasps.',
+    description:
+      'Built like architectural luggage for serious lifters and weekend trips. Ballistic matte Cordura shell resists rain and locker-room scuffs, fitted with custom brushed 304 steel buckles and a separate shoe chamber.',
+    material: 'Ballistic Cordura · 304 Steel',
+    image: gymDuffleImg,
+    imageAlt: 'Matte basalt black Cordura gym duffle bag with brushed steel hardware and sage strap',
+    rating: 5.0,
+    reviewCount: 419,
+    badge: 'Pro Gear',
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '5-year bag warranty',
+    finishes: ['basalt', 'sage', 'slate'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: '35 L · Daily Gym', price: 118, weight: '1.15 kg', dimensions: '50 × 26 × 26 cm' },
+      { label: '48 L · Weekender', price: 144, weight: '1.38 kg', dimensions: '58 × 30 × 28 cm' },
+    ],
+    specs: [
+      { label: 'Hardware', value: 'CNC brushed stainless G-hooks' },
+      { label: 'Compartments', value: 'Ventilated shoe pocket + laptop sleeve' },
+      { label: 'Shell', value: 'Waterproof 1000D matte Cordura' },
+      { label: 'Base', value: 'Reinforced wipe-clean rubber floor' },
+    ],
+  },
+  {
+    id: 'steel-lever-lifting-belt',
+    sku: 'MS-FIT-608',
+    serialCode: 'MIA-2026-FIT608-L8',
+    name: 'CNC Steel Lever Lifting Belt',
+    category: 'apparel',
+    categoryLabel: 'Apparel & Gear',
+    shortDesc: '10 mm full-grain leather belt with solid 304 stainless steel quick lever.',
+    description:
+      'Maximum intra-abdominal support for squats and deadlifts. Precision-milled brushed stainless steel lever snaps locked in one second and releases effortlessly between sets, backed by a lifetime buckle warranty.',
+    material: '10 mm Leather · 304 Steel Lever',
+    image: liftingBeltImg,
+    imageAlt: 'Matte charcoal leather weightlifting lever belt with brushed stainless steel lever buckle',
+    rating: 5.0,
+    reviewCount: 386,
+    inStock: true,
+    leadTime: 'Ships in 1–2 days',
+    warranty: 'Lifetime steel buckle warranty',
+    finishes: ['basalt', 'sage'],
+    defaultVariantIndex: 1,
+    variants: [
+      { label: 'Small · 65–80 cm', price: 128, weight: '1.12 kg', dimensions: '10 mm × 10 cm width' },
+      { label: 'Medium · 78–94 cm', price: 128, weight: '1.20 kg', dimensions: '10 mm × 10 cm width' },
+      { label: 'Large · 92–108 cm', price: 128, weight: '1.28 kg', dimensions: '10 mm × 10 cm width' },
+      { label: 'XL · 106–122 cm', price: 128, weight: '1.36 kg', dimensions: '10 mm × 10 cm width' },
+    ],
+    specs: [
+      { label: 'Buckle', value: 'Solid CNC-machined 304 stainless' },
+      { label: 'Thickness', value: '10 mm IPF-spec full-grain leather' },
+      { label: 'Stitching', value: 'Quad-row bonded nylon lockstitch' },
+      { label: 'Finish', value: 'Matte charcoal suede interior grip' },
+    ],
+  },
+
+  // ── KITCHEN & UTENSILS (4) ─────────────────────────────────
   {
     id: 'tri-ply-saucepan',
     sku: 'MS-UTN-201',
+    serialCode: 'MIA-2026-UTN201-P1',
     name: 'Tri-Ply Steel Saucepan',
-    category: 'utensils',
-    categoryLabel: 'Utensils & Cookware',
+    category: 'kitchen',
+    categoryLabel: 'Kitchen',
     shortDesc: 'Bonded 3-layer stainless saucepan with riveted stay-cool handle.',
     description:
       'Heavy-gauge 18/8 stainless steel wrapped around a responsive aluminum core for fast, even heating across induction, gas, and ceramic stovetops. Oven-safe to 260°C.',
@@ -238,7 +924,7 @@ export const PRODUCTS: Product[] = [
     image: saucepanImg,
     imageAlt: 'Brushed stainless steel tri-ply saucepan with fitted steel lid',
     rating: 4.9,
-    reviewCount: 164,
+    reviewCount: 264,
     badge: 'Best Seller',
     inStock: true,
     leadTime: 'Ships in 1–2 days',
@@ -260,9 +946,10 @@ export const PRODUCTS: Product[] = [
   {
     id: 'chef-cookware-set',
     sku: 'MS-UTN-202',
+    serialCode: 'MIA-2026-UTN202-C2',
     name: 'Chef 3-Piece Cookware Set',
-    category: 'utensils',
-    categoryLabel: 'Utensils & Cookware',
+    category: 'kitchen',
+    categoryLabel: 'Kitchen',
     shortDesc: 'Essential skillet, lidded stockpot, and etched mixing bowl trio.',
     description:
       'A disciplined stainless kitchen foundation crafted from thick brushed 18/8 steel. Flared rims, heavy rivets, and laser-etched interior volume marks built for decades of daily cooking.',
@@ -270,7 +957,7 @@ export const PRODUCTS: Product[] = [
     image: cookwareSetImg,
     imageAlt: 'Three-piece brushed stainless steel skillet, bowl, and stockpot set',
     rating: 4.9,
-    reviewCount: 93,
+    reviewCount: 193,
     badge: 'Value Set',
     inStock: true,
     leadTime: 'Ships in 2–3 days',
@@ -291,9 +978,10 @@ export const PRODUCTS: Product[] = [
   {
     id: 'insulated-tiffin-carrier',
     sku: 'MS-UTN-203',
+    serialCode: 'MIA-2026-UTN203-T3',
     name: 'Insulated Tiffin Carrier',
-    category: 'utensils',
-    categoryLabel: 'Utensils & Cookware',
+    category: 'kitchen',
+    categoryLabel: 'Kitchen',
     shortDesc: 'Two-tier vacuum steel food carrier with leak-seal clasps.',
     description:
       'Keep meals hot or crisp for up to 6 hours without plastic containers. Brushed stainless cylinders lock tight with precision tension latches and an alpine sage woven carry strap.',
@@ -301,7 +989,7 @@ export const PRODUCTS: Product[] = [
     image: tiffinImg,
     imageAlt: 'Two-tier stainless steel insulated tiffin lunchbox with alpine sage lid',
     rating: 4.8,
-    reviewCount: 141,
+    reviewCount: 241,
     inStock: true,
     leadTime: 'Ships in 24 hrs',
     warranty: '10-year steel warranty',
@@ -321,9 +1009,10 @@ export const PRODUCTS: Product[] = [
   {
     id: 'forged-utensil-set',
     sku: 'MS-UTN-204',
+    serialCode: 'MIA-2026-UTN204-F4',
     name: 'Forged 7-Piece Utensil Set',
-    category: 'utensils',
-    categoryLabel: 'Utensils & Cookware',
+    category: 'kitchen',
+    categoryLabel: 'Kitchen',
     shortDesc: 'Full-tang ladle, spatula, tongs, whisk, server, spoon, and fork.',
     description:
       'Balanced, single-piece forged 18/8 steel kitchen tools with satin-brushed ergonomic handles that resist bending, warping, and rust in commercial or home kitchens.',
@@ -331,7 +1020,7 @@ export const PRODUCTS: Product[] = [
     image: utensilSetImg,
     imageAlt: 'Seven forged brushed stainless steel kitchen utensils arranged flat',
     rating: 4.9,
-    reviewCount: 215,
+    reviewCount: 315,
     inStock: true,
     leadTime: 'Ships in 24 hrs',
     warranty: '10-year steel warranty',
@@ -349,13 +1038,14 @@ export const PRODUCTS: Product[] = [
     ],
   },
 
-  // ── Electric Appliances ───────────────────────────────────
+  // ── ELECTRIC APPLIANCES & RECOVERY (5) ─────────────────────
   {
     id: 'gooseneck-electric-kettle',
     sku: 'MS-ELC-301',
+    serialCode: 'MIA-2026-ELC301-K1',
     name: 'Gooseneck Electric Kettle',
-    category: 'electric',
-    categoryLabel: 'Electric',
+    category: 'appliances',
+    categoryLabel: 'Appliances',
     shortDesc: 'Precision-pour stainless kettle with ±1°C variable warming base.',
     description:
       'Designed for balanced pour-over coffee and loose-leaf tea. A 1200W concealed heating element brings water to target temperature quickly, while the counterbalanced handle delivers laminar flow.',
@@ -363,7 +1053,7 @@ export const PRODUCTS: Product[] = [
     image: kettleImg,
     imageAlt: 'Brushed stainless steel electric gooseneck kettle on minimalist base',
     rating: 4.9,
-    reviewCount: 289,
+    reviewCount: 489,
     badge: 'New Release',
     inStock: true,
     leadTime: 'Ships in 1–2 days',
@@ -384,9 +1074,10 @@ export const PRODUCTS: Product[] = [
   {
     id: 'brushed-steel-toaster',
     sku: 'MS-ELC-302',
+    serialCode: 'MIA-2026-ELC302-T2',
     name: 'Brushed 2-Slice Toaster',
-    category: 'electric',
-    categoryLabel: 'Electric',
+    category: 'appliances',
+    categoryLabel: 'Appliances',
     shortDesc: 'Architectural stainless toaster with 6-stage dial and sage lever.',
     description:
       'Heavy brushed 18/8 housing engineered to eliminate flex and uneven heating. Extra-wide self-centering slots handle thick sourdough loaves, with dedicated defrost and reheat modes.',
@@ -394,7 +1085,7 @@ export const PRODUCTS: Product[] = [
     image: toasterImg,
     imageAlt: 'Brushed stainless steel 2-slice electric toaster with sage dial',
     rating: 4.8,
-    reviewCount: 152,
+    reviewCount: 252,
     inStock: true,
     leadTime: 'Ships in 1–2 days',
     warranty: '2-year electric warranty',
@@ -414,9 +1105,10 @@ export const PRODUCTS: Product[] = [
   {
     id: 'pro-countertop-blender',
     sku: 'MS-ELC-303',
+    serialCode: 'MIA-2026-ELC303-B3',
     name: 'Pro Countertop Blender',
-    category: 'electric',
-    categoryLabel: 'Electric',
+    category: 'appliances',
+    categoryLabel: 'Appliances',
     shortDesc: 'High-torque stainless motor base with thick borosilicate jar.',
     description:
       'Crushes ice, nuts, and whole produce with a 1400W brushless motor housed in a damped brushed steel chassis. Features hardened Japanese steel 6-wing blades and stepless rotary control.',
@@ -424,7 +1116,7 @@ export const PRODUCTS: Product[] = [
     image: blenderImg,
     imageAlt: 'Stainless steel countertop electric blender with glass pitcher',
     rating: 4.9,
-    reviewCount: 118,
+    reviewCount: 218,
     inStock: true,
     leadTime: 'Ships in 2–3 days',
     warranty: '2-year electric warranty',
@@ -444,9 +1136,10 @@ export const PRODUCTS: Product[] = [
   {
     id: 'electric-burr-grinder',
     sku: 'MS-ELC-304',
+    serialCode: 'MIA-2026-ELC304-G4',
     name: 'Electric Burr Grinder',
-    category: 'electric',
-    categoryLabel: 'Electric',
+    category: 'appliances',
+    categoryLabel: 'Appliances',
     shortDesc: '40-step stainless conical burr grinder for espresso to cold brew.',
     description:
       'Low-retention vertical chute and CNC-machined 40 mm stainless burrs ensure uniform particle sizing with minimal static. Knurled aluminum dial locks cleanly across 40 precision settings.',
@@ -454,7 +1147,7 @@ export const PRODUCTS: Product[] = [
     image: grinderImg,
     imageAlt: 'Brushed stainless steel electric burr coffee grinder with matte dial',
     rating: 4.9,
-    reviewCount: 204,
+    reviewCount: 304,
     inStock: true,
     leadTime: 'Ships in 1–2 days',
     warranty: '2-year electric warranty',
@@ -471,14 +1164,47 @@ export const PRODUCTS: Product[] = [
       { label: 'Hopper', value: '100 g single-dose sealed lid' },
     ],
   },
+  {
+    id: 'steel-percussion-massager',
+    sku: 'MS-ELC-305',
+    serialCode: 'MIA-2026-ELC305-M5',
+    name: 'Steel Percussion Massager Pro',
+    category: 'appliances',
+    categoryLabel: 'Appliances',
+    shortDesc: 'Brushed steel deep-tissue recovery gun with 14 mm amplitude.',
+    description:
+      'Industrial-grade athlete recovery forged in brushed stainless steel and damped matte basalt rubber. Delivers whisper-quiet high-torque percussion therapy up to 3,200 PPM.',
+    material: '304 Steel · Brushless Motor',
+    image: massagerImg,
+    imageAlt: 'Brushed stainless steel deep-tissue percussion massage gun with matte silicone attachments',
+    rating: 4.9,
+    reviewCount: 464,
+    badge: 'Recovery',
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '2-year electric warranty',
+    finishes: ['glacier', 'basalt'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: 'Pro · 14 mm', price: 249, power: '65 W · 4h USB-C battery', dimensions: '245 × 178 × 68 mm' },
+      { label: 'Studio Kit (+5 Heads)', price: 299, power: '75 W · Charging Dock', dimensions: 'Includes hard carry case' },
+    ],
+    specs: [
+      { label: 'Stroke Depth', value: '14 mm deep myofascial amplitude' },
+      { label: 'Speed Levels', value: '5 calibrated (1,800–3,200 PPM)' },
+      { label: 'Acoustic Output', value: '< 48 dB whisper brushless drive' },
+      { label: 'Battery', value: '240 min runtime · USB-C fast charge' },
+    ],
+  },
 
-  // ── Steel Design Doors ────────────────────────────────────
+  // ── MODERN STEEL DESIGN DOORS (4) ──────────────────────────
   {
     id: 'fluted-pivot-entry-door',
     sku: 'MS-DOR-401',
+    serialCode: 'MIA-2026-DOR401-P1',
     name: 'Fluted Pivot Entry Door',
     category: 'doors',
-    categoryLabel: 'Steel Doors',
+    categoryLabel: 'Doors',
     shortDesc: 'Architectural ribbed 304 steel & matte basalt pivot entrance door.',
     description:
       'Statement residential entrance engineered with vertical brushed stainless fluting, thermally broken steel core, concealed hydraulic pivot hinge, and multi-point deadbolt security.',
@@ -486,12 +1212,12 @@ export const PRODUCTS: Product[] = [
     image: pivotDoorImg,
     imageAlt: 'Modern fluted stainless steel and matte basalt black pivot entry door',
     rating: 5.0,
-    reviewCount: 38,
+    reviewCount: 68,
     badge: 'Architectural',
     inStock: true,
     leadTime: 'Made to order · 10–14 days',
     warranty: '15-year structural warranty',
-    finishes: ['basalt', 'glacier', 'sage'],
+    finishes: ['basalt', 'glacier', 'sage', 'slate'],
     defaultVariantIndex: 0,
     isFreight: true,
     variants: [
@@ -509,21 +1235,22 @@ export const PRODUCTS: Product[] = [
   {
     id: 'fluted-glass-interior-door',
     sku: 'MS-DOR-402',
-    name: 'Fluted Glass Interior Door',
+    serialCode: 'MIA-2026-DOR402-G2',
+    name: 'Fluted Glass Sliding Steel Door',
     category: 'doors',
-    categoryLabel: 'Steel Doors',
-    shortDesc: 'Slim-profile stainless frame door with vertical reeded glass.',
+    categoryLabel: 'Doors',
+    shortDesc: 'Slim-profile stainless frame door with vertical reeded privacy glass.',
     description:
       'Brings calm daylight between offices, kitchens, and hallways while preserving visual privacy. Welded slimline 304 steel stile with tempered laminated fluted architectural glass.',
     material: 'Brushed Steel · Fluted Glass',
     image: glassDoorImg,
     imageAlt: 'Slim brushed stainless steel frame interior door with fluted glass',
     rating: 4.9,
-    reviewCount: 64,
+    reviewCount: 94,
     inStock: true,
     leadTime: 'Ships in 7–10 days',
     warranty: '10-year frame warranty',
-    finishes: ['glacier', 'basalt'],
+    finishes: ['glacier', 'basalt', 'slate'],
     defaultVariantIndex: 0,
     isFreight: true,
     variants: [
@@ -541,9 +1268,10 @@ export const PRODUCTS: Product[] = [
   {
     id: 'double-security-entry-door',
     sku: 'MS-DOR-403',
+    serialCode: 'MIA-2026-DOR403-D3',
     name: 'Double Security Entry Door',
     category: 'doors',
-    categoryLabel: 'Steel Doors',
+    categoryLabel: 'Doors',
     shortDesc: 'Double-leaf brushed steel facade door with sage anodized inlay.',
     description:
       'Heavy-duty architectural double entrance combining laser-true geometric panel geometry, alpine sage anodized trim lines, reinforced internal steel ribs, and recessed pull bars.',
@@ -551,7 +1279,7 @@ export const PRODUCTS: Product[] = [
     image: doubleDoorImg,
     imageAlt: 'Double-leaf brushed stainless steel security entry door with sage inlay',
     rating: 5.0,
-    reviewCount: 29,
+    reviewCount: 49,
     badge: 'Flagship Door',
     inStock: true,
     leadTime: 'Made to order · 14–18 days',
@@ -574,9 +1302,10 @@ export const PRODUCTS: Product[] = [
   {
     id: 'slatted-courtyard-gate',
     sku: 'MS-DOR-404',
+    serialCode: 'MIA-2026-DOR404-G4',
     name: 'Slatted Courtyard Steel Gate',
     category: 'doors',
-    categoryLabel: 'Steel Doors',
+    categoryLabel: 'Doors',
     shortDesc: 'Horizontal powder-coated alpine sage slats with brushed steel ribs.',
     description:
       'Architectural outdoor gate designed for villa courtyards and side entries. Hot-dip galvanized stainless frame finished in UV-stable matte powder coat with heavy-duty stainless hinges.',
@@ -584,11 +1313,11 @@ export const PRODUCTS: Product[] = [
     image: gatePanelImg,
     imageAlt: 'Horizontal slatted alpine sage and brushed stainless steel courtyard gate',
     rating: 4.9,
-    reviewCount: 47,
+    reviewCount: 77,
     inStock: true,
     leadTime: 'Made to order · 10–14 days',
     warranty: '15-year exterior warranty',
-    finishes: ['sage', 'basalt', 'glacier'],
+    finishes: ['sage', 'basalt', 'glacier', 'ember'],
     defaultVariantIndex: 0,
     isFreight: true,
     variants: [
@@ -603,9 +1332,441 @@ export const PRODUCTS: Product[] = [
       { label: 'Automation', value: 'Ready for smart electric strike' },
     ],
   },
+
+  // ── LUXURY STEEL, TRAVEL & ACCESSORIES (6) ─────────────────
+  {
+    id: 'steel-chronograph-watch',
+    sku: 'MS-ACC-701',
+    serialCode: 'MIA-2026-ACC701-W1',
+    name: '316L Steel Chronograph Watch',
+    category: 'accessories',
+    categoryLabel: 'Accessories',
+    shortDesc: 'Integrated brushed steel bracelet watch with matte sage dial and sapphire crystal.',
+    description:
+      'Machined from solid surgical-grade 316L stainless steel with chamfered bezel edges, scratch-proof AR sapphire glass, and a Japanese meca-quartz chronograph movement rated to 100 m water resistance.',
+    material: '316L Steel · Sapphire Glass',
+    image: steelWatchImg,
+    imageAlt: 'Brushed 316L stainless steel chronograph wristwatch with matte alpine sage dial',
+    rating: 5.0,
+    reviewCount: 418,
+    badge: 'Limited',
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '5-year movement warranty',
+    finishes: ['sage', 'basalt', 'glacier', 'slate'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: '40 mm · Integrated', price: 340, weight: '138 g', dimensions: 'Ø40 × 10.2 mm case' },
+      { label: '38 mm · Midsize', price: 320, weight: '124 g', dimensions: 'Ø38 × 9.8 mm case' },
+    ],
+    specs: [
+      { label: 'Case & Link', value: 'Solid brushed 316L stainless' },
+      { label: 'Crystal', value: 'Flat anti-reflective sapphire' },
+      { label: 'Movement', value: 'Japanese sweep meca-quartz' },
+      { label: 'Water Rating', value: '10 ATM / 100 meters' },
+    ],
+  },
+  {
+    id: 'steel-polarized-sunglasses',
+    sku: 'MS-ACC-702',
+    serialCode: 'MIA-2026-ACC702-S2',
+    name: 'Titanium-Steel Polarized Sunglasses',
+    category: 'accessories',
+    categoryLabel: 'Accessories',
+    shortDesc: 'Ultra-light brushed steel navigator frames with UV400 polarized lenses.',
+    description:
+      'Precision-bent beta-titanium temples paired with a minimalist brushed stainless bridge for zero-pressure all-day wear. Optical-grade polarized nylon lenses cut glare cleanly on alpine snow and water.',
+    material: 'Brushed Steel · Polarized UV400',
+    image: steelSunglassesImg,
+    imageAlt: 'Slim brushed stainless steel and titanium sunglasses on travertine stone',
+    rating: 4.9,
+    reviewCount: 294,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '2-year frame warranty',
+    finishes: ['glacier', 'basalt', 'slate'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: 'Standard · 54 mm', price: 148, weight: '19 g', dimensions: '54–18–145 mm' },
+      { label: 'Wide · 57 mm', price: 158, weight: '21 g', dimensions: '57–19–148 mm' },
+    ],
+    specs: [
+      { label: 'Lenses', value: 'Category 3 polarized UV400' },
+      { label: 'Frame', value: 'Hypoallergenic brushed steel' },
+      { label: 'Hinges', value: 'Screwless tension flex hinges' },
+      { label: 'Includes', value: 'Hard felt case + microfiber cloth' },
+    ],
+  },
+  {
+    id: 'steel-cuff-signet-set',
+    sku: 'MS-ACC-703',
+    serialCode: 'MIA-2026-ACC703-J3',
+    name: '316L Steel Cuff & Signet Set',
+    category: 'accessories',
+    categoryLabel: 'Accessories',
+    shortDesc: 'Tarnish-proof surgical steel cuff bracelet and brushed flat signet ring.',
+    description:
+      'Swim, lift, and shower without removing your daily metal. Forged from nickel-safe 316L surgical stainless steel with a satin hand-brushed chamfer that never turns green or loses its tone.',
+    material: 'Surgical 316L Steel',
+    image: steelJewelryImg,
+    imageAlt: 'Minimalist brushed 316L surgical stainless steel open cuff bracelet and signet ring',
+    rating: 4.9,
+    reviewCount: 362,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: 'Lifetime finish warranty',
+    finishes: ['glacier', 'basalt', 'sand'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: 'Cuff + Signet Set', price: 94, weight: '42 g', dimensions: 'Ring US 9 · Adjustable cuff' },
+      { label: 'Cuff Only', price: 62, weight: '28 g', dimensions: '6 mm architectural width' },
+      { label: 'Signet Ring Only', price: 46, weight: '14 g', dimensions: 'Brushed 11 mm face' },
+    ],
+    specs: [
+      { label: 'Metal', value: 'Waterproof surgical 316L steel' },
+      { label: 'Allergy Safety', value: 'Hypoallergenic, zero tarnish' },
+      { label: 'Finish', value: 'Hand-brushed linear satin' },
+      { label: 'Packaging', value: 'Velvet-lined travel pouch' },
+    ],
+  },
+  {
+    id: 'brushed-aluminum-cabin-case',
+    sku: 'MS-TRV-704',
+    serialCode: 'MIA-2026-TRV704-C4',
+    name: 'Brushed Aluminum Carry-On',
+    category: 'accessories',
+    categoryLabel: 'Accessories & Travel',
+    shortDesc: 'Grooved aerospace-grade anodized aluminum spinner cabin suitcase.',
+    description:
+      'Engineered for global founders and frequent flyers who value permanent materials over polycarbonate plastic. Riveted aircraft-grade aluminum shell, dual TSA metal latches, and silent Japanese 360° wheels.',
+    material: 'Anodized Aluminum Alloy',
+    image: cabinLuggageImg,
+    imageAlt: 'Grooved brushed silver anodized aluminum carry-on cabin suitcase on concrete floor',
+    rating: 5.0,
+    reviewCount: 327,
+    badge: 'Iconic',
+    inStock: true,
+    leadTime: 'Ships in 1–2 days',
+    warranty: 'Lifetime shell warranty',
+    finishes: ['glacier', 'basalt', 'slate'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: 'Carry-On · 36 L', price: 690, weight: '4.1 kg', dimensions: '55 × 40 × 23 cm' },
+      { label: 'Carry-On Plus · 42 L', price: 760, weight: '4.4 kg', dimensions: '57 × 43 × 24 cm' },
+      { label: 'Check-In · 70 L', price: 940, weight: '5.6 kg', dimensions: '71 × 47 × 26 cm' },
+    ],
+    specs: [
+      { label: 'Shell', value: 'Grooved 6061 anodized aluminum' },
+      { label: 'Security', value: 'Dual TSA recessed metal latches' },
+      { label: 'Wheels', value: 'Whisper-quiet 360° dual spinners' },
+      { label: 'Handle', value: '4-stage telescopic matte alloy' },
+    ],
+  },
+  {
+    id: 'bottle-accessories-kit',
+    sku: 'MS-ACC-705',
+    serialCode: 'MIA-2026-ACC705-K5',
+    name: 'Silicone Boot, Lid & Care Kit',
+    category: 'accessories',
+    categoryLabel: 'Accessories',
+    shortDesc: 'Protective boot, spare leakproof lid, straw brush, and woven sleeve.',
+    description:
+      'Keep your MIA STEEL vessels pristine for decades. Includes a shock-absorbing matte silicone base boot, spare threaded chug cap, 304 steel straw cleaning brush, and quick-clip woven carry sleeve.',
+    material: 'Food-Grade Silicone · Steel',
+    image: accessoriesKitImg,
+    imageAlt: 'Bottle accessory kit with sage silicone boot, spare lid, cleaning brush, and woven carry sleeve',
+    rating: 4.9,
+    reviewCount: 540,
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '2-year accessory warranty',
+    finishes: ['sage', 'basalt', 'sand', 'slate', 'ember'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: 'Complete 4-Piece Kit', price: 29, weight: '165 g', dimensions: 'Fits 750 ml–1.2 L flasks' },
+      { label: 'Silicone Boot Only', price: 12, weight: '48 g', dimensions: 'Universal Ø82–90 mm' },
+      { label: 'Spare Chug Lid Only', price: 14, weight: '62 g', dimensions: 'Wide-mouth threaded seal' },
+    ],
+    specs: [
+      { label: 'Boot', value: 'Anti-dent BPA-free matte silicone' },
+      { label: 'Lid', value: 'Leakproof dual-thread gasket' },
+      { label: 'Brush', value: 'Stainless twisted wire + nylon' },
+      { label: 'Sleeve', value: 'Woven water-repellent carry pouch' },
+    ],
+  },
+  {
+    id: 'digital-gift-card',
+    sku: 'MS-ACC-706',
+    serialCode: 'MIA-2026-ACC706-G6',
+    name: 'Official Digital Gift Card',
+    category: 'accessories',
+    categoryLabel: 'Accessories',
+    shortDesc: 'Instant SHA-256 serialized e-gift voucher redeemable sitewide.',
+    description:
+      'Let them pick their exact colorway, bottle size, hoodie blanket, or activewear kit. Delivered electronically with an authenticated redemption code and zero expiration date.',
+    material: 'Instant Digital Delivery',
+    image: merinoThrowImg,
+    imageAlt: 'MIA STEEL digital gift card presentation over merino textile',
+    rating: 5.0,
+    reviewCount: 615,
+    badge: 'Instant',
+    inStock: true,
+    leadTime: 'Delivered in seconds',
+    warranty: 'Never expires',
+    finishes: ['sage', 'basalt'],
+    defaultVariantIndex: 1,
+    variants: [
+      { label: '$50 Value', price: 50 },
+      { label: '$100 Value', price: 100 },
+      { label: '$250 Value', price: 250 },
+      { label: '$500 Value', price: 500 },
+    ],
+    specs: [
+      { label: 'Redemption', value: 'Valid across all 45 products' },
+      { label: 'Security', value: 'Unique CSPRNG verification code' },
+      { label: 'Expiration', value: 'None — lifetime balance' },
+      { label: 'Support', value: 'Instant balance replacement' },
+    ],
+  },
+  {
+    id: 'titanium-smart-sleep-ring',
+    sku: 'MS-ACC-707',
+    serialCode: 'MIA-2026-ACC707-R7',
+    name: 'Titanium Smart Sleep Ring',
+    category: 'accessories',
+    categoryLabel: 'Wearables & Tech',
+    shortDesc: 'Featherweight Grade-5 titanium biometric ring tracking sleep, HRV, and recovery.',
+    description:
+      'Engineered for high performers who refuse bulky screen watches at night. Recessed optical sensors inside a hypoallergenic matte titanium shell track sleep stages, heart rate variability, readiness, and skin temperature for 7 days per charge.',
+    material: 'Grade-5 Brushed Titanium',
+    image: titaniumRingImg,
+    imageAlt: 'Brushed titanium smart sleep and fitness biometric ring on travertine stone',
+    rating: 5.0,
+    reviewCount: 1124,
+    badge: 'Top Demand',
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: '2-year electronics warranty',
+    finishes: ['glacier', 'basalt', 'sand', 'slate'],
+    defaultVariantIndex: 1,
+    variants: [
+      { label: 'US 8 · Sizing Kit Incl.', price: 298, weight: '3.8 g', dimensions: '7.8 × 2.5 mm profile' },
+      { label: 'US 9 · Sizing Kit Incl.', price: 298, weight: '4.1 g', dimensions: '7.8 × 2.5 mm profile' },
+      { label: 'US 10 · Sizing Kit Incl.', price: 298, weight: '4.4 g', dimensions: '7.8 × 2.5 mm profile' },
+      { label: 'US 11 · Sizing Kit Incl.', price: 298, weight: '4.7 g', dimensions: '7.8 × 2.5 mm profile' },
+    ],
+    specs: [
+      { label: 'Battery Life', value: '7 days continuous · 60 min charge' },
+      { label: 'Water Rating', value: '100 m / 10 ATM swim & sauna proof' },
+      { label: 'Subscription', value: 'Zero monthly fee — lifetime app' },
+      { label: 'Shell', value: 'PVD-hardened Grade-5 titanium' },
+    ],
+  },
+  {
+    id: 'executive-desk-organizer-kit',
+    sku: 'MS-ACC-708',
+    serialCode: 'MIA-2026-ACC708-D8',
+    name: 'Modular Aluminum Desk Kit',
+    category: 'accessories',
+    categoryLabel: 'Office & Travel',
+    shortDesc: 'CNC-milled tray, magnetic charging dock, RFID steel wallet, and knurled pen.',
+    description:
+      'Turns any workspace into an architectural command desk. Machined anodized aluminum trays nest magnetically beside a fast wireless stand, brushed steel bolt-action pen, and slim RFID-shielded card wallet.',
+    material: '6061 Aluminum · 304 Steel',
+    image: deskOrganizerImg,
+    imageAlt: 'Machined brushed aluminum and basalt executive desk organizer tray with phone stand, steel pen, and wallet',
+    rating: 4.9,
+    reviewCount: 486,
+    badge: 'Founder Pick',
+    inStock: true,
+    leadTime: 'Ships in 24 hrs',
+    warranty: 'Lifetime structural warranty',
+    finishes: ['glacier', 'basalt', 'sage'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: 'Full 4-Piece Desk Kit', price: 198, weight: '1.42 kg', dimensions: '310 × 210 × 22 mm' },
+      { label: 'RFID Wallet + Pen Duo', price: 88, weight: '115 g', dimensions: 'Slim pocket carry' },
+    ],
+    specs: [
+      { label: 'Machining', value: 'Solid billet 6061 anodized alloy' },
+      { label: 'Charging', value: '15W Qi2 magnetic tilt dock' },
+      { label: 'Wallet Shield', value: 'Blocks 13.56 MHz RFID skimming' },
+      { label: 'Base', value: 'Non-slip matte micro-suede floor' },
+    ],
+  },
+  {
+    id: 'steel-espresso-machine',
+    sku: 'MS-ELC-306',
+    serialCode: 'MIA-2026-ELC306-E6',
+    name: 'Studio Barista Espresso Machine',
+    category: 'appliances',
+    categoryLabel: 'Appliances',
+    shortDesc: 'Dual-boiler 304 stainless home espresso station with PID pressure gauge.',
+    description:
+      'Replaces daily cafe spend with cafe-grade extraction at home. Brushed marine-grade stainless chassis, commercial 58 mm portafilter, analog pressure dial accented in alpine sage, and dry micro-foam steam wand.',
+    material: '304 Steel · Brass Grouphead',
+    image: espressoMachineImg,
+    imageAlt: 'Compact brushed 304 stainless steel home espresso machine with alpine sage gauge and portafilter',
+    rating: 5.0,
+    reviewCount: 642,
+    badge: 'Flagship',
+    inStock: true,
+    leadTime: 'Ships in 2–3 days',
+    warranty: '3-year machine warranty',
+    finishes: ['glacier', 'sage', 'basalt'],
+    defaultVariantIndex: 0,
+    variants: [
+      { label: 'Single Boiler · PID', price: 790, power: '1450 W · 15 Bar Pump', dimensions: '280 × 245 × 340 mm' },
+      { label: 'Dual Boiler + Grinder', price: 940, power: '1750 W · 58 mm Pro', dimensions: 'Complete barista bundle' },
+    ],
+    specs: [
+      { label: 'Portafilter', value: '58 mm commercial stainless' },
+      { label: 'Temp Control', value: 'Digital PID ±0.5°C stability' },
+      { label: 'Warmup Time', value: 'Ready to pull in 180 seconds' },
+      { label: 'Reservoir', value: '2.2 L removable BPA-free tank' },
+    ],
+  },
+  {
+    id: 'architectural-cold-plunge',
+    sku: 'MS-ELC-307',
+    serialCode: 'MIA-2026-ELC307-P7',
+    name: 'Steel Cold Plunge Ice Bath',
+    category: 'appliances',
+    categoryLabel: 'Appliances & Recovery',
+    shortDesc: 'Insulated 304 stainless & matte basalt outdoor cold plunge recovery tub.',
+    description:
+      'Built for daily dopamine, inflammation control, and athlete recovery across home courtyards and boutique gyms. Double-wall insulated marine steel holds sub-4°C water with zero condensation, quick-drain valve, and optional thermal lid.',
+    material: '304 Marine Steel · Thermal Foam',
+    image: coldPlungeImg,
+    imageAlt: 'Cylindrical matte basalt and brushed stainless steel portable ice bath cold plunge tub',
+    rating: 5.0,
+    reviewCount: 284,
+    badge: 'Wellness Icon',
+    inStock: true,
+    leadTime: 'Freight · 5–8 days',
+    warranty: '10-year tub shell warranty',
+    finishes: ['basalt', 'glacier', 'sage'],
+    defaultVariantIndex: 0,
+    isFreight: true,
+    variants: [
+      { label: 'Standard · 360 L Tub', price: 1490, weight: '46 kg', dimensions: 'Ø95 × 78 cm' },
+      { label: 'Tub + Thermal Lid', price: 1680, weight: '54 kg', dimensions: 'Includes insulated steel cover' },
+    ],
+    specs: [
+      { label: 'Insulation', value: '50 mm high-density closed-cell foam' },
+      { label: 'Interior', value: 'Seamless welded sanitary 304 steel' },
+      { label: 'Drainage', value: 'Flush garden-hose quick valve' },
+      { label: 'Climate', value: 'Rated −15°C to +45°C outdoors' },
+    ],
+  },
 ];
 
+export const ACTIVEWEAR_PRODUCTS = PRODUCTS.filter((p) => p.category === 'apparel');
+export const BLANKET_PRODUCTS = PRODUCTS.filter((p) => p.category === 'hoodies');
 export const STEEL_DOOR_PRODUCTS = PRODUCTS.filter((p) => p.category === 'doors');
+
+export interface CustomerReview {
+  id: string;
+  author: string;
+  role: string;
+  location: string;
+  product: string;
+  rating: number;
+  verifiedSerial: string;
+  quote: string;
+}
+
+export const CUSTOMER_REVIEWS: CustomerReview[] = [
+  {
+    id: 'rev-1',
+    author: 'Callum Reid',
+    role: 'Residential Architect',
+    location: 'Melbourne, AU',
+    product: 'Fluted Pivot Entry Door',
+    verifiedSerial: 'MIA-2026-DOR401-P1',
+    rating: 5,
+    quote:
+      'We installed the 1200 mm fluted pivot door on a coastal renovation. The machining tolerances on the concealed hinge rival European millwork costing twice as much.',
+  },
+  {
+    id: 'rev-2',
+    author: 'Hannah Lindholm',
+    role: 'Product Designer',
+    location: 'Sydney, AU',
+    product: 'Oversized Sherpa Blanket Hoodie',
+    verifiedSerial: 'MIA-2026-BLK501-W1',
+    rating: 5,
+    quote:
+      'Heavier, cleaner, and far more refined than typical novelty hoodies. The alpine sage matte fleece looks intentional on the sofa and stays cloud-soft after six washes.',
+  },
+  {
+    id: 'rev-3',
+    author: 'Jordan Patel',
+    role: 'Strength Coach',
+    location: 'London, UK',
+    product: 'Muscle Fit Compression Tee',
+    verifiedSerial: 'MIA-2026-FIT601-C1',
+    rating: 5,
+    quote:
+      'Zero rolling, zero shoulder pinch, and holds shape even after daily washing. Easily matches flagship British gymwear labels at a cleaner architectural finish.',
+  },
+  {
+    id: 'rev-4',
+    author: 'Marcus Bennett',
+    role: 'Hospitality Director',
+    location: 'Auckland, NZ',
+    product: '40oz Quencher Handle Tumbler',
+    verifiedSerial: 'MIA-2026-DRK102-Q4',
+    rating: 5,
+    quote:
+      'Still had ice floating after two full days of studio site visits. Verified the engraved serial straight in the authenticity portal in five seconds.',
+  },
+];
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: 'faq-authenticity',
+    question: 'How do I verify my MIA STEEL product is 100% authentic?',
+    answer:
+      'Every product leaves our facility with a laser-etched serial code (format MIA-2026-XXXXXX-XX). Enter it inside our Authenticity Checker section above to confirm the exact SKU, steel/material certification, batch date, and SHA-256 verification digest.',
+  },
+  {
+    id: 'faq-shipping',
+    question: 'How fast do orders ship and what does freight cost?',
+    answer:
+      'Bottles, blanket hoodies, athletic apparel, kitchenware, appliances, and accessories ship within 24–48 hours with free standard shipping over $75. Architectural steel doors are crated to order in 7–18 days and delivered via scheduled curbside freight for a flat $140.',
+  },
+  {
+    id: 'faq-security',
+    question: 'How does MIA STEEL protect my account and transactions?',
+    answer:
+      'Every shopping cart and completed order receipt is sealed with Web Crypto SHA-256 digests to detect tampering. Prices and promo codes are recalculated strictly against the verified catalog, cryptographic random IDs prevent duplicate submissions, and raw payment card numbers are never stored in the browser.',
+  },
+  {
+    id: 'faq-blanket-trial',
+    question: 'How does the 30-night comfort trial on blanket hoodies work?',
+    answer:
+      'Sleep, lounge, or travel with our Oversized Sherpa Blanket Hoodie, Reversible Hoodie, or Weighted Blanket for 30 nights. If it is not the most comfortable piece you own, return it cleanly for a full refund or colorway exchange.',
+  },
+  {
+    id: 'faq-steel-warranty',
+    question: 'What warranty covers bottles, watches, apparel, and steel doors?',
+    answer:
+      'Vacuum flasks, tumblers, aluminum carry-ons, and lever buckles carry lifetime structural warranties. Steel doors carry 10–15 years, cookware 10 years, watches 5 years, appliances 2 years, and athletic apparel a 1-year stitch guarantee.',
+  },
+  {
+    id: 'faq-promo',
+    question: 'Do you offer bundle discounts or promo codes?',
+    answer:
+      'Use code MIA10 for 10% off any order, FIT15 for 15% off orders over $120, WARM15 for 15% off orders over $150, or STEEL15 for 15% off orders over $200.',
+  },
+];
 
 export function formatMoney(amount: number): string {
   return `$${amount.toLocaleString('en-US', {

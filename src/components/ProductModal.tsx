@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import type { PointerEvent as ReactPointerEvent } from 'react';
 import { FINISH_META, FLASK_CUTOUT_IMG, formatMoney } from '../data/products';
 import type { FinishId, Product } from '../data/products';
 
@@ -23,6 +24,11 @@ export function ProductModal({
   const [finish, setFinish] = useState<FinishId>(initialFinish);
   const [variantIdx, setVariantIdx] = useState<number>(0);
   const [qty, setQty] = useState<number>(1);
+  const [zoomed, setZoomed] = useState<boolean>(false);
+  const [zoomOrigin, setZoomOrigin] = useState<{ x: number; y: number }>({
+    x: 50,
+    y: 50,
+  });
 
   useEffect(() => {
     if (!product) return;
@@ -33,6 +39,7 @@ export function ProductModal({
     );
     setVariantIdx(product.defaultVariantIndex);
     setQty(1);
+    setZoomed(false);
   }, [product, initialFinish]);
 
   useEffect(() => {
@@ -48,6 +55,16 @@ export function ProductModal({
 
   const variant = product.variants[variantIdx] ?? product.variants[0];
   const lineTotal = variant.price * qty;
+
+  const handleZoomMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (!zoomed) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    setZoomOrigin({
+      x: Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100)),
+      y: Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100)),
+    });
+  };
 
   return (
     <div
@@ -97,7 +114,21 @@ export function ProductModal({
         </button>
 
         <div className="product-modal-grid">
-          <div className="product-modal-media">
+          <div
+            className={`product-modal-media${zoomed ? ' is-zoomed' : ''}`}
+            onClick={() => setZoomed((z) => !z)}
+            onPointerMove={handleZoomMove}
+            onPointerLeave={() => setZoomed(false)}
+            role="button"
+            tabIndex={0}
+            aria-label={zoomed ? 'Reset image zoom' : 'Zoom product image'}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setZoomed((z) => !z);
+              }
+            }}
+          >
             {product.isFlaskCutout ? (
               <div
                 className="flask-media-frame is-order"
@@ -118,9 +149,16 @@ export function ProductModal({
                 src={product.image}
                 alt={product.imageAlt}
                 className="product-modal-img"
+                style={{
+                  transform: zoomed ? 'scale(1.85)' : 'scale(1)',
+                  transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
+                }}
                 referrerPolicy="no-referrer"
               />
             )}
+            <span className="modal-zoom-hint">
+              {zoomed ? 'Click to reset zoom' : 'Click image to zoom'}
+            </span>
           </div>
 
           <div className="product-modal-body">
@@ -174,7 +212,11 @@ export function ProductModal({
               <span className="config-label">
                 {product.category === 'doors'
                   ? 'Door Size'
-                  : product.category === 'electric'
+                  : product.category === 'apparel'
+                  ? 'Apparel Size'
+                  : product.category === 'hoodies'
+                  ? 'Size & Pack'
+                  : product.category === 'appliances'
                   ? 'Capacity & Power'
                   : 'Size / Configuration'}
               </span>
@@ -196,6 +238,10 @@ export function ProductModal({
             </div>
 
             <div className="spec-list modal-spec-list">
+              <div className="spec-row">
+                <span className="spec-key">Authenticity Serial</span>
+                <span className="spec-val spec-mono">{product.serialCode}</span>
+              </div>
               {variant.dimensions ? (
                 <div className="spec-row">
                   <span className="spec-key">Dimensions</span>

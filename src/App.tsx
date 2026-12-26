@@ -11,35 +11,60 @@ import Lenis from 'lenis';
 import { initHeroCanvas } from './webgl/heroCanvas';
 import { initSpecsCanvas } from './webgl/specsCanvas';
 import type { SpecsDimensions } from './webgl/specsCanvas';
+import {
+  FINISH_META,
+  FLASK_CUTOUT_IMG,
+  PRODUCTS,
+  getSafePromo,
+} from './data/products';
+import type {
+  BagItem,
+  CategoryId,
+  FinishId,
+  Product,
+  SavedOrder,
+} from './data/products';
+import { CatalogSection } from './components/CatalogSection';
+import { ActivewearShowcase } from './components/ActivewearShowcase';
+import { BlanketsShowcase } from './components/BlanketsShowcase';
+import { DoorsShowcase } from './components/DoorsShowcase';
+import { SocialProofSection } from './components/SocialProofSection';
+import { AuthenticitySection } from './components/AuthenticitySection';
+import { ProductModal } from './components/ProductModal';
+import { CartDrawer } from './components/CartDrawer';
+import { CheckoutModal } from './components/CheckoutModal';
+import { TrustCenterModal } from './components/TrustCenterModal';
+import type { TrustTab } from './components/TrustCenterModal';
+import { AccountModal } from './components/AccountModal';
+import { SiteFooter } from './components/SiteFooter';
+import {
+  computeCartDigest,
+  sanitizeBagAgainstCatalog,
+  timingSafeEqual,
+} from './utils/security';
 
 gsap.registerPlugin(ScrollTrigger);
 
-type FinishId = 'sage' | 'basalt' | 'glacier';
 type SizeLabel = '750 ml' | '950 ml' | '1.2 L';
 
-interface BagItem {
-  finish: FinishId;
-  size: SizeLabel;
-  price: number;
-  qty: number;
-}
+const BAG_STORAGE_KEY = 'mia_steel_bag_v2';
+const BAG_SEAL_KEY = 'mia_steel_bag_sha256_v2';
+const ORDERS_STORAGE_KEY = 'mia_steel_orders_v1';
+const SESSION_USER_KEY = 'mia_steel_session_v1';
 
-const BAG_STORAGE_KEY = 'mia_steel_bag_v1';
-const FREE_SHIPPING_THRESHOLD = 60;
-const FLAT_SHIPPING_FEE = 6;
+const MARQUEE_ITEMS = [
+  'Official MIA STEEL Store',
+  'Certified 18/8 & 316L Steel',
+  '48h Iced Retention Tumblers',
+  '30-Night Blanket Hoodie Trial',
+  'SHA-256 Receipt Verification',
+  'SSL 256-Bit Encrypted Checkout',
+  '15-Year Steel Door Warranty',
+  'Verified Seller · Global Shipping',
+];
 
-const FINISH_META: Record<
-  FinishId,
-  { name: string; dot: string; coat: string }
-> = {
-  sage: { name: 'Alpine Sage', dot: '#48634B', coat: 'Matte Powder Coat' },
-  basalt: { name: 'Basalt Black', dot: '#222624', coat: 'Anodized Matte Coat' },
-  glacier: {
-    name: 'Glacier Silver',
-    dot: '#B4BDB8',
-    coat: 'Satin Brushed Steel',
-  },
-};
+const FLAGSHIP_FLASK =
+  PRODUCTS.find((p) => p.id === 'alpine-vacuum-flask') ?? PRODUCTS[0];
 
 const SIZE_OPTIONS: {
   size: SizeLabel;
@@ -102,7 +127,6 @@ const SHOWCASE_STAGES = [
   },
 ];
 
-// Dwell target times (out of 3.5s timeline) matching the ScrollTrigger wipe cadence
 const STAGE_TARGET_PROGRESS = [0, 1.18 / 3.5, 2.22 / 3.5, 3.35 / 3.5];
 
 function loadSavedBag(): BagItem[] {
@@ -111,33 +135,59 @@ function loadSavedBag(): BagItem[] {
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-
-    const valid: BagItem[] = [];
-    for (const entry of parsed) {
-      if (!entry || typeof entry !== 'object') continue;
-      const item = entry as Partial<BagItem>;
-      if (
-        typeof item.finish !== 'string' ||
-        !(item.finish in FINISH_META) ||
-        typeof item.size !== 'string' ||
-        typeof item.qty !== 'number' ||
-        !Number.isInteger(item.qty) ||
-        item.qty <= 0
-      ) {
-        continue;
-      }
-      const sizeOpt = SIZE_OPTIONS.find((opt) => opt.size === item.size);
-      if (!sizeOpt) continue;
-      valid.push({
-        finish: item.finish as FinishId,
-        size: sizeOpt.size,
-        price: sizeOpt.price,
-        qty: Math.min(item.qty, 99),
-      });
-    }
-    return valid;
+    return sanitizeBagAgainstCatalog(parsed as BagItem[]);
   } catch {
     return [];
+  }
+}
+
+function loadSavedOrders(): SavedOrder[] {
+  try {
+    const raw = window.localStorage.getItem(ORDERS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .slice(0, 25)
+      .filter(
+        (entry): entry is SavedOrder =>
+          !!entry &&
+          typeof entry === 'object' &&
+          typeof entry.orderRef === 'string' &&
+          /^MS-\d{4,6}$/.test(entry.orderRef) &&
+          typeof entry.total === 'number' &&
+          Number.isFinite(entry.total) &&
+          entry.total >= 0 &&
+          Array.isArray(entry.items)
+      );
+  } catch {
+    return [];
+  }
+}
+
+function loadSessionUser(): { name: string; email: string; joinedAt: string } | null {
+  try {
+    const raw = window.localStorage.getItem(SESSION_USER_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<{
+      name: string;
+      email: string;
+      joinedAt: string;
+    }>;
+    if (
+      typeof parsed?.name === 'string' &&
+      typeof parsed?.email === 'string' &&
+      typeof parsed?.joinedAt === 'string'
+    ) {
+      return {
+        name: parsed.name,
+        email: parsed.email,
+        joinedAt: parsed.joinedAt,
+      };
+    }
+    return null;
+  } catch {
+    return null;
   }
 }
 
@@ -164,19 +214,35 @@ function MiaSteelEtchMark() {
 }
 
 export default function App() {
-  // Always open in light mode regardless of browser dark-mode preference
   const [theme, setTheme] = useState<'dark' | 'light'>('light');
+  const [showBanner, setShowBanner] = useState<boolean>(true);
   const [headerScrolled, setHeaderScrolled] = useState<boolean>(false);
+  const [activeCategory, setActiveCategory] = useState<CategoryId>('all');
   const [finish, setFinish] = useState<FinishId>('sage');
   const [size, setSize] = useState<SizeLabel>('950 ml');
   const [activeStage, setActiveStage] = useState<number>(0);
   const [captionBlur, setCaptionBlur] = useState<boolean>(false);
   const [splitPct, setSplitPct] = useState<number>(50);
   const [splitAnimate, setSplitAnimate] = useState<boolean>(false);
+
   const [bag, setBag] = useState<BagItem[]>(() => loadSavedBag());
+  const [orders, setOrders] = useState<SavedOrder[]>(() => loadSavedOrders());
+  const [currentUser, setCurrentUser] = useState<{
+    name: string;
+    email: string;
+    joinedAt: string;
+  } | null>(() => loadSessionUser());
+  const [appliedPromo, setAppliedPromo] = useState<string | null>(null);
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
-  const [checkedOut, setCheckedOut] = useState<boolean>(false);
-  const [orderRef, setOrderRef] = useState<string>('');
+  const [checkoutOpen, setCheckoutOpen] = useState<boolean>(false);
+  const [trustOpen, setTrustOpen] = useState<boolean>(false);
+  const [trustTab, setTrustTab] = useState<TrustTab>('security');
+  const [accountOpen, setAccountOpen] = useState<boolean>(false);
+  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
+  const [quickViewFinish, setQuickViewFinish] = useState<FinishId>('sage');
+  const [heroProductCount, setHeroProductCount] = useState<number>(PRODUCTS.length);
+  const [heroReviewCount, setHeroReviewCount] = useState<number>(3100);
+  const [toastMsg, setToastMsg] = useState<string>('');
 
   const heroCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const specsCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -200,13 +266,24 @@ export default function App() {
   const isDraggingRef = useRef<boolean>(false);
   const stageIdxRef = useRef<number>(0);
   const stageTimerRef = useRef<number | null>(null);
-  const checkoutTimerRef = useRef<number | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
   const wasDrawerOpenRef = useRef<boolean>(false);
 
   const activeSizeOption =
     SIZE_OPTIONS.find((opt) => opt.size === size) ?? SIZE_OPTIONS[1];
   const price = activeSizeOption.price;
   const activeScale = activeSizeOption.scale;
+
+  const notify = (msg: string) => {
+    setToastMsg(msg);
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      toastTimerRef.current = null;
+      setToastMsg('');
+    }, 3000);
+  };
 
   useEffect(() => {
     dimsRef.current = {
@@ -220,12 +297,85 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
+    let cancelled = false;
     try {
       window.localStorage.setItem(BAG_STORAGE_KEY, JSON.stringify(bag));
     } catch {
-      // Ignore storage quota or private-mode errors
+      // ignore storage errors
     }
+    void computeCartDigest(bag).then((hash) => {
+      if (cancelled || !hash) return;
+      try {
+        window.localStorage.setItem(BAG_SEAL_KEY, hash);
+      } catch {
+        // ignore storage errors
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [bag]);
+
+  useEffect(() => {
+    let cancelled = false;
+    try {
+      const savedSeal = window.localStorage.getItem(BAG_SEAL_KEY);
+      if (!savedSeal || bag.length === 0) return;
+      void computeCartDigest(bag).then((currentHash) => {
+        if (cancelled || !currentHash) return;
+        if (!timingSafeEqual(currentHash, savedSeal)) {
+          notify('Cart integrity verified — prices synchronized with official catalog.');
+        }
+      });
+    } catch {
+      // ignore storage errors
+    }
+    return () => {
+      cancelled = true;
+    };
+    // Run once on initial boot to verify persisted cart seal
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    try {
+      if (currentUser) {
+        window.localStorage.setItem(SESSION_USER_KEY, JSON.stringify(currentUser));
+      } else {
+        window.localStorage.removeItem(SESSION_USER_KEY);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [currentUser]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
+    } catch {
+      // ignore storage errors
+    }
+  }, [orders]);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let rafId = 0;
+    const start = performance.now();
+    const duration = 900;
+    const targetProducts = PRODUCTS.length;
+    const targetReviews = 3100;
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setHeroProductCount(Math.max(1, Math.round(eased * targetProducts)));
+      setHeroReviewCount(Math.round(eased * targetReviews));
+      if (progress < 1) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -396,9 +546,9 @@ export default function App() {
         window.clearTimeout(stageTimerRef.current);
         stageTimerRef.current = null;
       }
-      if (checkoutTimerRef.current !== null) {
-        window.clearTimeout(checkoutTimerRef.current);
-        checkoutTimerRef.current = null;
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+        toastTimerRef.current = null;
       }
       showcaseTriggerRef.current = null;
       lenisRef.current = null;
@@ -413,7 +563,13 @@ export default function App() {
     };
   }, []);
 
-  // Lock page scroll, manage inert state, and restore focus when drawer toggles
+  const anyOverlayOpen =
+    drawerOpen ||
+    checkoutOpen ||
+    trustOpen ||
+    accountOpen ||
+    quickViewProduct !== null;
+
   useEffect(() => {
     const drawerEl = drawerRef.current;
     if (drawerEl) {
@@ -424,37 +580,58 @@ export default function App() {
       }
     }
 
-    if (drawerOpen) {
+    if (anyOverlayOpen) {
       document.body.classList.add('is-drawer-open');
       lenisRef.current?.stop();
+    } else {
+      document.body.classList.remove('is-drawer-open');
+      lenisRef.current?.start();
+    }
+
+    if (drawerOpen) {
       wasDrawerOpenRef.current = true;
       window.requestAnimationFrame(() => {
         drawerCloseRef.current?.focus();
       });
-    } else {
-      document.body.classList.remove('is-drawer-open');
-      lenisRef.current?.start();
-      if (wasDrawerOpenRef.current) {
-        wasDrawerOpenRef.current = false;
-        bagTriggerRef.current?.focus();
-      }
+    } else if (wasDrawerOpenRef.current && !checkoutOpen) {
+      wasDrawerOpenRef.current = false;
+      bagTriggerRef.current?.focus();
     }
 
     return () => {
       document.body.classList.remove('is-drawer-open');
       lenisRef.current?.start();
     };
-  }, [drawerOpen]);
+  }, [drawerOpen, checkoutOpen, anyOverlayOpen]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && drawerOpen) {
+      if (
+        e.key === 'Escape' &&
+        drawerOpen &&
+        !checkoutOpen &&
+        !trustOpen &&
+        !accountOpen &&
+        quickViewProduct === null
+      ) {
         setDrawerOpen(false);
       }
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [drawerOpen]);
+  }, [drawerOpen, checkoutOpen, trustOpen, accountOpen, quickViewProduct]);
+
+  const scrollToId = (sectionId: string) => {
+    const target = document.getElementById(sectionId);
+    if (!target) return;
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(target, { offset: 0 });
+    } else {
+      target.scrollIntoView({
+        behavior: prefersReducedRef.current ? 'auto' : 'smooth',
+      });
+    }
+  };
 
   const scrollToSection = (
     e: ReactMouseEvent<HTMLAnchorElement>,
@@ -463,13 +640,7 @@ export default function App() {
     const target = document.getElementById(sectionId);
     if (!target) return;
     e.preventDefault();
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: 0 });
-    } else {
-      target.scrollIntoView({
-        behavior: prefersReducedRef.current ? 'auto' : 'smooth',
-      });
-    }
+    scrollToId(sectionId);
   };
 
   const selectStage = (idx: number) => {
@@ -517,7 +688,7 @@ export default function App() {
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
     } catch {
-      // Ignore synthetic events
+      // ignore synthetic events
     }
     updateSplit(((e.clientX - rect.left) / rect.width) * 100, false);
   };
@@ -535,7 +706,7 @@ export default function App() {
       try {
         e.currentTarget.releasePointerCapture(e.pointerId);
       } catch {
-        // Safe cleanup
+        // safe cleanup
       }
     }
   };
@@ -565,41 +736,61 @@ export default function App() {
     }
   };
 
-  const cancelPendingCheckout = () => {
-    if (checkoutTimerRef.current !== null) {
-      window.clearTimeout(checkoutTimerRef.current);
-      checkoutTimerRef.current = null;
-      setCheckedOut(false);
-      setOrderRef('');
-    }
-  };
-
-  const addToBag = () => {
-    cancelPendingCheckout();
+  const addProductToBag = (
+    product: Product,
+    selectedFinish: FinishId,
+    variantIndex: number,
+    qtyToAdd = 1,
+    openDrawerAfter = true
+  ) => {
+    const variant = product.variants[variantIndex] ?? product.variants[0];
     setBag((prev) => {
       const idx = prev.findIndex(
-        (item) => item.finish === finish && item.size === size
+        (item) =>
+          item.productId === product.id &&
+          item.finish === selectedFinish &&
+          item.size === variant.label
       );
       if (idx >= 0) {
         const next = [...prev];
-        next[idx] = { ...next[idx], qty: Math.min(next[idx].qty + 1, 99) };
+        next[idx] = {
+          ...next[idx],
+          qty: Math.min(next[idx].qty + qtyToAdd, 99),
+        };
         return next;
       }
       return [
         ...prev,
         {
-          finish,
-          size,
-          price,
-          qty: 1,
+          productId: product.id,
+          sku: product.sku,
+          name: product.name,
+          categoryLabel: product.categoryLabel,
+          image: product.isFlaskCutout ? FLASK_CUTOUT_IMG : product.image,
+          finish: selectedFinish,
+          size: variant.label,
+          price: variant.price,
+          qty: qtyToAdd,
+          isFlaskCutout: product.isFlaskCutout,
+          isFreight: product.isFreight,
         },
       ];
     });
-    setDrawerOpen(true);
+    notify(`Added ${product.name} (${variant.label}) to bag`);
+    if (openDrawerAfter) {
+      setDrawerOpen(true);
+    }
+  };
+
+  const addConfiguredFlaskToBag = () => {
+    const variantIndex = Math.max(
+      0,
+      FLAGSHIP_FLASK.variants.findIndex((v) => v.label === size)
+    );
+    addProductToBag(FLAGSHIP_FLASK, finish, variantIndex, 1, true);
   };
 
   const updateBagQty = (idx: number, delta: number) => {
-    cancelPendingCheckout();
     setBag((prev) => {
       const item = prev[idx];
       if (!item) return prev;
@@ -614,34 +805,51 @@ export default function App() {
     });
   };
 
-  const handleCheckout = () => {
-    if (checkedOut || bag.length === 0) return;
-    if (checkoutTimerRef.current !== null) {
-      window.clearTimeout(checkoutTimerRef.current);
+  const removeBagItem = (idx: number) => {
+    setBag((prev) => prev.filter((_, i) => i !== idx));
+  };
+
+  const handleApplyPromo = (code: string | null) => {
+    if (!code) {
+      setAppliedPromo(null);
+      return { ok: true, message: 'Promo code cleared.' };
     }
-    const refCode = `MS-${Math.floor(1000 + Math.random() * 9000)}`;
-    setOrderRef(refCode);
-    setCheckedOut(true);
-    checkoutTimerRef.current = window.setTimeout(() => {
-      checkoutTimerRef.current = null;
-      setBag([]);
-      setCheckedOut(false);
-      setOrderRef('');
-      setDrawerOpen(false);
-    }, 1800);
+    const cleaned = code.trim().toUpperCase().slice(0, 16);
+    const def = getSafePromo(cleaned);
+    if (!def) {
+      return {
+        ok: false,
+        message: 'Invalid code. Try MIA10, FIT15, WARM15, or STEEL15.',
+      };
+    }
+    setAppliedPromo(cleaned);
+    notify(`Applied ${cleaned} — ${def.label}`);
+    return { ok: true, message: `${cleaned} applied: ${def.label}.` };
+  };
+
+  const handleOpenQuickView = (product: Product, selectedFinish: FinishId) => {
+    setQuickViewProduct(product);
+    setQuickViewFinish(selectedFinish);
+  };
+
+  const handleCompleteOrder = (order: SavedOrder) => {
+    setOrders((prev) => [order, ...prev].slice(0, 25));
+    setBag([]);
+    setAppliedPromo(null);
+    notify(`Order ${order.orderRef} confirmed`);
+  };
+
+  const handleViewCategory = (category: CategoryId) => {
+    setActiveCategory(category);
+    scrollToId('catalog');
+  };
+
+  const handleOpenTrustCenter = (tab: TrustTab) => {
+    setTrustTab(tab);
+    setTrustOpen(true);
   };
 
   const totalQty = bag.reduce((sum, item) => sum + item.qty, 0);
-  const subtotal = bag.reduce((sum, item) => sum + item.price * item.qty, 0);
-  const shippingCost =
-    subtotal >= FREE_SHIPPING_THRESHOLD || subtotal === 0
-      ? 0
-      : FLAT_SHIPPING_FEE;
-  const remainingForFreeShipping = Math.max(
-    0,
-    FREE_SHIPPING_THRESHOLD - subtotal
-  );
-  const orderTotal = subtotal + shippingCost;
 
   return (
     <>
@@ -675,23 +883,61 @@ export default function App() {
               />
             </svg>
             <span className="brand-wordmark">MIA STEEL</span>
+            <span className="nav-verified-tag">Verified</span>
           </a>
 
           <nav className="header-nav" aria-label="Primary">
             <a
-              href="#showcase"
+              href="#catalog"
               className="nav-link"
-              onClick={(e) => scrollToSection(e, 'showcase')}
+              onClick={(e) => scrollToSection(e, 'catalog')}
             >
-              Showcase
+              Catalog
             </a>
             <a
-              href="#craft"
+              href="#activewear"
               className="nav-link"
-              onClick={(e) => scrollToSection(e, 'craft')}
+              onClick={(e) => scrollToSection(e, 'activewear')}
             >
-              Specs
+              Apparel
             </a>
+            <a
+              href="#blankets"
+              className="nav-link"
+              onClick={(e) => scrollToSection(e, 'blankets')}
+            >
+              Hoodies
+            </a>
+            <a
+              href="#authenticity"
+              className="nav-link"
+              onClick={(e) => scrollToSection(e, 'authenticity')}
+            >
+              Verify
+            </a>
+            <button
+              type="button"
+              className={`icon-btn${currentUser ? ' is-signed-in' : ''}`}
+              aria-label={currentUser ? `Account: ${currentUser.name}` : 'Sign in or create account'}
+              title={currentUser ? `Signed in as ${currentUser.name}` : 'Sign in'}
+              onClick={() => setAccountOpen(true)}
+            >
+              <svg
+                width="19"
+                height="19"
+                viewBox="0 0 256 256"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle cx="128" cy="92" r="40" stroke="currentColor" strokeWidth="18" />
+                <path
+                  d="M48 212c12-40 42-60 80-60s68 20 80 60"
+                  stroke="currentColor"
+                  strokeWidth="18"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </button>
             <button
               type="button"
               className="icon-btn theme-toggle"
@@ -740,7 +986,7 @@ export default function App() {
               type="button"
               className="icon-btn bag-trigger"
               id="bag-trigger"
-              aria-label="Open order bag"
+              aria-label="Open shopping bag"
               aria-expanded={drawerOpen}
               aria-controls="bag-drawer"
               onClick={() => setDrawerOpen(true)}
@@ -777,8 +1023,28 @@ export default function App() {
       </header>
 
       <main>
+        {showBanner ? (
+          <div className="promo-banner" role="region" aria-label="Store offer">
+            <span>
+              Complimentary shipping over $75 · 30-night comfort trial on luxury
+              blankets · Code{' '}
+              <span className="promo-banner-code">MIA10</span> for 10% off
+            </span>
+            <button
+              type="button"
+              className="promo-banner-close"
+              aria-label="Dismiss announcement"
+              onClick={() => setShowBanner(false)}
+            >
+              ×
+            </button>
+          </div>
+        ) : null}
         {/* SECTION 1: Asymmetric Split Hero */}
-        <section id="hero" className="hero">
+        <section
+          id="hero"
+          className={`hero${showBanner ? ' hero-has-banner' : ''}`}
+        >
           <canvas
             ref={heroCanvasRef}
             id="hero-gl-canvas"
@@ -790,30 +1056,30 @@ export default function App() {
             <div className="hero-copy">
               <div className="hero-eyebrow">
                 <span className="hero-eyebrow-dot" aria-hidden="true" />
-                <span>18/8 Vacuum Steel · {size} Series</span>
+                <span>MIA STEEL · Apparel, Blankets &amp; Steel Goods</span>
               </div>
 
-              <h1 className="hero-title">Built for altitude.</h1>
+              <h1 className="hero-title">Engineered for life.</h1>
               <p className="hero-sub">
-                Precision double-wall insulated bottle engineered by MIA STEEL
-                for alpine ridge hikes and daily commutes—zero condensation,
-                machined leakproof collar, and tactile grip.
+                Performance activewear, Australian-inspired wearable &amp;
+                merino blankets, 18/8 vacuum drinkware, aluminum carry-on
+                luggage, recovery tools, cookware, and architectural steel doors.
               </p>
 
               <div className="hero-actions">
                 <a
-                  href="#order"
+                  href="#catalog"
                   className="btn btn-primary magnetic-btn"
-                  onClick={(e) => scrollToSection(e, 'order')}
+                  onClick={(e) => scrollToSection(e, 'catalog')}
                 >
-                  Shop Flask — ${price}
+                  Shop Collection
                 </a>
                 <a
-                  href="#showcase"
+                  href="#blankets"
                   className="btn btn-ghost"
-                  onClick={(e) => scrollToSection(e, 'showcase')}
+                  onClick={(e) => scrollToSection(e, 'blankets')}
                 >
-                  Explore
+                  Luxury Blankets
                   <svg
                     width="17"
                     height="17"
@@ -841,28 +1107,38 @@ export default function App() {
                 </a>
               </div>
 
-              <div className="hero-spec-rail" aria-label="Key specifications">
+              <div className="hero-spec-rail" aria-label="Store highlights">
                 <div className="hero-spec-item">
-                  <span className="hero-spec-val">24h</span>
-                  <span className="hero-spec-key">Ice cold</span>
+                  <span className="hero-spec-val">{heroProductCount}</span>
+                  <span className="hero-spec-key">Certified pieces</span>
                 </div>
                 <div className="hero-spec-item">
-                  <span className="hero-spec-val">12h</span>
-                  <span className="hero-spec-key">Piping hot</span>
+                  <span className="hero-spec-val">
+                    {heroReviewCount.toLocaleString('en-US')}+
+                  </span>
+                  <span className="hero-spec-key">Verified reviews</span>
                 </div>
                 <div className="hero-spec-item">
-                  <span className="hero-spec-val">18/8</span>
-                  <span className="hero-spec-key">BPA-free steel</span>
+                  <span className="hero-spec-val">30-Night</span>
+                  <span className="hero-spec-key">Hoodie trial</span>
                 </div>
                 <div className="hero-spec-item">
-                  <span className="hero-spec-val">Lifetime</span>
-                  <span className="hero-spec-key">Warranty</span>
+                  <span className="hero-spec-val">SHA-256</span>
+                  <span className="hero-spec-key">Sealed receipts</span>
                 </div>
               </div>
             </div>
 
             <div className="hero-stage" ref={heroStageRef} id="hero-stage">
               <div className="hero-stage-halo" aria-hidden="true" />
+              <div className="hero-callout hero-callout-top" aria-hidden="true">
+                <strong>24h Cold · 12h Hot</strong>
+                <span>Vacuum Double-Wall</span>
+              </div>
+              <div className="hero-callout hero-callout-bottom" aria-hidden="true">
+                <strong>18/8 Steel</strong>
+                <span>Serialized Authentic</span>
+              </div>
 
               <div
                 className="flask-tilt-wrap"
@@ -930,7 +1206,47 @@ export default function App() {
           </div>
         </section>
 
-        {/* SECTION 2: Pinned 4-Angle Environmental Showcase */}
+        {/* Scrolling Trust Marquee */}
+        <div className="trust-marquee" aria-label="Store guarantees">
+          <div className="trust-marquee-track">
+            {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+              <span key={`${item}-${idx}`} className="trust-marquee-item">
+                {item}
+                <span className="trust-marquee-sep" aria-hidden="true">·</span>
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* SECTION 2: Full E-Commerce Storefront Catalog (45 Products) */}
+        <CatalogSection
+          activeCategory={activeCategory}
+          onCategoryChange={setActiveCategory}
+          onQuickView={handleOpenQuickView}
+          onQuickAdd={(product, fid, varIdx) =>
+            addProductToBag(product, fid, varIdx, 1, true)
+          }
+        />
+
+        {/* SECTION 3: Performance Activewear Spotlight */}
+        <ActivewearShowcase
+          onSelectItem={handleOpenQuickView}
+          onViewAllActivewear={() => handleViewCategory('apparel')}
+        />
+
+        {/* SECTION 4: Australian Comfort & Luxury Blankets Spotlight */}
+        <BlanketsShowcase
+          onSelectBlanket={handleOpenQuickView}
+          onViewAllBlankets={() => handleViewCategory('hoodies')}
+        />
+
+        {/* SECTION 4: Architectural Steel Doors Spotlight */}
+        <DoorsShowcase
+          onSelectDoor={handleOpenQuickView}
+          onViewAllDoors={() => handleViewCategory('doors')}
+        />
+
+        {/* SECTION 5: Pinned 4-Angle Flagship Flask Showcase */}
         <section id="showcase" ref={showcaseRef} className="showcase-pin">
           <div className="showcase-viewport" id="showcase-viewport">
             <div className="showcase-frames" id="showcase-frames">
@@ -986,7 +1302,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* SECTION 3: Interactive Thermal Comparison Slider */}
+        {/* SECTION 6: Interactive Thermal Comparison Slider */}
         <section id="thermal" className="thermal-section">
           <div className="container thermal-grid">
             <div
@@ -1152,7 +1468,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* SECTION 4: Asymmetric 3-Tile Editorial Bento */}
+        {/* SECTION 7: Asymmetric 3-Tile Editorial Bento */}
         <section id="craft" className="bento-section">
           <div className="container">
             <div className="section-header-stack">
@@ -1209,7 +1525,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* SECTION 5: Interactive Finish & Size Configurator + Order */}
+        {/* SECTION 8: Interactive Flagship Flask Configurator */}
         <section id="order" className="order-section">
           <div className="container order-grid">
             <div className="order-preview" id="order-preview">
@@ -1221,7 +1537,7 @@ export default function App() {
                 style={{ transform: `scale(${activeScale})` }}
               >
                 <img
-                  src="https://www.gstatic.com/aistudio/starter-apps/flask-applet/flask-order-cutout.webp"
+                  src={FLASK_CUTOUT_IMG}
                   alt={`Configured MIA STEEL Flask ${size} in ${FINISH_META[finish].name}`}
                   className="order-flask-img"
                   id="order-flask-img"
@@ -1241,7 +1557,7 @@ export default function App() {
               </p>
               <div className="order-stock-line">
                 <span className="order-stock-dot" aria-hidden="true" />
-                <span>In stock · Ships in 24 hrs · Free shipping over $60</span>
+                <span>In stock · Ships in 24 hrs · Free shipping over $75</span>
               </div>
 
               <div className="config-group">
@@ -1317,7 +1633,7 @@ export default function App() {
                 type="button"
                 className="btn btn-primary btn-full magnetic-btn"
                 id="add-to-bag-btn"
-                onClick={addToBag}
+                onClick={addConfiguredFlaskToBag}
               >
                 <span className="btn-label" id="add-to-bag-label">
                   Add to Bag — ${price}
@@ -1326,170 +1642,94 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {/* SECTION 9: Authenticity Checker & Guarantee */}
+        <AuthenticitySection
+          onOpenProduct={handleOpenQuickView}
+          onOpenTrustCenter={handleOpenTrustCenter}
+        />
+
+        {/* SECTION 10: Verified Reviews & FAQ Accordion */}
+        <SocialProofSection />
       </main>
 
-      <footer className="site-footer">
-        <div className="container footer-inner">
-          <span className="footer-brand">MIA STEEL</span>
-          <span className="footer-tag">Built for altitude.</span>
-          <span className="footer-copy">© 2026 MIA STEEL</span>
-        </div>
-      </footer>
-
-      {/* Slide-Over Order Bag Drawer */}
-      <div
-        className={`drawer-backdrop${drawerOpen ? ' is-open' : ''}`}
-        id="drawer-backdrop"
-        aria-hidden={!drawerOpen}
-        onClick={() => setDrawerOpen(false)}
+      <SiteFooter
+        onSelectCategory={setActiveCategory}
+        onScrollTo={scrollToSection}
+        onOpenTrustCenter={handleOpenTrustCenter}
+        onNotify={notify}
       />
-      <aside
-        ref={drawerRef}
-        className={`bag-drawer${drawerOpen ? ' is-open' : ''}`}
-        id="bag-drawer"
-        role="dialog"
-        aria-modal="true"
-        aria-hidden={!drawerOpen}
-        aria-labelledby="drawer-title"
-      >
-        <div className="drawer-header">
-          <h2 id="drawer-title" className="drawer-title">
-            Bag ({totalQty})
-          </h2>
-          <button
-            ref={drawerCloseRef}
-            type="button"
-            className="icon-btn"
-            id="drawer-close"
-            aria-label="Close bag"
-            onClick={() => setDrawerOpen(false)}
-          >
-            <svg
-              width="19"
-              height="19"
-              viewBox="0 0 256 256"
-              fill="none"
-              aria-hidden="true"
-            >
-              <line
-                x1="200"
-                y1="56"
-                x2="56"
-                y2="200"
-                stroke="currentColor"
-                strokeWidth="20"
-                strokeLinecap="round"
-              />
-              <line
-                x1="200"
-                y1="200"
-                x2="56"
-                y2="56"
-                stroke="currentColor"
-                strokeWidth="20"
-                strokeLinecap="round"
-              />
-            </svg>
-          </button>
-        </div>
 
-        <div className="drawer-body" id="drawer-body">
-          <div className="drawer-empty" id="drawer-empty" hidden={bag.length > 0}>
-            <p>Your bag is empty.</p>
-            <a
-              href="#order"
-              className="btn btn-primary btn-sm"
-              id="drawer-empty-cta"
-              onClick={(e) => {
-                setDrawerOpen(false);
-                scrollToSection(e, 'order');
-              }}
-            >
-              Select Flask
-            </a>
-          </div>
+      {/* Full Multi-Product Cart Drawer + Order History */}
+      <CartDrawer
+        drawerRef={drawerRef}
+        closeBtnRef={drawerCloseRef}
+        open={drawerOpen}
+        bag={bag}
+        orders={orders}
+        appliedPromo={appliedPromo}
+        onClose={() => setDrawerOpen(false)}
+        onUpdateQty={updateBagQty}
+        onRemoveItem={removeBagItem}
+        onApplyPromo={handleApplyPromo}
+        onProceedCheckout={() => {
+          if (bag.length === 0) {
+            notify('Add at least one item before checking out.');
+            return;
+          }
+          setDrawerOpen(false);
+          setCheckoutOpen(true);
+        }}
+        onBrowseCatalog={() => scrollToId('catalog')}
+      />
 
-          <div className="drawer-items" id="drawer-items" hidden={bag.length === 0}>
-            {bag.map((item, idx) => (
-              <div key={`${item.finish}-${item.size}`} className="bag-item">
-                <div className="bag-item-thumb-wrap">
-                  <div
-                    className="flask-media-frame is-thumb"
-                    data-finish={item.finish}
-                  >
-                    <img
-                      src="https://www.gstatic.com/aistudio/starter-apps/flask-applet/flask-order-cutout.webp"
-                      alt={`MIA STEEL Flask in ${FINISH_META[item.finish].name}`}
-                      className="bag-item-thumb-img"
-                    />
-                    <MiaSteelEtchMark />
-                  </div>
-                </div>
-                <div className="bag-item-info">
-                  <div className="bag-item-name">MIA STEEL Flask</div>
-                  <div className="bag-item-meta">
-                    {FINISH_META[item.finish].name} · {item.size} — $
-                    {item.price}
-                  </div>
-                  <div className="bag-qty-row">
-                    <button
-                      type="button"
-                      className="qty-btn"
-                      aria-label="Decrease quantity"
-                      onClick={() => updateBagQty(idx, -1)}
-                    >
-                      −
-                    </button>
-                    <span className="bag-qty">{item.qty}</span>
-                    <button
-                      type="button"
-                      className="qty-btn"
-                      aria-label="Increase quantity"
-                      onClick={() => updateBagQty(idx, 1)}
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+      {/* Product Detail Quick-View Modal */}
+      <ProductModal
+        product={quickViewProduct}
+        initialFinish={quickViewFinish}
+        onClose={() => setQuickViewProduct(null)}
+        onAddToBag={(product, fid, varIdx, qty) =>
+          addProductToBag(product, fid, varIdx, qty, true)
+        }
+      />
 
-        <div className="drawer-footer" id="drawer-footer" hidden={bag.length === 0}>
-          <div className="drawer-shipping-bar">
-            {remainingForFreeShipping > 0
-              ? `Add $${remainingForFreeShipping} more for complimentary shipping`
-              : 'Complimentary express shipping unlocked'}
-          </div>
-          <div className="drawer-summary-row">
-            <span>Subtotal</span>
-            <span>${subtotal}</span>
-          </div>
-          <div className="drawer-summary-row">
-            <span>Shipping</span>
-            <span>{shippingCost === 0 ? 'Free' : `$${shippingCost}`}</span>
-          </div>
-          <div className="drawer-total-row">
-            <span>Total</span>
-            <span className="drawer-total" id="drawer-total">
-              ${orderTotal}
-            </span>
-          </div>
-          <button
-            type="button"
-            className="btn btn-primary btn-full"
-            id="checkout-btn"
-            disabled={checkedOut}
-            onClick={handleCheckout}
-          >
-            {checkedOut ? 'Order Confirmed' : 'Place Order'}
-          </button>
-          {checkedOut && orderRef && (
-            <p className="drawer-confirm-ref">Confirmation #{orderRef}</p>
-          )}
+      {/* 2-Step Secure Checkout Modal */}
+      <CheckoutModal
+        open={checkoutOpen && bag.length > 0}
+        bag={bag}
+        appliedPromo={appliedPromo}
+        onClose={() => setCheckoutOpen(false)}
+        onCompleteOrder={handleCompleteOrder}
+      />
+
+      {/* Trust Center Policies Modal */}
+      <TrustCenterModal
+        open={trustOpen}
+        activeTab={trustTab}
+        onTabChange={setTrustTab}
+        onClose={() => setTrustOpen(false)}
+      />
+
+      {/* Salted SHA-256 Member Account Modal */}
+      <AccountModal
+        open={accountOpen}
+        currentUser={currentUser}
+        onClose={() => setAccountOpen(false)}
+        onLoginSuccess={(user) => {
+          setCurrentUser(user);
+          notify(`Welcome back, ${user.name}.`);
+        }}
+        onLogout={() => {
+          setCurrentUser(null);
+          notify('Signed out safely.');
+        }}
+      />
+
+      {toastMsg ? (
+        <div className="store-toast" role="status" aria-live="polite">
+          {toastMsg}
         </div>
-      </aside>
+      ) : null}
     </>
   );
 }

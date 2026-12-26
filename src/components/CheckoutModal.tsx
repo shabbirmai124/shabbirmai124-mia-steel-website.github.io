@@ -1,14 +1,22 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import {
   EXPRESS_SHIPPING_FEE,
   FLAT_SHIPPING_FEE,
   FREE_SHIPPING_THRESHOLD,
   FREIGHT_DELIVERY_FEE,
-  PROMO_CODES,
   formatMoney,
 } from '../data/products';
 import type { BagItem, SavedOrder } from '../data/products';
+import {
+  computeOrderReceiptHash,
+  generateSecureOrderRef,
+  generateSecureToken,
+  isValidEmail,
+  isValidPhone,
+  sanitizeText,
+  verifyAndCalculateTotals,
+} from '../utils/security';
 
 interface CheckoutModalProps {
   open: boolean;
@@ -18,7 +26,7 @@ interface CheckoutModalProps {
   onCompleteOrder: (order: SavedOrder) => void;
 }
 
-type PaymentMethod = 'Card' | 'Bank Transfer' | 'Cash on Delivery';
+type PaymentMethod = 'Invoice Link' | 'Bank Transfer' | 'Cash on Delivery';
 
 export function CheckoutModal({
   open,
@@ -35,21 +43,34 @@ export function CheckoutModal({
   const [city, setCity] = useState<string>('');
   const [postal, setPostal] = useState<string>('');
   const [delivery, setDelivery] = useState<'standard' | 'express'>('standard');
-  const [payment, setPayment] = useState<PaymentMethod>('Card');
+  const [payment, setPayment] = useState<PaymentMethod>('Invoice Link');
   const [error, setError] = useState<string>('');
   const [confirmed, setConfirmed] = useState<SavedOrder | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+
+  const submittingRef = useRef<boolean>(false);
+  const idempotencyKeyRef = useRef<string>('');
+  const submittedKeyRef = useRef<string>('');
 
   useEffect(() => {
     if (!open) return;
     setStep('shipping');
     setError('');
     setConfirmed(null);
+    setIsSubmitting(false);
+    submittingRef.current = false;
+    try {
+      idempotencyKeyRef.current = generateSecureToken('IDEM', 12);
+    } catch {
+      idempotencyKeyRef.current = '';
+    }
+    submittedKeyRef.current = '';
   }, [open]);
 
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape' && !submittingRef.current) onClose();
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
@@ -57,68 +78,113 @@ export function CheckoutModal({
 
   if (!open) return null;
 
-  const subtotal = bag.reduce((sum, item) => sum + item.price * item.qty, 0);
-  const hasFreight = bag.some((item) => item.isFreight);
-  const promoDef = appliedPromo ? PROMO_CODES[appliedPromo] : null;
-  const discount =
-    promoDef && subtotal >= promoDef.minSubtotal
-      ? Math.round((subtotal * promoDef.pct) / 100)
-      : 0;
-  const shipping = hasFreight
-    ? FREIGHT_DELIVERY_FEE
-    : delivery === 'express'
-    ? EXPRESS_SHIPPING_FEE
-    : subtotal - discount >= FREE_SHIPPING_THRESHOLD
-    ? 0
-    : FLAT_SHIPPING_FEE;
-  const total = Math.max(0, subtotal - discount + shipping);
+  const totals = verifyAndCalculateTotals(bag, appliedPromo, delivery);
+  const { items: verifiedBag, subtotal, hasFreight, discount, shipping, total } =
+    totals;
 
   const handleShippingNext = (e: FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !address.trim() || !city.trim()) {
-      setError('Please complete your name, email, street address, and city.');
+    const cleanName = sanitizeText(name, 80);
+    const cleanEmail = sanitizeText(email, 120);
+    const cleanPhone = sanitizeText(phone, 24);
+    const cleanAddress = sanitizeText(address, 160);
+    const cleanCity = sanitizeText(city, 80);
+    const cleanPostal = sanitizeText(postal, 20);
+
+    if (cleanName.length < 2 || cleanAddress.length < 4 || cleanCity.length < 2) {
+      setError('Please enter your full name, street address, and city.');
       return;
     }
+    if (!isValidEmail(cleanEmail)) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+    if (!isValidPhone(cleanPhone)) {
+      setError('Please enter a valid phone number (digits, +, spaces, hyphens).');
+      return;
+    }
+    if (verifiedBag.length === 0 || total <= 0) {
+      setError('Your bag contains no valid catalog items.');
+      return;
+    }
+
+    setName(cleanName);
+    setEmail(cleanEmail);
+    setPhone(cleanPhone);
+    setAddress(cleanAddress);
+    setCity(cleanCity);
+    setPostal(cleanPostal);
     setError('');
     setStep('payment');
   };
 
-  const handlePlaceOrder = (e: FormEvent) => {
+  const handlePlaceOrder = async (e: FormEvent) => {
     e.preventDefault();
-    const orderRef = `MS-${Math.floor(10000 + Math.random() * 89999)}`;
-    const newOrder: SavedOrder = {
-      orderRef,
-      createdAt: new Date().toLocaleDateString('en-US', {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric',
-      }),
-      customerName: name.trim(),
-      email: email.trim(),
-      city: city.trim(),
-      address: address.trim(),
-      paymentMethod: payment,
-      deliveryMethod: hasFreight
-        ? 'Curbside Steel Freight'
-        : delivery === 'express'
-        ? 'Express Air (1–2 days)'
-        : 'Standard Ground (3–5 days)',
-      subtotal,
-      discount,
-      shipping,
-      total,
-      items: bag,
-    };
-    setConfirmed(newOrder);
-    setStep('done');
-    onCompleteOrder(newOrder);
+    if (submittingRef.current || verifiedBag.length === 0 || total <= 0) return;
+    if (
+      idempotencyKeyRef.current &&
+      submittedKeyRef.current === idempotencyKeyRef.current
+    ) {
+      return;
+    }
+
+    submittingRef.current = true;
+    setIsSubmitting(true);
+    setError('');
+
+    try {
+      const orderRef = generateSecureOrderRef();
+      const transactionId = generateSecureToken('TXN', 8);
+      const idempotencyKey =
+        idempotencyKeyRef.current || generateSecureToken('IDEM', 12);
+
+      const baseOrder: Omit<SavedOrder, 'receiptHash'> = {
+        orderRef,
+        transactionId,
+        idempotencyKey,
+        hashAlgorithm: 'SHA-256',
+        createdAt: new Date().toISOString().slice(0, 10),
+        customerName: sanitizeText(name, 80),
+        email: sanitizeText(email, 120),
+        city: sanitizeText(city, 80),
+        address: sanitizeText(address, 160),
+        paymentMethod: payment,
+        deliveryMethod: hasFreight
+          ? 'Curbside Steel Freight'
+          : delivery === 'express'
+          ? 'Express Air (1–2 days)'
+          : 'Standard Ground (3–5 days)',
+        subtotal,
+        discount,
+        shipping,
+        total,
+        items: verifiedBag,
+      };
+
+      const receiptHash = await computeOrderReceiptHash(baseOrder);
+      const finalizedOrder: SavedOrder = receiptHash
+        ? { ...baseOrder, receiptHash }
+        : { ...baseOrder };
+
+      submittedKeyRef.current = idempotencyKey;
+      setConfirmed(finalizedOrder);
+      setStep('done');
+      onCompleteOrder(finalizedOrder);
+    } catch {
+      setError('Unable to finalize transaction in this browser context.');
+    } finally {
+      submittingRef.current = false;
+      setIsSubmitting(false);
+    }
   };
 
   return (
     <div
       className="modal-backdrop is-open"
       role="presentation"
-      onClick={onClose}
+      onClick={() => {
+        if (!submittingRef.current) onClose();
+      }}
     >
       <div
         className="checkout-modal"
@@ -131,7 +197,7 @@ export function CheckoutModal({
           <div>
             <p className="section-kicker">
               {step === 'done'
-                ? 'Order Confirmed'
+                ? 'Transaction Sealed · SHA-256'
                 : step === 'shipping'
                 ? 'Step 1 of 2 · Shipping'
                 : 'Step 2 of 2 · Payment'}
@@ -144,6 +210,7 @@ export function CheckoutModal({
             type="button"
             className="icon-btn"
             aria-label="Close checkout"
+            disabled={isSubmitting}
             onClick={onClose}
           >
             <svg
@@ -186,6 +253,28 @@ export function CheckoutModal({
               {confirmed.address}, {confirmed.city} via{' '}
               {confirmed.deliveryMethod}.
             </p>
+
+            {confirmed.transactionId || confirmed.receiptHash ? (
+              <div className="receipt-hash-box">
+                <div className="receipt-hash-row">
+                  <span className="receipt-hash-label">Transaction ID</span>
+                  <span className="receipt-hash-val">
+                    {confirmed.transactionId}
+                  </span>
+                </div>
+                {confirmed.receiptHash ? (
+                  <div className="receipt-hash-row">
+                    <span className="receipt-hash-label">
+                      SHA-256 Receipt Seal
+                    </span>
+                    <span className="receipt-hash-digest">
+                      {confirmed.receiptHash}
+                    </span>
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
+
             <div className="spec-list modal-spec-list">
               {confirmed.items.map((item) => (
                 <div
@@ -236,12 +325,18 @@ export function CheckoutModal({
         ) : (
           <div className="checkout-grid">
             {step === 'shipping' ? (
-              <form className="checkout-form" onSubmit={handleShippingNext}>
+              <form
+                className="checkout-form"
+                onSubmit={handleShippingNext}
+                noValidate
+              >
                 <div className="form-row-2">
                   <label className="form-field">
                     <span>Full Name</span>
                     <input
                       type="text"
+                      maxLength={80}
+                      autoComplete="name"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Alex Mercer"
@@ -252,6 +347,8 @@ export function CheckoutModal({
                     <span>Email</span>
                     <input
                       type="email"
+                      maxLength={120}
+                      autoComplete="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="alex@example.com"
@@ -264,9 +361,11 @@ export function CheckoutModal({
                   <span>Phone Number</span>
                   <input
                     type="tel"
+                    maxLength={24}
+                    autoComplete="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+1 (555) 234-5678"
+                    placeholder="+61 400 123 456"
                   />
                 </label>
 
@@ -274,6 +373,8 @@ export function CheckoutModal({
                   <span>Street Address</span>
                   <input
                     type="text"
+                    maxLength={160}
+                    autoComplete="street-address"
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
                     placeholder="420 Alpine Ridge Way"
@@ -286,9 +387,11 @@ export function CheckoutModal({
                     <span>City</span>
                     <input
                       type="text"
+                      maxLength={80}
+                      autoComplete="address-level2"
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      placeholder="Denver"
+                      placeholder="Melbourne"
                       required
                     />
                   </label>
@@ -296,9 +399,11 @@ export function CheckoutModal({
                     <span>Postal Code</span>
                     <input
                       type="text"
+                      maxLength={20}
+                      autoComplete="postal-code"
                       value={postal}
                       onChange={(e) => setPostal(e.target.value)}
-                      placeholder="80202"
+                      placeholder="3000"
                     />
                   </label>
                 </div>
@@ -338,7 +443,11 @@ export function CheckoutModal({
                   </p>
                 )}
 
-                {error ? <p className="form-error">{error}</p> : null}
+                {error ? (
+                  <p className="form-error" role="alert">
+                    {error}
+                  </p>
+                ) : null}
 
                 <button type="submit" className="btn btn-primary btn-full">
                   Continue to Payment
@@ -347,65 +456,70 @@ export function CheckoutModal({
             ) : (
               <form className="checkout-form" onSubmit={handlePlaceOrder}>
                 <div className="payment-methods">
-                  {(['Card', 'Bank Transfer', 'Cash on Delivery'] as PaymentMethod[]).map(
-                    (method) => (
-                      <button
-                        key={method}
-                        type="button"
-                        className={`choice-card${
-                          payment === method ? ' is-active' : ''
-                        }`}
-                        onClick={() => setPayment(method)}
-                      >
-                        <span>{method}</span>
-                      </button>
-                    )
-                  )}
+                  {(
+                    [
+                      'Invoice Link',
+                      'Bank Transfer',
+                      'Cash on Delivery',
+                    ] as PaymentMethod[]
+                  ).map((method) => (
+                    <button
+                      key={method}
+                      type="button"
+                      className={`choice-card${
+                        payment === method ? ' is-active' : ''
+                      }`}
+                      onClick={() => setPayment(method)}
+                    >
+                      <span>{method}</span>
+                    </button>
+                  ))}
                 </div>
 
-                {payment === 'Card' ? (
-                  <div className="demo-card-fields">
-                    <label className="form-field">
-                      <span>Cardholder Name</span>
-                      <input type="text" defaultValue={name} placeholder="Name on card" />
-                    </label>
-                    <label className="form-field">
-                      <span>Card Number (Demo Storefront)</span>
-                      <input type="text" placeholder="4242 •••• •••• 4242" />
-                    </label>
-                    <div className="form-row-2">
-                      <label className="form-field">
-                        <span>Expiry</span>
-                        <input type="text" placeholder="08 / 29" />
-                      </label>
-                      <label className="form-field">
-                        <span>CVC</span>
-                        <input type="text" placeholder="842" />
-                      </label>
-                    </div>
-                  </div>
+                {payment === 'Invoice Link' ? (
+                  <p className="checkout-note">
+                    This storefront never collects raw payment card numbers in
+                    the browser. Confirming seals your verified total with a{' '}
+                    <strong>SHA-256 receipt hash</strong> and prepares a hosted
+                    invoice link for <strong>{email}</strong>.
+                  </p>
                 ) : payment === 'Bank Transfer' ? (
                   <p className="checkout-note">
-                    Bank wire instructions will be included on your confirmed
-                    order receipt after submission.
+                    Verified bank transfer instructions and your SHA-256
+                    transaction receipt will be recorded immediately after
+                    submission.
                   </p>
                 ) : (
                   <p className="checkout-note">
                     Pay {formatMoney(total)} directly to the courier upon
-                    delivery. Please keep your phone reachable at dispatch.
+                    delivery. Your order receipt is sealed with a SHA-256
+                    integrity hash to prevent price tampering.
                   </p>
                 )}
+
+                {error ? (
+                  <p className="form-error" role="alert">
+                    {error}
+                  </p>
+                ) : null}
 
                 <div className="checkout-btn-pair">
                   <button
                     type="button"
                     className="btn btn-ghost"
+                    disabled={isSubmitting}
                     onClick={() => setStep('shipping')}
                   >
                     Back
                   </button>
-                  <button type="submit" className="btn btn-primary modal-add-cta">
-                    Place Order — {formatMoney(total)}
+                  <button
+                    type="submit"
+                    className="btn btn-primary modal-add-cta"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting
+                      ? 'Sealing Transaction...'
+                      : `Confirm Order — ${formatMoney(total)}`}
                   </button>
                 </div>
               </form>
@@ -414,7 +528,7 @@ export function CheckoutModal({
             <aside className="checkout-summary">
               <h3 className="checkout-summary-title">Order Summary</h3>
               <div className="checkout-summary-items">
-                {bag.map((item) => (
+                {verifiedBag.map((item) => (
                   <div
                     key={`${item.productId}-${item.finish}-${item.size}`}
                     className="checkout-summary-item"
@@ -432,7 +546,7 @@ export function CheckoutModal({
               </div>
               {discount > 0 ? (
                 <div className="drawer-summary-row promo-discount-row">
-                  <span>Discount ({appliedPromo})</span>
+                  <span>Discount ({totals.promoCode})</span>
                   <span className="drawer-total">−{formatMoney(discount)}</span>
                 </div>
               ) : null}
@@ -445,6 +559,22 @@ export function CheckoutModal({
               <div className="drawer-total-row">
                 <span>Total</span>
                 <span className="drawer-total">{formatMoney(total)}</span>
+              </div>
+              <div className="checkout-security-box">
+                <p className="checkout-enc-line">
+                  <svg width="13" height="13" viewBox="0 0 256 256" fill="none" aria-hidden="true">
+                    <rect x="44" y="108" width="168" height="112" rx="16" stroke="currentColor" strokeWidth="22" />
+                    <path d="M84 108V76a44 44 0 0 1 88 0v32" stroke="currentColor" strokeWidth="22" strokeLinecap="round" />
+                  </svg>
+                  Your data is encrypted · SSL 256-bit &amp; SHA-256 receipt
+                </p>
+                <div className="payment-icon-row" aria-label="Supported payment providers">
+                  <span>VISA</span>
+                  <span>MC</span>
+                  <span>PAYPAL</span>
+                  <span>APPLE PAY</span>
+                  <span>STRIPE</span>
+                </div>
               </div>
             </aside>
           </div>

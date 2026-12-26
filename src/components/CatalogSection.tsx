@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
 import {
   CATEGORY_TABS,
   FINISH_META,
@@ -27,14 +28,18 @@ export function CatalogSection({
   const [selectedFinishes, setSelectedFinishes] = useState<
     Record<string, FinishId>
   >({});
+  const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
 
   const categoryCounts = useMemo(() => {
     const counts: Record<CategoryId, number> = {
       all: PRODUCTS.length,
-      drinkware: 0,
-      utensils: 0,
-      electric: 0,
+      bottles: 0,
+      hoodies: 0,
+      apparel: 0,
+      kitchen: 0,
+      appliances: 0,
       doors: 0,
+      accessories: 0,
     };
     for (const p of PRODUCTS) {
       counts[p.category] += 1;
@@ -54,7 +59,8 @@ export function CatalogSection({
         product.categoryLabel.toLowerCase().includes(q) ||
         product.material.toLowerCase().includes(q) ||
         product.shortDesc.toLowerCase().includes(q) ||
-        product.sku.toLowerCase().includes(q)
+        product.sku.toLowerCase().includes(q) ||
+        product.serialCode.toLowerCase().includes(q)
       );
     });
 
@@ -88,16 +94,42 @@ export function CatalogSection({
     setSortBy('featured');
   };
 
+  const handleCardMove = (e: ReactPointerEvent<HTMLElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    const rotY = (px - 0.5) * 6;
+    const rotX = (0.5 - py) * 5;
+    card.style.setProperty('--tilt-x', `${rotX.toFixed(2)}deg`);
+    card.style.setProperty('--tilt-y', `${rotY.toFixed(2)}deg`);
+    card.style.setProperty('--sheen-px', `${(px * 100).toFixed(1)}%`);
+    card.style.setProperty('--sheen-py', `${(py * 100).toFixed(1)}%`);
+  };
+
+  const handleCardLeave = (e: ReactPointerEvent<HTMLElement>) => {
+    const card = e.currentTarget;
+    card.style.setProperty('--tilt-x', '0deg');
+    card.style.setProperty('--tilt-y', '0deg');
+    card.style.setProperty('--sheen-px', '50%');
+    card.style.setProperty('--sheen-py', '50%');
+  };
+
   return (
     <section id="catalog" className="catalog-section">
       <div className="container">
         <div className="catalog-header">
           <div>
-            <p className="section-kicker">Collection · 15 Engineered Pieces</p>
-            <h2 className="section-title">Everything forged in steel.</h2>
+            <p className="section-kicker">
+              Collection · {PRODUCTS.length} Certified Products
+            </p>
+            <h2 className="section-title">Everything built to last.</h2>
             <p className="section-sub">
-              From vacuum-insulated drinkware and forged kitchenware to brushed
-              electric appliances and architectural steel design doors.
+              Insulated 40oz tumblers, oversized wearable blanket hoodies,
+              sculpted activewear, smart titanium wearables, espresso stations,
+              cold plunges, cookware, and architectural steel doors.
             </p>
           </div>
           <div className="catalog-controls-row">
@@ -128,9 +160,10 @@ export function CatalogSection({
               </svg>
               <input
                 type="search"
+                maxLength={80}
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search kettle, saucepan, door..."
+                onChange={(e) => setSearchQuery(e.target.value.slice(0, 80))}
+                placeholder="Search tumbler, hoodie, watch, espresso..."
                 className="catalog-search-input"
               />
             </label>
@@ -179,7 +212,7 @@ export function CatalogSection({
 
         {filteredProducts.length === 0 ? (
           <div className="catalog-empty">
-            <p className="catalog-empty-title">No steel pieces match your search.</p>
+            <p className="catalog-empty-title">No products match your search.</p>
             <p className="catalog-empty-sub">
               Try a different keyword or reset the category filter.
             </p>
@@ -195,26 +228,72 @@ export function CatalogSection({
           <div className="product-grid">
             {filteredProducts.map((product) => {
               const activeFinish = getProductFinish(product);
-              const defaultVariant = product.variants[product.defaultVariantIndex];
+              const defaultVariant =
+                product.variants[product.defaultVariantIndex];
               return (
-                <article key={product.id} className="product-card">
+                <article
+                  key={product.id}
+                  className="product-card product-card-3d"
+                  style={
+                    {
+                      '--tilt-x': '0deg',
+                      '--tilt-y': '0deg',
+                      '--sheen-px': '50%',
+                      '--sheen-py': '50%',
+                    } as CSSProperties
+                  }
+                  onPointerMove={handleCardMove}
+                  onPointerLeave={handleCardLeave}
+                >
+                  <div className="product-card-sheen" aria-hidden="true" />
                   <button
                     type="button"
                     className="product-media-btn"
                     onClick={() => onQuickView(product, activeFinish)}
                     aria-label={`View details for ${product.name}`}
                   >
-                    <img
-                      src={product.image}
-                      alt={product.imageAlt}
-                      className="product-card-img"
-                      loading="lazy"
-                      decoding="async"
-                      referrerPolicy="no-referrer"
-                    />
+                    {brokenImages[product.id] ? (
+                      <div className="product-img-fallback" aria-hidden="true">
+                        <span>{product.sku}</span>
+                        <strong>{product.name}</strong>
+                      </div>
+                    ) : (
+                      <img
+                        src={product.image}
+                        alt={product.imageAlt}
+                        className="product-card-img"
+                        loading="lazy"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        onError={() =>
+                          setBrokenImages((prev) => ({
+                            ...prev,
+                            [product.id]: true,
+                          }))
+                        }
+                      />
+                    )}
                     {product.badge ? (
                       <span className="product-media-tag">{product.badge}</span>
                     ) : null}
+                    <span className="product-auth-tag">
+                      <svg width="11" height="11" viewBox="0 0 256 256" fill="none" aria-hidden="true">
+                        <path
+                          d="M128 24 40 58v66c0 54 37.5 103.5 88 118 50.5-14.5 88-64 88-118V58L128 24Z"
+                          stroke="currentColor"
+                          strokeWidth="26"
+                          strokeLinejoin="round"
+                        />
+                        <polyline
+                          points="88 130 116 158 170 104"
+                          stroke="currentColor"
+                          strokeWidth="26"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                      Certified Authentic
+                    </span>
                   </button>
 
                   <div className="product-card-body">
